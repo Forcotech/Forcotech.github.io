@@ -1,5 +1,44 @@
 [
   {
+    "slug": "hsa3-roehrenkulisse-3d",
+    "date": "2026-11-30",
+    "status": "online",
+    "image": "img/news/hsa3-roehrenkulisse-3d-karte-de.webp",
+    "de": {
+      "title": "HSA3-Röhrenkulisse in 3D simuliert: Strömung und Schall von sechs Ventilatoren",
+      "alt": "Isometrische 3D-Simulation: Haube mit sechs Ventilatoren und Kulisse aus HSA3-Röhren in Wabenanordnung, Luftteilchen und Schnitt durch das Geschwindigkeitsfeld",
+      "teaser": "Strömung und Schall in einer Kulisse aus 149 HSA3-Röhren, in 3D gerechnet: gleichmäßige Durchströmung und in der Simulation rund 13 dB weniger über der Haube. Gemeinsam entwickelt mit ABSORA.",
+      "image": "img/news/hsa3-roehrenkulisse-3d-karte-de.webp",
+      "image_full": "img/news/hsa3-roehrenkulisse-3d-de.webp",
+      "image_full_size": [
+        1280,
+        720
+      ]
+    },
+    "en": {
+      "title": "HSA3 tube silencer simulated in 3D: airflow and sound from six fans",
+      "alt": "Isometric 3D simulation: enclosure with six fans and a silencer of HSA3 tubes in a honeycomb arrangement, air particles and a section through the velocity field",
+      "teaser": "Airflow and sound in a silencer of 149 HSA3 tubes, calculated in 3D: even airflow and around 13 dB less above the enclosure in the simulation. Developed jointly with ABSORA.",
+      "image": "img/news/hsa3-roehrenkulisse-3d-karte-en.webp",
+      "image_full": "img/news/hsa3-roehrenkulisse-3d-en.webp",
+      "image_full_size": [
+        1280,
+        720
+      ]
+    },
+    "fr": {
+      "title": "Silencieux à tubes HSA3 simulé en 3D : écoulement et bruit de six ventilateurs",
+      "alt": "Simulation 3D isométrique : caisson avec six ventilateurs et silencieux en tubes HSA3 en nid d’abeille, particules d’air et coupe du champ de vitesse",
+      "teaser": "Écoulement et bruit dans un silencieux de 149 tubes HSA3, calculés en 3D : écoulement homogène et environ 13 dB de moins au-dessus du caisson dans la simulation. Développé avec ABSORA.",
+      "image": "img/news/hsa3-roehrenkulisse-3d-karte-fr.webp",
+      "image_full": "img/news/hsa3-roehrenkulisse-3d-fr.webp",
+      "image_full_size": [
+        1280,
+        720
+      ]
+    }
+  },
+  {
     "slug": "fluessigkuehlung-rechenzentrum",
     "date": "2026-11-01",
     "status": "online",

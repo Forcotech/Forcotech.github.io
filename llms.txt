@@ -46,6 +46,7 @@
 <!-- NEWS:START -->
 ## News and analyses
 - [News (Deutsch)](https://www.forcotech.com/news/) · [News (English)](https://www.forcotech.com/en/news/) · [Actualités (Français)](https://www.forcotech.com/fr/actualites/)
+- [HSA3 tube silencer simulated in 3D: airflow and sound from six fans](https://www.forcotech.com/en/news/hsa3-roehrenkulisse-3d/) (2026-11-30, Deutsch: https://www.forcotech.com/news/hsa3-roehrenkulisse-3d/)
 - [Liquid cooling in AI data centres: what it costs – and where the noise goes](https://www.forcotech.com/en/news/fluessigkuehlung-rechenzentrum/) (2026-11-01, Deutsch: https://www.forcotech.com/news/fluessigkuehlung-rechenzentrum/)
 - [Engineering experience meets AI: how we work with Claude](https://www.forcotech.com/en/news/ki-zusammenarbeit-claude/) (2026-10-30, Deutsch: https://www.forcotech.com/news/ki-zusammenarbeit-claude/)
 - [Noise control for BESS and R290: where mineral wool and foam reach their limits](https://www.forcotech.com/en/news/schallschutz-bess-r290-hsa3/) (2026-10-23, Deutsch: https://www.forcotech.com/news/schallschutz-bess-r290-hsa3/)

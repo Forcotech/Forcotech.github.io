@@ -227,7 +227,7 @@ def home(lang, d):
     foot_lang = " · ".join(f'<a href="{alts[k]}" lang="{k}">{bn.LANG_NAME[k]}</a>' for k in bn.LANGS if k != lang)
     it, al = bn.COUNTRY[lang]
     s = re.sub(r"(<footer>.*?<span>)©.*?(</span>)", lambda m: m.group(1) + bn.FOOT.format(y=bn.date.today().year, it=it, al=al) + m.group(2), s, count=1, flags=re.S)
-    s = re.sub(r'(<footer>.*?<span>©.*?</span>\s*<span>).*?(</span>)', lambda m: m.group(1) + f'<a href="{L["imprint_url"]}">{L["imprint"]}</a> · <a href="{L["privacy_url"]}">{L["privacy"]}</a> · {foot_lang}' + m.group(2), s, count=1, flags=re.S)
+    s = re.sub(r'(<footer>.*?<span>©.*?</span>\s*<span>).*?(</span>)', lambda m: m.group(1) + f'<a href="{L["brands"][0]}">{L["brands"][1]}</a> · <a href="{L["imprint_url"]}">{L["imprint"]}</a> · <a href="{L["privacy_url"]}">{L["privacy"]}</a> · {foot_lang}' + m.group(2), s, count=1, flags=re.S)
     out = ROOT / lang / "index.html"
     out.parent.mkdir(exist_ok=True)
     out.write_text(s, encoding="utf-8")

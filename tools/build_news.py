@@ -32,7 +32,7 @@ ALLE = "--alle" in sys.argv
 
 T = {
     "de": {
-        "lang": "de", "home": "/", "news": "/news/", "other": "en",
+        "lang": "de", "brands": ("/marken/", "Unsere Marken"), "home": "/", "news": "/news/", "other": "en",
         "h_pre": "News und", "h_acc": "Analysen",
         "sub": "Projekte, Messungen und Hintergründe aus der Auslegung unserer Schallhauben.",
         "all": "Alle Beiträge", "back": "Alle Beiträge", "skip": "Zum Inhalt",
@@ -49,7 +49,7 @@ T = {
         "months": None, "locale": "de_DE", "zoom": "Grafik in voller Größe öffnen",
     },
     "en": {
-        "lang": "en", "home": "/en/", "news": "/en/news/", "other": "de",
+        "lang": "en", "brands": ("/en/brands/", "Our brands"), "home": "/en/", "news": "/en/news/", "other": "de",
         "h_pre": "News and", "h_acc": "analyses",
         "sub": "Projects, measurements and background from the design of our acoustic enclosures.",
         "all": "All posts", "back": "All posts", "skip": "Skip to content",
@@ -66,7 +66,7 @@ T = {
         "months": None, "locale": "en_GB", "zoom": "Open graphic in full size",
     },
     "fr": {
-        "lang": "fr", "home": "/fr/", "news": "/fr/actualites/", "other": "de",
+        "lang": "fr", "brands": ("/fr/marques/", "Nos marques"), "home": "/fr/", "news": "/fr/actualites/", "other": "de",
         "h_pre": "Actualités et", "h_acc": "analyses",
         "sub": "Projets, mesures et contexte issus de la conception de nos caissons acoustiques.",
         "all": "Toutes les publications", "back": "Toutes les publications", "skip": "Aller au contenu",
@@ -83,7 +83,7 @@ T = {
         "months": None, "locale": "fr_FR", "zoom": "Ouvrir le graphique en taille réelle",
     },
     "it": {
-        "lang": "it", "home": "/it/", "news": "/en/news/", "other": "en",
+        "lang": "it", "brands": ("/en/brands/", "I nostri marchi"), "home": "/it/", "news": "/en/news/", "other": "en",
         "h_pre": "News e", "h_acc": "analisi",
         "sub": "", "all": "Tutti gli articoli (EN)", "back": "Tutti gli articoli", "skip": "Vai al contenuto",
         "nav": [("/it/soluzioni/", "Soluzioni"), ("#method", "Metodo"), ("#examples", "Esempi"), ("/it/tecnologia/", "Tecnologia"),
@@ -97,7 +97,7 @@ T = {
         "empty": "", "months": None, "locale": "it_IT", "zoom": "Apri l’immagine a grandezza intera",
     },
     "es": {
-        "lang": "es", "home": "/es/", "news": "/en/news/", "other": "en",
+        "lang": "es", "brands": ("/en/brands/", "Nuestras marcas"), "home": "/es/", "news": "/en/news/", "other": "en",
         "h_pre": "Noticias y", "h_acc": "análisis",
         "sub": "", "all": "Todas las publicaciones (EN)", "back": "Todas las publicaciones", "skip": "Ir al contenido",
         "nav": [("/es/soluciones/", "Soluciones"), ("#method", "Método"), ("#examples", "Ejemplos"), ("/es/tecnologia/", "Tecnología"),
@@ -272,7 +272,7 @@ def page(lang, title, desc, alts, main, og_image=None, extra_head="", cta=True, 
   <div class="wrap">
     <div class="fbrand"><img src="/img/forcotech-logo.png" width="415" height="231" alt="ForCoTech – Stop Noise · Enjoy Silence · Improve Efficiency – Engineered with Absora Technology" loading="lazy"><a href="mailto:info@forcotech.com">info@forcotech.com</a></div>
     <span>{FOOT.format(y=date.today().year, it=it, al=al)}</span>
-    <span><a href="{L['imprint_url']}">{L["imprint"]}</a> · <a href="{L['privacy_url']}">{L["privacy"]}</a> · {foot_lang}</span>
+    <span><a href="{L['brands'][0]}">{L['brands'][1]}</a> · <a href="{L['imprint_url']}">{L["imprint"]}</a> · <a href="{L['privacy_url']}">{L["privacy"]}</a> · {foot_lang}</span>
   </div>
 </footer>
 {form_js}</body>
@@ -376,6 +376,7 @@ def build():
     lines += group({"de": "/nachhaltigkeit/", "en": "/en/sustainability/", "fr": "/fr/durabilite/"}, today)  # tools/build_nachhaltigkeit.py
     lines += group({"de": "/loesungen/schallwand-kulisse/", "en": "/en/solutions/noise-barrier-and-silencer/", "fr": "/fr/ecran-et-silencieux/"}, today)  # tools/build_schallwand_kulisse.py
     lines += group({"de": "/projekte-im-aufbau/", "en": "/en/projects-in-progress/", "fr": "/fr/projets-en-cours/"}, today)  # tools/build_aufbau.py
+    lines += group({"de": "/marken/", "en": "/en/brands/", "fr": "/fr/marques/"}, today)  # tools/build_marken.py
     lines += group({"de": "/leitfaden/"}, today)  # Praxisleitfaden (Handseite leitfaden/index.html, PDF in downloads/)
     # Lösungsseiten und HSA3 (tools/build_loesungen.py)
     import build_loesungen as bl

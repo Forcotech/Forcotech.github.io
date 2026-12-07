@@ -128,6 +128,15 @@ Hauptmenü (Lösungen · Methode · Beispiele · Im Aufbau · News · Kontakt) s
 Fotos in `img/aufbau/` (neutral zugeschnitten: keine Kundennamen, Standorte, erkennbaren Gebäude; WebP, max. 1000 px;
 Panoramafotos mit `"breit": true`; optional `"video"` je Projekt: MP4 1280 × 720 ohne Ton + Poster je Sprache in `img/aufbau/`, erscheint in der Projektkarte und oben im Startseiten-Block, startet erst auf Klick). Wird wöchentlich aktualisiert. Danach `python3 tools/build_aufbau.py` und `python3 tools/build_news.py`.
 
+## Unsere Marken
+
+/marken/, /en/brands/, /fr/marques/: Überblick über die vier Marken von Silent Engineering (Silent-Mode, ForCoTech, eSilent,
+Crossfield Lab) nach dem Entwurf „Silent Engineering Einstiegsseite“, im ForCoTech-Look. Texte in der Tabelle TXT in
+tools/build_marken.py, dann `python3 tools/build_marken.py` und `python3 tools/build_news.py` (Sitemap). Link „Unsere Marken“
+im Fuß aller Unterseiten (`T[...]["brands"]` in tools/build_news.py; IT/ES verlinken auf die englische Fassung), der
+Startseiten DE/EN/FR (Handseiten), der IT/ES-Startseiten (tools/build_sprachen.py) und des Leitfadens. eSilent-Logo und
+-Bild in img/marken/.
+
 ## Praxisleitfaden (PDF)
 
 /leitfaden/ (nur Deutsch, handgeschriebene Seite) mit Download `downloads/forcotech-leitfaden-schallschutz-hvac.pdf`.

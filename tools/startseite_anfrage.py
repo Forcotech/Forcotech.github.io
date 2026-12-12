@@ -32,7 +32,7 @@ L = {
   send="Anfrage senden",
   thanks="<b>Vielen Dank für Ihre Anfrage!</b><br>Wir melden uns in der Regel innerhalb von 2–3 Werktagen.",
   copy="Text kopieren", mailbtn="Im E-Mail-Programm öffnen",
-  side="Lieber selbst vordimensionieren?", cfg_url="https://www.forcotech.com/konfigurator/", cfg="Zum Konfigurator",
+  side="Lieber selbst vordimensionieren?", cfg_url="https://www.forcotech.com/konfigurator/", cfg="Zum Planungstool",
   addr="<b>Silent Engineering di Romolo Vicari</b><br>Marken ForCoTech und Silent-Mode<br>Via Trento 22 · 23875 Osnago (LC) · Italien<br>E-Mail: <a href=\"mailto:info@forcotech.com\">info@forcotech.com</a><br>Web: <a href=\"https://www.silent-mode.com\">silent-mode.com</a>",
  ),
  "en/index.html": dict(
@@ -57,7 +57,7 @@ L = {
   send="Send enquiry",
   thanks="<b>Thank you for your enquiry!</b><br>We usually get back to you within 2–3 working days.",
   copy="Copy text", mailbtn="Open in e-mail program",
-  side="Prefer to size it yourself?", cfg_url="https://www.forcotech.com/konfigurator/en/", cfg="Open the configurator",
+  side="Prefer to size it yourself?", cfg_url="https://www.forcotech.com/konfigurator/en/", cfg="Open the planning tool",
   addr="<b>Silent Engineering di Romolo Vicari</b><br>Brands ForCoTech and Silent-Mode<br>Via Trento 22 · 23875 Osnago (LC) · Italy<br>Email: <a href=\"mailto:info@forcotech.com\">info@forcotech.com</a><br>Web: <a href=\"https://www.silent-mode.com\">silent-mode.com</a>",
  ),
  "fr/index.html": dict(
@@ -82,7 +82,7 @@ L = {
   send="Envoyer la demande",
   thanks="<b>Merci pour votre demande !</b><br>Nous revenons généralement vers vous sous 2 à 3 jours ouvrés.",
   copy="Copier le texte", mailbtn="Ouvrir dans le logiciel de messagerie",
-  side="Vous préférez prédimensionner vous-même ?", cfg_url="https://www.forcotech.com/konfigurator/fr/", cfg="Ouvrir le configurateur",
+  side="Vous préférez prédimensionner vous-même ?", cfg_url="https://www.forcotech.com/konfigurator/fr/", cfg="Ouvrir l’outil de planification",
   addr="<b>Silent Engineering di Romolo Vicari</b><br>Marques ForCoTech et Silent-Mode<br>Via Trento 22 · 23875 Osnago (LC) · Italie<br>E-mail : <a href=\"mailto:info@forcotech.com\">info@forcotech.com</a><br>Web : <a href=\"https://www.silent-mode.com\">silent-mode.com</a>",
  ),
 }
@@ -181,7 +181,7 @@ L["it/index.html"] = dict(
   send="Invia richiesta",
   thanks="<b>Grazie per la vostra richiesta!</b><br>Di norma vi rispondiamo entro 2–3 giorni lavorativi.",
   copy="Copia testo", mailbtn="Apri nel programma di posta",
-  side="Preferite predimensionare da soli?", cfg_url="https://www.forcotech.com/konfigurator/it/", cfg="Apri il configuratore",
+  side="Preferite predimensionare da soli?", cfg_url="https://www.forcotech.com/konfigurator/it/", cfg="Apri il tool di progettazione",
   addr="<b>Silent Engineering di Romolo Vicari</b><br>Marchi ForCoTech e Silent-Mode<br>Via Trento 22 · 23875 Osnago (LC) · Italia<br>E-mail: <a href=\"mailto:info@forcotech.com\">info@forcotech.com</a><br>Web: <a href=\"https://www.silent-mode.com\">silent-mode.com</a>",
 )
 L["es/index.html"] = dict(
@@ -206,7 +206,7 @@ L["es/index.html"] = dict(
   send="Enviar solicitud",
   thanks="<b>¡Gracias por su solicitud!</b><br>Normalmente le respondemos en un plazo de 2–3 días laborables.",
   copy="Copiar texto", mailbtn="Abrir en el programa de correo",
-  side="¿Prefiere predimensionar usted mismo?", cfg_url="https://www.forcotech.com/konfigurator/es/", cfg="Abrir el configurador",
+  side="¿Prefiere predimensionar usted mismo?", cfg_url="https://www.forcotech.com/konfigurator/es/", cfg="Abrir la herramienta de diseño",
   addr="<b>Silent Engineering di Romolo Vicari</b><br>Marcas ForCoTech y Silent-Mode<br>Via Trento 22 · 23875 Osnago (LC) · Italia<br>Correo electrónico: <a href=\"mailto:info@forcotech.com\">info@forcotech.com</a><br>Web: <a href=\"https://www.silent-mode.com\">silent-mode.com</a>",
 )
 LANGFILE.update({"it": "it/index.html", "es": "es/index.html"})

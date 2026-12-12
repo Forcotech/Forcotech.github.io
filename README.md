@@ -152,6 +152,16 @@ rechenzentren/_src/*.html (danach build_rechenzentren.py), build_sprachen.py ers
 Das PDF ist die auf das ForCoTech-Layout (schwarz/rot, Logo, forcotech.com) umgestellte Fassung des Leitfadens
 von Silent Engineering; Umstellskript liegt außerhalb des Repositorys.
 
+## Startseite: TGA-Planungstool & Auslegungsrechner
+
+Abschnitt `#planungstool` auf allen fünf Startseiten (zwischen `<!-- PLANUNGSTOOL:START -->` und `<!-- PLANUNGSTOOL:END -->`,
+direkt nach dem Download-Band Leitfaden Rechenzentren): stellt den Konfigurator als Vorauslegungs-Werkzeug für Fachplaner vor
+(Akustik, Luftführung, Windlast, Kältemittel, Auslegungsblatt, Ausschreibungstext, IFC/3D, Gerätebibliothek) mit
+Hinweis „Vorauslegung“. Texte DE/EN/FR/IT/ES in `tools/startseite_planungstool.py`; `python3 tools/startseite_planungstool.py`
+setzt den Block in DE/EN/FR, build_sprachen.py setzt ihn für IT/ES (nicht über das Wörterbuch). Nur Funktionen nennen, die im
+Konfigurator live sind. Seit 12.12.2026 heißt der Menüknopf „Planungstool“ (EN Planning tool, FR Outil de planification,
+IT Tool di progettazione, ES Herramienta de diseño; `T[...]["cfg"]` in tools/build_news.py). Gestaltung am Ende von `style.css`.
+
 ## Startseite: Claim und Anfrageformular
 
 Claim im Kopf („Ruhe für die Nachbarn. Leistung für die Anlage.“, mit Suchbegriff-Zeile im selben <h1>) und das

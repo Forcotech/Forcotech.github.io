@@ -137,6 +137,15 @@ im Fuß aller Unterseiten (`T[...]["brands"]` in tools/build_news.py; IT/ES verl
 Startseiten DE/EN/FR (Handseiten), der IT/ES-Startseiten (tools/build_sprachen.py) und des Leitfadens. eSilent-Logo und
 -Bild in img/marken/.
 
+## Leitfaden Schallschutz für Rechenzentren (PDF)
+
+Download-Band (rot, mit Titelbild) direkt unter dem Hero der Startseiten und oben auf den Rechenzentren-Seiten, alle fünf
+Sprachen, zwischen `<!-- LEITFADEN-RZ:START -->` und `<!-- LEITFADEN-RZ:END -->`. Texte, Seitenzahlen und PDF-Namen in
+`tools/leitfaden_rz.py`; `python3 tools/leitfaden_rz.py` setzt das Band in die DE/EN/FR-Startseiten und in
+rechenzentren/_src/*.html (danach build_rechenzentren.py), build_sprachen.py ersetzt es für IT/ES. PDFs in downloads/
+(`forcotech-…-rechenzentren-de.pdf`, `…-data-centres-en.pdf`, `…-centres-de-donnees-fr.pdf`, `…-data-center-it.pdf`,
+`…-centros-de-datos-es.pdf`), Titelbilder img/leitfaden-rz-<sprache>.webp.
+
 ## Praxisleitfaden (PDF)
 
 /leitfaden/ (nur Deutsch, handgeschriebene Seite) mit Download `downloads/forcotech-leitfaden-schallschutz-hvac.pdf`.

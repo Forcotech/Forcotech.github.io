@@ -25,6 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_news as bn  # noqa: E402
 import startseite_anfrage as sa  # noqa: E402
+import leitfaden_rz as lrz  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 HERE = ROOT / "tools" / "sprachen"
@@ -179,6 +180,11 @@ def links(s, lang):
     return s
 
 
+def rz_band(s, lang):
+    """Download-Band Leitfaden Rechenzentren in der Sprache der Seite (statt der EN-Vorlage)."""
+    return re.sub(re.escape(lrz.START) + r".*?" + re.escape(lrz.END) + r"\n?", lambda m: lrz.band(lang), s, flags=re.S)
+
+
 def subpage(en_path, lang, d):
     src = (ROOT / en_path[1:] / "index.html").read_text(encoding="utf-8")
     title = html.unescape(re.search(r"<title>(.*?)</title>", src, re.S).group(1))
@@ -189,6 +195,7 @@ def subpage(en_path, lang, d):
     page = en_path
     t_title, t_desc = look(d, title, page) or title, look(d, desc, page) or desc
     main = local_images(strip_en_marks(links(translate(main, d, page), lang)), lang)
+    main = rz_band(main, lang)
     head = links(translate(head, d, page), lang) if head else ""
     alts = alts_of(en_path)
     alts.update({k: v for k, v in ((l, PATHS[en_path][l]) for l in LANGS)})
@@ -207,7 +214,7 @@ def home(lang, d):
     src = re.sub(r"<!-- NEWS:START.*?<!-- NEWS:END -->\n?", "", src, flags=re.S)
     src = re.sub(r'<section id="contact">.*?</section>', '<section id="contact"></section>', src, flags=re.S)
     src = re.sub(r'<h1>.*?</h1>\s*<p class="lead">.*?</p>', "<h1></h1>\n      <p class=\"lead\"></p>", src, count=1, flags=re.S)
-    s = strip_en_marks(links(translate(src, d, "/en/"), lang))
+    s = rz_band(strip_en_marks(links(translate(src, d, "/en/"), lang)), lang)
     L = bn.T[lang]
     s = s.replace('<html lang="en">', f'<html lang="{lang}">', 1)
     s = s.replace('content="en_GB"', f'content="{L["locale"]}"')

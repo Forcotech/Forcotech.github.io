@@ -34,6 +34,7 @@ button,input,select{font:inherit;color:inherit}
 pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
 .mini{font-size:13px;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.simv{margin:18px 0 0;background:#0e1214;border-radius:12px;overflow:hidden}.simv video{display:block;width:100%;height:auto;background:#000}.simv figcaption{font-size:13px;color:#b5c2c4;padding:10px 14px}.simk{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.simk div{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:12px 14px;font-size:14px}.simk b{display:block;margin-bottom:4px}@media(max-width:700px){.simk{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -110,7 +111,7 @@ nav.nv a:hover,nav.nv a:focus-visible{background:var(--soft)}
 @media(min-width:900px){nav.nv{position:sticky;top:0;z-index:5}}
 </style>
 <nav class="nv" aria-label="Abschnitte"><div class="scroll">
-<a href="#iso3d">3D-Ansicht</a><a href="#beispiel">Praxisbeispiel</a><a href="#typ">Typ im Detail</a><a href="#frequenz">Frequenzen</a><a href="#massnahmen">Maßnahmen</a><a href="#enteisung">Enteisung</a><a href="#koerperschall">Körperschall</a><a href="#kaeltemittel">Kältemittel</a><a href="#hauben">Schallhauben</a><a href="#zuluft-oben">Zuluft von oben</a><a href="#montage">Montage</a><a href="#waende">Schallwände</a><a href="#rk200">Schalldämpfer RK-200</a><a href="#abschaetzung">Abschätzung</a><a href="#checkliste">Checkliste</a>
+<a href="#iso3d">3D-Ansicht</a><a href="#beispiel">Praxisbeispiel</a><a href="#typ">Typ im Detail</a><a href="#frequenz">Frequenzen</a><a href="#massnahmen">Maßnahmen</a><a href="#enteisung">Enteisung</a><a href="#koerperschall">Körperschall</a><a href="#kaeltemittel">Kältemittel</a><a href="#hauben">Schallhauben</a><a href="#stroemung">Strömungssimulation</a><a href="#zuluft-oben">Zuluft von oben</a><a href="#montage">Montage</a><a href="#waende">Schallwände</a><a href="#rk200">Schalldämpfer RK-200</a><a href="#abschaetzung">Abschätzung</a><a href="#checkliste">Checkliste</a>
 </div></nav>
 
 <style>
@@ -421,6 +422,12 @@ nav.nv a:hover,nav.nv a:focus-visible{background:var(--soft)}
   <li><b>Architektonisches Element</b>Durch die Farbwahl der Paneele fügt sich die Haube in die Umgebung ein und wird Teil der Gestaltung von Dach oder Fassade.</li>
   <li><b>Einfache Montage und Einbringung</b>Modulare Bauweise aus Aluprofilen und Paneelen: Teile passen durch Türen und Treppenhäuser, die Montage auf der Baustelle ist schnell – und der Rückbau sortenrein.</li>
  </ol>
+
+ <h3 style="font-size:24px;margin-top:36px" id="stroemung">Strömungssimulation: ohne und mit Lufttrennung</h3>
+ <p>Zweidimensionale Strömungssimulation im Querschnitt der Haube. Die Luftteilchen sind nach ihrer Herkunft eingefärbt: blau Frischluft, rot Fortluft. Ohne Lufttrennung kreist die Fortluft unter dem Dach zurück zur Ansaugung, rund 80 % werden wieder angesaugt. Mit Lufttrennung verlässt die Fortluft die Haube vollständig über die Dachgitter.</p>
+ <figure class="simv"><video controls preload="metadata" playsinline muted width="1280" height="720" poster="/img/schallhaube-aufbau/stroemung-lufttrennung-de.webp" aria-label="Strömungssimulation im Querschnitt der Schallhaube, ohne und mit Lufttrennung"><source src="/img/schallhaube-aufbau/stroemung-lufttrennung-de.mp4" type="video/mp4"></video>
+ <figcaption><b>Simulation, 46 s, ohne Ton.</b> Rechenergebnis einer 2D-Simulation mit angenommenen Werten (Volumenstrom, Gitterwiderstand, schematisches Gerät) – Schätzung, keine Messung. Für Ihr Projekt rechnen wir mit den Gerätedaten.</figcaption></figure>
+ <div class="simk"><div><b>Ohne Lufttrennung</b>Die schnelle Fortluft reißt Luft unter dem Dach mit und bildet zwei Wirbel, die zurück zu den Ansaugseiten des Geräts drehen – die Anlage saugt ihre eigene warme (oder kalte) Abluft an.</div><div><b>Mit Lufttrennung</b>Zwei Trennwände über den Ventilatoren bilden einen eigenen Fortluftraum unter den Dachgittern. Die Zuluft strömt seitlich über die Wandgitter zum Gerät, Kurzschluss ausgeschlossen.</div></div>
 
  <h3 style="font-size:24px;margin-top:36px" id="zuluft-oben">Variante: Zuluft von oben, versetzt zur Abluft</h3>
  <p>Statt die Zuluft über Kulissen in den Seitenwänden anzusaugen, kommt sie von oben – über Zuluftkulissen am Dachrand, seitlich versetzt und tiefer als der mittige Abluftaustritt. Die Seitenwände sind dann geschlossen und bestehen nur noch aus ausbaubaren Paneelen für Service und Wartung.</p>

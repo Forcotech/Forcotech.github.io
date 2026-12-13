@@ -34,6 +34,7 @@ button,input,select{font:inherit;color:inherit}
 pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
 .mini{font-size:13px;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.simv{margin:18px 0 0;background:#0e1214;border-radius:12px;overflow:hidden}.simv video{display:block;width:100%;height:auto;background:#000}.simv figcaption{font-size:13px;color:#b5c2c4;padding:10px 14px}.simk{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.simk div{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:12px 14px;font-size:14px}.simk b{display:block;margin-bottom:4px}@media(max-width:700px){.simk{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -110,7 +111,7 @@ nav.nv a:hover,nav.nv a:focus-visible{background:var(--soft)}
 @media(min-width:900px){nav.nv{position:sticky;top:0;z-index:5}}
 </style>
 <nav class="nv" aria-label="Secciones"><div class="scroll">
-<a href="#iso3d">Vista 3D</a><a href="#beispiel">Caso práctico</a><a href="#typ">Tipo en detalle</a><a href="#frequenz">Frecuencias</a><a href="#massnahmen">Medidas</a><a href="#enteisung">Desescarche</a><a href="#koerperschall">Ruido estructural</a><a href="#kaeltemittel">Refrigerantes</a><a href="#hauben">Cerramientos acústicos</a><a href="#zuluft-oben">Aspiración por arriba</a><a href="#montage">Montaje</a><a href="#waende">Pantallas acústicas</a><a href="#rk200">Silenciador RK-200</a><a href="#abschaetzung">Estimación</a><a href="#checkliste">Lista de control</a>
+<a href="#iso3d">Vista 3D</a><a href="#beispiel">Caso práctico</a><a href="#typ">Tipo en detalle</a><a href="#frequenz">Frecuencias</a><a href="#massnahmen">Medidas</a><a href="#enteisung">Desescarche</a><a href="#koerperschall">Ruido estructural</a><a href="#kaeltemittel">Refrigerantes</a><a href="#hauben">Cerramientos acústicos</a><a href="#stroemung">Simulación de flujo</a><a href="#zuluft-oben">Aspiración por arriba</a><a href="#montage">Montaje</a><a href="#waende">Pantallas acústicas</a><a href="#rk200">Silenciador RK-200</a><a href="#abschaetzung">Estimación</a><a href="#checkliste">Lista de control</a>
 </div></nav>
 
 <style>
@@ -421,6 +422,12 @@ nav.nv a:hover,nav.nv a:focus-visible{background:var(--soft)}
   <li><b>Elemento arquitectónico</b>Gracias a la elección de color de los paneles, el cerramiento se integra en su entorno y pasa a formar parte del diseño de la cubierta o la fachada.</li>
   <li><b>Montaje e introducción sencillos</b>Construcción modular de perfiles de aluminio y paneles: las piezas pasan por puertas y escaleras, el montaje en obra es rápido – y el desmontaje permite separar por materiales.</li>
  </ol>
+
+ <h3 style="font-size:24px;margin-top:36px" id="stroemung">Simulación de flujo: sin y con separación de aire</h3>
+ <p>Simulación bidimensional del flujo en la sección del cerramiento. Las partículas de aire están coloreadas según su origen: azul aire fresco, rojo aire expulsado. Sin separación de aire, el aire expulsado recircula bajo el techo hacia la aspiración y se reaspira alrededor del 80 %. Con separación de aire, el aire expulsado sale por completo del cerramiento a través de las rejillas del techo.</p>
+ <figure class="simv"><video controls preload="metadata" playsinline muted width="1280" height="720" poster="/img/schallhaube-aufbau/stroemung-lufttrennung-en.webp" aria-label="Simulación de flujo en la sección del cerramiento acústico, sin y con separación de aire"><source src="/img/schallhaube-aufbau/stroemung-lufttrennung-en.mp4" type="video/mp4"></video>
+ <figcaption><b>Simulación, 46 s, sin sonido.</b> Resultado de una simulación 2D con valores supuestos (caudal, resistencia de las rejillas, equipo esquemático) – estimación, no medición. Para su proyecto calculamos con los datos del equipo.</figcaption></figure>
+ <div class="simk"><div><b>Sin separación de aire</b>El chorro rápido de aire expulsado arrastra el aire bajo el techo y forma dos remolinos que vuelven hacia los lados de aspiración del equipo – la instalación reaspira su propio aire expulsado caliente (o frío).</div><div><b>Con separación de aire</b>Dos tabiques sobre los ventiladores forman una cámara de expulsión propia bajo las rejillas del techo. El aire de admisión llega lateralmente por las rejillas de las paredes – sin cortocircuito.</div></div>
 
  <h3 style="font-size:24px;margin-top:36px" id="zuluft-oben">Variante: aspiración por arriba, desplazada respecto a la impulsión</h3>
  <p>En lugar de aspirar el aire mediante silenciadores en las paredes laterales, este entra por arriba – a través de silenciadores de aspiración en el borde del techo, desplazados lateralmente y más bajos que la salida de impulsión central. Las paredes laterales quedan cerradas y se componen solo de paneles desmontables para servicio y mantenimiento.</p>

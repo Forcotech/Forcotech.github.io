@@ -34,6 +34,7 @@ button,input,select{font:inherit;color:inherit}
 pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
 .mini{font-size:13px;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.simv{margin:18px 0 0;background:#0e1214;border-radius:12px;overflow:hidden}.simv video{display:block;width:100%;height:auto;background:#000}.simv figcaption{font-size:13px;color:#b5c2c4;padding:10px 14px}.simk{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.simk div{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:12px 14px;font-size:14px}.simk b{display:block;margin-bottom:4px}@media(max-width:700px){.simk{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -110,7 +111,7 @@ nav.nv a:hover,nav.nv a:focus-visible{background:var(--soft)}
 @media(min-width:900px){nav.nv{position:sticky;top:0;z-index:5}}
 </style>
 <nav class="nv" aria-label="Sezioni"><div class="scroll">
-<a href="#iso3d">Vista 3D</a><a href="#beispiel">Caso pratico</a><a href="#typ">Tipo in dettaglio</a><a href="#frequenz">Frequenze</a><a href="#massnahmen">Misure</a><a href="#enteisung">Sbrinamento</a><a href="#koerperschall">Rumore strutturale</a><a href="#kaeltemittel">Refrigeranti</a><a href="#hauben">Cabine acustiche</a><a href="#zuluft-oben">Aspirazione dall’alto</a><a href="#montage">Montaggio</a><a href="#waende">Barriere antirumore</a><a href="#rk200">Silenziatore RK-200</a><a href="#abschaetzung">Stima</a><a href="#checkliste">Checklist</a>
+<a href="#iso3d">Vista 3D</a><a href="#beispiel">Caso pratico</a><a href="#typ">Tipo in dettaglio</a><a href="#frequenz">Frequenze</a><a href="#massnahmen">Misure</a><a href="#enteisung">Sbrinamento</a><a href="#koerperschall">Rumore strutturale</a><a href="#kaeltemittel">Refrigeranti</a><a href="#hauben">Cabine acustiche</a><a href="#stroemung">Simulazione fluidodinamica</a><a href="#zuluft-oben">Aspirazione dall’alto</a><a href="#montage">Montaggio</a><a href="#waende">Barriere antirumore</a><a href="#rk200">Silenziatore RK-200</a><a href="#abschaetzung">Stima</a><a href="#checkliste">Checklist</a>
 </div></nav>
 
 <style>
@@ -421,6 +422,12 @@ nav.nv a:hover,nav.nv a:focus-visible{background:var(--soft)}
   <li><b>Elemento architettonico</b>Grazie alla scelta del colore dei pannelli la cabina si integra nell’ambiente e diventa parte del progetto della copertura o della facciata.</li>
   <li><b>Montaggio e trasporto semplici</b>Costruzione modulare in profili di alluminio e pannelli: i pezzi passano da porte e vani scala, il montaggio in cantiere è rapido – e lo smontaggio permette la separazione per materiale.</li>
  </ol>
+
+ <h3 style="font-size:24px;margin-top:36px" id="stroemung">Simulazione fluidodinamica: senza e con separazione dell’aria</h3>
+ <p>Simulazione fluidodinamica bidimensionale nella sezione della cabina. Le particelle d’aria sono colorate secondo la loro provenienza: blu aria fresca, rosso aria espulsa. Senza separazione dell’aria, l’aria espulsa ricircola sotto il tetto verso l’aspirazione e circa l’80 % viene riaspirato. Con la separazione dell’aria, l’aria espulsa lascia completamente la cabina attraverso le griglie del tetto.</p>
+ <figure class="simv"><video controls preload="metadata" playsinline muted width="1280" height="720" poster="/img/schallhaube-aufbau/stroemung-lufttrennung-en.webp" aria-label="Simulazione fluidodinamica nella sezione della cabina acustica, senza e con separazione dell’aria"><source src="/img/schallhaube-aufbau/stroemung-lufttrennung-en.mp4" type="video/mp4"></video>
+ <figcaption><b>Simulazione, 46 s, senza audio.</b> Risultato di una simulazione 2D con valori ipotizzati (portata, resistenza delle griglie, apparecchio schematico) – stima, non misura. Per il vostro progetto calcoliamo con i dati dell’apparecchio.</figcaption></figure>
+ <div class="simk"><div><b>Senza separazione dell’aria</b>Il getto veloce di aria espulsa trascina l’aria sotto il tetto e forma due vortici che tornano verso i lati di aspirazione dell’apparecchio – l’impianto riaspira la propria aria espulsa calda (o fredda).</div><div><b>Con separazione dell’aria</b>Due pareti divisorie sopra i ventilatori formano una camera di espulsione separata sotto le griglie del tetto. L’aria di rinnovo arriva lateralmente dalle griglie delle pareti – nessun cortocircuito.</div></div>
 
  <h3 style="font-size:24px;margin-top:36px" id="zuluft-oben">Variante: aspirazione dall’alto, sfalsata rispetto alla mandata</h3>
  <p>Invece di aspirare l’aria tramite silenziatori nelle pareti laterali, essa arriva dall’alto – attraverso silenziatori di aspirazione sul bordo del tetto, sfalsati lateralmente e più in basso rispetto all’uscita di mandata centrale. Le pareti laterali restano così chiuse e sono composte solo da pannelli smontabili per assistenza e manutenzione.</p>

@@ -34,6 +34,7 @@ button,input,select{font:inherit;color:inherit}
 pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
 .mini{font-size:13px;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.simv{margin:18px 0 0;background:#0e1214;border-radius:12px;overflow:hidden}.simv video{display:block;width:100%;height:auto;background:#000}.simv figcaption{font-size:13px;color:#b5c2c4;padding:10px 14px}.simk{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.simk div{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:12px 14px;font-size:14px}.simk b{display:block;margin-bottom:4px}@media(max-width:700px){.simk{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -110,7 +111,7 @@ nav.nv a:hover,nav.nv a:focus-visible{background:var(--soft)}
 @media(min-width:900px){nav.nv{position:sticky;top:0;z-index:5}}
 </style>
 <nav class="nv" aria-label="Sections"><div class="scroll">
-<a href="#iso3d">Vue 3D</a><a href="#beispiel">Cas pratique</a><a href="#typ">Type en détail</a><a href="#frequenz">Fréquences</a><a href="#massnahmen">Mesures</a><a href="#enteisung">Dégivrage</a><a href="#koerperschall">Bruit solidien</a><a href="#kaeltemittel">Fluides frigorigènes</a><a href="#hauben">Caissons acoustiques</a><a href="#zuluft-oben">Aspiration par le haut</a><a href="#montage">Montage</a><a href="#waende">Écrans antibruit</a><a href="#rk200">Silencieux RK-200</a><a href="#abschaetzung">Estimation</a><a href="#checkliste">Liste de contrôle</a>
+<a href="#iso3d">Vue 3D</a><a href="#beispiel">Cas pratique</a><a href="#typ">Type en détail</a><a href="#frequenz">Fréquences</a><a href="#massnahmen">Mesures</a><a href="#enteisung">Dégivrage</a><a href="#koerperschall">Bruit solidien</a><a href="#kaeltemittel">Fluides frigorigènes</a><a href="#hauben">Caissons acoustiques</a><a href="#stroemung">Simulation des flux d’air</a><a href="#zuluft-oben">Aspiration par le haut</a><a href="#montage">Montage</a><a href="#waende">Écrans antibruit</a><a href="#rk200">Silencieux RK-200</a><a href="#abschaetzung">Estimation</a><a href="#checkliste">Liste de contrôle</a>
 </div></nav>
 
 <style>
@@ -421,6 +422,12 @@ nav.nv a:hover,nav.nv a:focus-visible{background:var(--soft)}
   <li><b>Élément architectural</b>Grâce au choix de couleur des panneaux, le caisson s’intègre à son environnement et devient partie de la conception de la toiture ou de la façade.</li>
   <li><b>Montage et acheminement simples</b>Construction modulaire en profilés aluminium et panneaux : les pièces passent par les portes et cages d’escalier, le montage sur site est rapide – et le démontage permet un tri par matériau.</li>
  </ol>
+
+ <h3 style="font-size:24px;margin-top:36px" id="stroemung">Simulation des flux d’air : sans et avec séparation d’air</h3>
+ <p>Simulation bidimensionnelle des flux d’air dans la coupe du caisson. Les particules sont colorées selon leur origine : bleu air neuf, rouge air rejeté. Sans séparation d’air, l’air rejeté circule sous le toit vers l’aspiration et environ 80 % est réaspiré. Avec séparation d’air, l’air rejeté quitte entièrement le caisson par les grilles de toit.</p>
+ <figure class="simv"><video controls preload="metadata" playsinline muted width="1280" height="720" poster="/img/schallhaube-aufbau/stroemung-lufttrennung-fr.webp" aria-label="Simulation des flux d’air dans la coupe du caisson acoustique, sans et avec séparation d’air"><source src="/img/schallhaube-aufbau/stroemung-lufttrennung-fr.mp4" type="video/mp4"></video>
+ <figcaption><b>Simulation, 46 s, sans son.</b> Résultat d’une simulation 2D avec des valeurs supposées (débit, résistance des grilles, unité schématique) – estimation, pas une mesure. Pour votre projet, nous calculons avec les données de l’unité.</figcaption></figure>
+ <div class="simk"><div><b>Sans séparation d’air</b>Le jet rapide d’air rejeté entraîne l’air sous le toit et forme deux tourbillons qui reviennent vers les faces d’aspiration de l’appareil – l’installation réaspire son propre air rejeté chaud (ou froid).</div><div><b>Avec séparation d’air</b>Deux cloisons au-dessus des ventilateurs forment une chambre de rejet propre sous les grilles de toit. L’air neuf arrive latéralement par les grilles des parois – aucun court-circuit.</div></div>
 
  <h3 style="font-size:24px;margin-top:36px" id="zuluft-oben">Variante : aspiration par le haut, décalée par rapport au soufflage</h3>
  <p>Au lieu d’aspirer l’air par des silencieux dans les parois latérales, il arrive par le haut – par des silencieux d’aspiration en bord de toit, décalés latéralement et plus bas que la sortie de soufflage centrale. Les parois latérales sont alors fermées et ne se composent que de panneaux démontables pour le service et la maintenance.</p>

@@ -34,6 +34,7 @@ button,input,select{font:inherit;color:inherit}
 pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
 .mini{font-size:13px;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.simv{margin:18px 0 0;background:#0e1214;border-radius:12px;overflow:hidden}.simv video{display:block;width:100%;height:auto;background:#000}.simv figcaption{font-size:13px;color:#b5c2c4;padding:10px 14px}.simk{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.simk div{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:12px 14px;font-size:14px}.simk b{display:block;margin-bottom:4px}@media(max-width:700px){.simk{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -110,7 +111,7 @@ nav.nv a:hover,nav.nv a:focus-visible{background:var(--soft)}
 @media(min-width:900px){nav.nv{position:sticky;top:0;z-index:5}}
 </style>
 <nav class="nv" aria-label="Sections"><div class="scroll">
-<a href="#iso3d">3D view</a><a href="#beispiel">Case study</a><a href="#typ">Type in detail</a><a href="#frequenz">Frequencies</a><a href="#massnahmen">Measures</a><a href="#enteisung">Defrosting</a><a href="#koerperschall">Structure-borne noise</a><a href="#kaeltemittel">Refrigerants</a><a href="#hauben">Enclosures</a><a href="#zuluft-oben">Air intake from above</a><a href="#montage">Installation</a><a href="#waende">Noise barriers</a><a href="#rk200">Silencer RK-200</a><a href="#abschaetzung">Estimate</a><a href="#checkliste">Checklist</a>
+<a href="#iso3d">3D view</a><a href="#beispiel">Case study</a><a href="#typ">Type in detail</a><a href="#frequenz">Frequencies</a><a href="#massnahmen">Measures</a><a href="#enteisung">Defrosting</a><a href="#koerperschall">Structure-borne noise</a><a href="#kaeltemittel">Refrigerants</a><a href="#hauben">Enclosures</a><a href="#stroemung">Airflow simulation</a><a href="#zuluft-oben">Air intake from above</a><a href="#montage">Installation</a><a href="#waende">Noise barriers</a><a href="#rk200">Silencer RK-200</a><a href="#abschaetzung">Estimate</a><a href="#checkliste">Checklist</a>
 </div></nav>
 
 <style>
@@ -421,6 +422,12 @@ nav.nv a:hover,nav.nv a:focus-visible{background:var(--soft)}
   <li><b>Architectural element</b>With the choice of panel colour the enclosure blends into its surroundings and becomes part of the roof or façade design.</li>
   <li><b>Simple installation and transport to site</b>Modular construction of aluminium profiles and panels: parts fit through doors and stairwells, installation on site is fast – and dismantling separates materials cleanly.</li>
  </ol>
+
+ <h3 style="font-size:24px;margin-top:36px" id="stroemung">Airflow simulation: without and with air separation</h3>
+ <p>Two-dimensional airflow simulation in the cross-section of the enclosure. The air particles are coloured by origin: blue fresh air, red discharge air. Without air separation the discharge air circulates under the roof back to the intake and around 80 % is drawn back in. With air separation the discharge air leaves the enclosure entirely through the roof grilles.</p>
+ <figure class="simv"><video controls preload="metadata" playsinline muted width="1280" height="720" poster="/img/schallhaube-aufbau/stroemung-lufttrennung-en.webp" aria-label="Airflow simulation in the cross-section of the acoustic enclosure, without and with air separation"><source src="/img/schallhaube-aufbau/stroemung-lufttrennung-en.mp4" type="video/mp4"></video>
+ <figcaption><b>Simulation, 46 s, no sound.</b> Result of a 2D simulation with assumed values (airflow, grille resistance, schematic unit) – an estimate, not a measurement. For your project we calculate with the unit data.</figcaption></figure>
+ <div class="simk"><div><b>Without air separation</b>The fast discharge jet entrains air under the roof and forms two vortices that turn back to the intake sides of the unit – the unit draws in its own warm (or cold) exhaust air.</div><div><b>With air separation</b>Two partition walls above the fans form a separate discharge chamber under the roof grilles. Supply air flows sideways through the wall grilles to the unit – no short-circuit.</div></div>
 
  <h3 style="font-size:24px;margin-top:36px" id="zuluft-oben">Variant: air intake from above, offset from the exhaust</h3>
  <p>Instead of drawing in the supply air through silencers in the side walls, it comes from above – through intake silencers at the roof edge, offset to the side and lower than the central exhaust outlet. The side walls are then closed and consist only of removable panels for service and maintenance.</p>

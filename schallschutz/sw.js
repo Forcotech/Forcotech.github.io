@@ -1,5 +1,5 @@
 // Offline-Cache der Schallschutz-App. Bei jeder inhaltlichen Änderung VERSION erhöhen.
-const VERSION = 'schallschutz-v6';
+const VERSION = 'schallschutz-v7';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'three.min.js',
   'fonts/inter-latin-400-normal.woff2', 'fonts/inter-latin-600-normal.woff2',
   'fonts/inter-tight-latin-600-normal.woff2', 'fonts/inter-tight-latin-700-normal.woff2',
@@ -15,6 +15,6 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(fetch(e.request).then(r => {
-    const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); return r;
+    if (r.status === 200 && !/\.mp4$/.test(new URL(e.request.url).pathname)) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); } return r;
   }).catch(() => caches.match(e.request, {ignoreSearch: true}).then(m => m || caches.match('index.html'))));
 });

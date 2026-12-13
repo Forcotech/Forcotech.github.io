@@ -118,7 +118,7 @@ Abschnitt „Messwerte im Hallraum“ (#hallraum) auf der HSA3-Seite: Daten und 
 hsa3/_src/de.html und en.html ein – `python3 tools/build_hallraum.py`.
 
 Danach `python3 tools/build_loesungen.py` und zuletzt `python3 tools/build_news.py` (Navigation, Sitemap).
-Hauptmenü (Lösungen · Methode · Beispiele · Im Aufbau · News · Kontakt) steht in tools/build_news.py (nav), auf den Startseiten index.html, en/index.html, fr/index.html und auf leitfaden/index.html.
+Hauptmenü (Lösungen · Methode · Beispiele · Wissen → Schallschutz-App · Im Aufbau · News · Kontakt) steht in tools/build_news.py (nav), auf den Startseiten index.html, en/index.html, fr/index.html und auf leitfaden/index.html.
 
 ## Projekte im Aufbau
 

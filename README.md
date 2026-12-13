@@ -162,6 +162,14 @@ setzt den Block in DE/EN/FR, build_sprachen.py setzt ihn für IT/ES (nicht über
 Konfigurator live sind. Seit 12.12.2026 heißt der Menüknopf „Planungstool“ (EN Planning tool, FR Outil de planification,
 IT Tool di progettazione, ES Herramienta de diseño; `T[...]["cfg"]` in tools/build_news.py). Gestaltung am Ende von `style.css`.
 
+## Startseite: Schallschutz-App
+
+Abschnitt `#schallschutz-app` auf allen fünf Startseiten (zwischen `<!-- SCHALLSCHUTZAPP:START -->` und
+`<!-- SCHALLSCHUTZAPP:END -->`, direkt nach dem Planungstool-Block): Hinweis auf die Schallschutz-App mit Inhaltsliste,
+Knöpfen „App öffnen“ und „Strömungssimulation ansehen“ und Bildschirmfoto der 3D-Ansicht
+(`img/schallschutz-app/app-3d-<sprache>.webp`). Texte DE/EN/FR/IT/ES in `tools/startseite_schallschutz.py`;
+`python3 tools/startseite_schallschutz.py` setzt den Block in DE/EN/FR, build_sprachen.py für IT/ES. Gestaltung am Ende von `style.css`.
+
 ## Startseite: Claim und Anfrageformular
 
 Claim im Kopf („Ruhe für die Nachbarn. Leistung für die Anlage.“, mit Suchbegriff-Zeile im selben <h1>) und das

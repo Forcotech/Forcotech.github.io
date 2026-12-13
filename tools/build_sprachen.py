@@ -27,6 +27,7 @@ import build_news as bn  # noqa: E402
 import startseite_anfrage as sa  # noqa: E402
 import leitfaden_rz as lrz  # noqa: E402
 import startseite_planungstool as spt  # noqa: E402
+import startseite_schallschutz as ssa  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 HERE = ROOT / "tools" / "sprachen"
@@ -221,8 +222,10 @@ def home(lang, d):
     src = re.sub(r'<section id="contact">.*?</section>', '<section id="contact"></section>', src, flags=re.S)
     src = re.sub(r'<h1>.*?</h1>\s*<p class="lead">.*?</p>', "<h1></h1>\n      <p class=\"lead\"></p>", src, count=1, flags=re.S)
     src = re.sub(re.escape(spt.START) + r".*?" + re.escape(spt.END), spt.START + spt.END, src, flags=re.S)  # eigene IT/ES-Texte
+    src = re.sub(re.escape(ssa.START) + r".*?" + re.escape(ssa.END), ssa.START + ssa.END, src, flags=re.S)  # Schallschutz-App
     s = rz_band(strip_en_marks(links(translate(src, d, "/en/"), lang)), lang)
     s = pt_block(s, lang)
+    s = re.sub(re.escape(ssa.START) + r".*?" + re.escape(ssa.END) + r"\n?", lambda m: ssa.block(lang), s, flags=re.S)
     L = bn.T[lang]
     s = s.replace('<html lang="en">', f'<html lang="{lang}">', 1)
     s = s.replace('content="en_GB"', f'content="{L["locale"]}"')

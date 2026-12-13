@@ -35,6 +35,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scr
 .mini{font-size:13px;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .simv{margin:18px 0 0;background:#0e1214;border-radius:12px;overflow:hidden}.simv video{display:block;width:100%;height:auto;background:#000}.simv figcaption{font-size:13px;color:#b5c2c4;padding:10px 14px}.simk{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.simk div{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:12px 14px;font-size:14px}.simk b{display:block;margin-bottom:4px}@media(max-width:700px){.simk{grid-template-columns:1fr}}
+.cta{margin-top:28px;display:grid;grid-template-columns:1fr;gap:16px;padding:22px 24px;border-radius:14px;background:var(--band);color:#fff}.cta h3{margin:0 0 6px;font-size:21px;color:#fff}.cta p{margin:0;color:#d8e6e7;font-size:15px;max-width:720px}.cta-b{display:flex;flex-wrap:wrap;gap:10px}.cta .cb{display:inline-block;padding:11px 18px;border-radius:9px;font:600 15px/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer;border:1.5px solid #fff;background:#fff;color:var(--band)}.cta .cb.s{background:transparent;color:#fff}.cta .cb:hover{opacity:.9}
 </style>
 </head>
 <body>
@@ -663,6 +664,10 @@ footer{background:var(--band);color:#cfe6e4;padding:28px 0;font-size:14px}footer
  <p class="lead">Fehlt eines davon, wird geraten. Abhaken speichert nur in deinem Browser.</p>
  <ul class="ck" id="ck"></ul>
  <div class="bt"><button id="cp">Liste als Text kopieren</button><button class="s" id="cr">Häkchen zurücksetzen</button><span id="cm" class="mini" aria-live="polite"></span></div>
+ <div class="cta" id="anfrage-cta">
+  <div><h3>Projekt besprechen</h3><p>Senden Sie uns die Angaben aus der Checkliste – wir legen die Haube projektbezogen aus und erstellen das Angebot.</p></div>
+  <div class="cta-b"><a class="cb" href="/#kontakt">Anfrage stellen</a><button class="cb s" id="cmail">Checkliste per E-Mail senden</button><a class="cb s" href="/konfigurator/">Zum Planungstool</a></div>
+ </div>
 </div></section>
 <footer><div class="w">Technische Orientierungshilfe von ForCoTech – ein Produkt der ABSORA GmbH, ausgelegt von Silent Engineering di Romolo Vicari. Alle Zahlen sind Richtwerte und ersetzen keine projektbezogene Auslegung, Prognose oder Statik. Anfragen: <a href="mailto:info@forcotech.com">info@forcotech.com</a> · <a href="/">forcotech.com</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a><span id="iosHint" hidden> · iPhone/iPad: Teilen → „Zum Home-Bildschirm“ installiert die App.</span></div></footer>
 
@@ -947,6 +952,7 @@ const ck=$('#ck');
 ck.innerHTML=CK.map((c,i)=>`<li><label><input type="checkbox" id="ck${i}" ${st[i]?'checked':''}><span>${c[0]}<small>${c[1]}</small></span></label></li>`).join('');
 ck.addEventListener('change',e=>{const i=e.target.id.slice(2);st[i]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(x){}});
 $('#cr').addEventListener('click',()=>{st={};try{localStorage.removeItem(KEY)}catch(x){}ck.querySelectorAll('input').forEach(c=>c.checked=false);$('#cm').textContent='Zurückgesetzt'});
+$('#cmail').addEventListener('click',()=>{const t='Checkliste Schallschutz-Anfrage\n'+CK.map((c,i)=>`${st[i]?'[x]':'[ ]'} ${c[0]} – ${c[1]}`).join('\n');location.href='mailto:info@forcotech.com?subject='+encodeURIComponent('Schallschutz-Anfrage')+'&body='+encodeURIComponent(t)});
 $('#cp').addEventListener('click',async()=>{const t='Checkliste Schallschutz-Anfrage\n'+CK.map((c,i)=>`${st[i]?'[x]':'[ ]'} ${c[0]} – ${c[1]}`).join('\n');try{await navigator.clipboard.writeText(t);$('#cm').textContent='Kopiert'}catch(e){$('#cm').textContent='Kopieren nicht möglich – bitte markieren und manuell kopieren'}});
 
 /* Praxisbeispiel */

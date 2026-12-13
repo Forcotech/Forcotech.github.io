@@ -23,6 +23,7 @@ L = {
   unit="Anlage (Hersteller / Modell)", unit_ph="z. B. York YMAE0260", count="Anzahl Geräte",
   msg="Nachricht", msg_ph="z. B. Richtwert nachts, Abstand zum Nachbarn, Dachaufstellung, Termin …",
   file="Datenblatt, Plan oder Foto (optional · PDF oder Bild, max. 10 MB)",
+  photos="Fotos vom Aufstellort (optional, bis 6)", photos_hint="Hilfreich: Gerät von vorne und von der Seite, Verrohrung und Kabeltrassen am Boden, Untergrund bzw. Fundament, Umgebung mit Nachbarfenstern. Die Fotos werden vor dem Senden verkleinert, Standortdaten (GPS) entfernt. Bitte keine Personen fotografieren.", photos_btn="Fotos auswählen oder aufnehmen",
   privacy_sum="Datenschutzhinweise zu dieser Anfrage",
   privacy=("<p><b>Verantwortlicher:</b> Silent Engineering di Romolo Vicari (Marke ForCoTech), Via Trento 22, 23875 Osnago (LC), Italien · <a href=\"mailto:info@forcotech.com\">info@forcotech.com</a></p>"
            "<p><b>Zweck:</b> Ihre Angaben und ein ggf. beigefügtes Datenblatt verwenden wir ausschließlich zur Bearbeitung Ihrer Anfrage und zur Erstellung eines Angebots. Soweit dafür nötig, geben wir die technischen Projektangaben an unseren Fertigungspartner weiter; keine Weitergabe zu Werbezwecken.</p>"
@@ -48,6 +49,7 @@ L = {
   unit="Unit (manufacturer / model)", unit_ph="e.g. York YMAE0260", count="Number of units",
   msg="Message", msg_ph="e.g. night-time limit, distance to neighbours, rooftop installation, schedule …",
   file="Data sheet, drawing or photo (optional · PDF or image, max. 10 MB)",
+  photos="Photos of the site (optional, up to 6)", photos_hint="Helpful: unit from the front and side, pipework and cable trays at floor level, base or foundation, surroundings with neighbouring windows. Photos are reduced in size and location data (GPS) removed before sending. Please do not photograph people.", photos_btn="Choose or take photos",
   privacy_sum="Privacy information for this enquiry",
   privacy=("<p><b>Controller:</b> Silent Engineering di Romolo Vicari (brand ForCoTech), Via Trento 22, 23875 Osnago (LC), Italy · <a href=\"mailto:info@forcotech.com\">info@forcotech.com</a></p>"
            "<p><b>Purpose:</b> we use your details and any attached data sheet solely to handle your enquiry and prepare a quotation. Where necessary, we pass the technical project data to our manufacturing partner; no disclosure for advertising.</p>"
@@ -73,6 +75,7 @@ L = {
   unit="Appareil (fabricant / modèle)", unit_ph="p. ex. York YMAE0260", count="Nombre d’appareils",
   msg="Message", msg_ph="p. ex. limite de nuit, distance aux voisins, installation en toiture, délai …",
   file="Fiche technique, plan ou photo (facultatif · PDF ou image, max. 10 Mo)",
+  photos="Photos du site (facultatif, jusqu’à 6)", photos_hint="Utile : appareil de face et de côté, tuyauteries et chemins de câbles au sol, support ou fondation, environnement avec les fenêtres voisines. Les photos sont réduites et les données de localisation (GPS) supprimées avant l’envoi. Merci de ne pas photographier de personnes.", photos_btn="Choisir ou prendre des photos",
   privacy_sum="Informations sur la protection des données",
   privacy=("<p><b>Responsable :</b> Silent Engineering di Romolo Vicari (marque ForCoTech), Via Trento 22, 23875 Osnago (LC), Italie · <a href=\"mailto:info@forcotech.com\">info@forcotech.com</a></p>"
            "<p><b>Finalité :</b> vos données et une éventuelle fiche technique servent uniquement au traitement de votre demande et à l’établissement d’une offre. Si nécessaire, nous transmettons les données techniques du projet à notre partenaire de fabrication ; aucune transmission à des fins publicitaires.</p>"
@@ -109,6 +112,9 @@ FORM = """<section id="{sec}">
           <label class="f">{place}<input id="q_place"></label>
           <label class="f">{msg}<textarea id="q_msg" rows="3" placeholder="{msg_ph}"></textarea></label>
           <label class="f">{file}<input id="q_file" type="file" accept=".pdf,application/pdf,image/png,image/jpeg"></label>
+          <div class="f qph"><span class="qph-l">{photos}</span><span class="qph-h">{photos_hint}</span>
+            <label class="btn ghost qph-b"><input id="q_photos" type="file" accept="image/*" multiple>{photos_btn}</label>
+            <ul class="qph-list" id="q_phlist"></ul></div>
           <div class="hp" aria-hidden="true"><input id="qHp" tabindex="-1" autocomplete="off"></div>
           <details class="privacy"><summary>{privacy_sum}</summary>{privacy}</details>
           <label class="chk"><input type="checkbox" id="qConsent"><span>{consent}</span></label>
@@ -172,6 +178,7 @@ L["it/index.html"] = dict(
   unit="Apparecchio (costruttore / modello)", unit_ph="ad es. York YMAE0260", count="Numero di apparecchi",
   msg="Messaggio", msg_ph="ad es. limite notturno, distanza dai vicini, installazione su tetto, tempistiche …",
   file="Scheda tecnica, disegno o foto (facoltativo · PDF o immagine, max. 10 MB)",
+  photos="Foto del luogo di installazione (facoltative, fino a 6)", photos_hint="Utili: apparecchio di fronte e di lato, tubazioni e canaline a pavimento, basamento o fondazione, dintorni con finestre vicine. Le foto vengono ridotte e i dati di posizione (GPS) rimossi prima dell’invio. Non fotografate persone.", photos_btn="Scegli o scatta foto",
   privacy_sum="Informativa privacy per questa richiesta",
   privacy=("<p><b>Titolare del trattamento:</b> Silent Engineering di Romolo Vicari (marchio ForCoTech), Via Trento 22, 23875 Osnago (LC), Italia · <a href=\"mailto:info@forcotech.com\">info@forcotech.com</a></p>"
            "<p><b>Finalità:</b> utilizziamo i vostri dati ed eventuali schede tecniche allegate esclusivamente per gestire la richiesta e preparare un’offerta. Ove necessario, trasmettiamo i dati tecnici del progetto al nostro partner di produzione; nessuna cessione a fini pubblicitari.</p>"
@@ -197,6 +204,7 @@ L["es/index.html"] = dict(
   unit="Equipo (fabricante / modelo)", unit_ph="p. ej. York YMAE0260", count="Número de equipos",
   msg="Mensaje", msg_ph="p. ej. límite nocturno, distancia a los vecinos, instalación en cubierta, plazos …",
   file="Ficha técnica, plano o foto (opcional · PDF o imagen, máx. 10 MB)",
+  photos="Fotos del lugar de instalación (opcional, hasta 6)", photos_hint="Útil: equipo de frente y de lado, tuberías y bandejas de cables a nivel del suelo, base o cimentación, entorno con ventanas vecinas. Las fotos se reducen y los datos de ubicación (GPS) se eliminan antes del envío. Por favor, no fotografíe personas.", photos_btn="Elegir o hacer fotos",
   privacy_sum="Información sobre privacidad para esta solicitud",
   privacy=("<p><b>Responsable del tratamiento:</b> Silent Engineering di Romolo Vicari (marca ForCoTech), Via Trento 22, 23875 Osnago (LC), Italia · <a href=\"mailto:info@forcotech.com\">info@forcotech.com</a></p>"
            "<p><b>Finalidad:</b> utilizamos sus datos y la ficha técnica adjunta, en su caso, exclusivamente para gestionar su solicitud y preparar una oferta. Cuando es necesario, transmitimos los datos técnicos del proyecto a nuestro socio de fabricación; sin cesión con fines publicitarios.</p>"

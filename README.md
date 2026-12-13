@@ -186,7 +186,8 @@ geprüft (`tools/check.py --root _site`). Voraussetzung: Settings → Pages → 
 ## Schallschutz-App (PWA)
 
 /schallschutz/ (nur Deutsch, handgeschriebene Seite `schallschutz/index.html`): interaktive Übersicht zu Anlagentypen,
-Luftführung, Schallquellen, Frequenzen, Maßnahmen, Enteisung, Körperschall, Schallhauben und Schallwänden mit drehbaren
+Luftführung, Schallquellen, Frequenzen, Maßnahmen, Enteisung, Körperschall, Kältemitteln (R290, A2L, A1, CO₂, NH₃ mit
+UEG-Rechner), Schallhauben, Schallwänden und dem Abluft-Schalldämpfer RK-200 mit drehbaren
 3D-Modellen (three.js r128, lokal in `schallschutz/three.min.js`) und Rechnern. Installierbar als Web-App über
 `schallschutz/manifest.webmanifest` und `schallschutz/sw.js` (Offline-Cache). Schriften lokal in `schallschutz/fonts/`,
 keine externen Dienste. Nach jeder Änderung an der App in `sw.js` die Konstante `VERSION` hochzählen, damit installierte

@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schallschutz an TGA-Anlagen</title>
-
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1d2122">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -110,7 +109,7 @@ nav.nv a:hover,nav.nv a:focus-visible{background:var(--soft)}
 @media(min-width:900px){nav.nv{position:sticky;top:0;z-index:5}}
 </style>
 <nav class="nv" aria-label="Abschnitte"><div class="scroll">
-<a href="#iso3d">3D-Ansicht</a><a href="#beispiel">Praxisbeispiel</a><a href="#typ">Typ im Detail</a><a href="#frequenz">Frequenzen</a><a href="#massnahmen">Maßnahmen</a><a href="#enteisung">Enteisung</a><a href="#koerperschall">Körperschall</a><a href="#hauben">Schallhauben</a><a href="#waende">Schallwände</a><a href="#abschaetzung">Abschätzung</a><a href="#checkliste">Checkliste</a>
+<a href="#iso3d">3D-Ansicht</a><a href="#beispiel">Praxisbeispiel</a><a href="#typ">Typ im Detail</a><a href="#frequenz">Frequenzen</a><a href="#massnahmen">Maßnahmen</a><a href="#enteisung">Enteisung</a><a href="#koerperschall">Körperschall</a><a href="#kaeltemittel">Kältemittel</a><a href="#hauben">Schallhauben</a><a href="#waende">Schallwände</a><a href="#rk200">Schalldämpfer RK-200</a><a href="#abschaetzung">Abschätzung</a><a href="#checkliste">Checkliste</a>
 </div></nav>
 
 <style>
@@ -146,6 +145,7 @@ nav.nv a:hover,nav.nv a:focus-visible{background:var(--soft)}
   <label><input type="checkbox" id="v3N" checked>Schallquellen</label>
   <label><input type="checkbox" id="v3I">Innenleben / Einblick</label>
   <label><input type="checkbox" id="v3L" checked>Beschriftung</label>
+  <label><input type="checkbox" id="v3G">Kältemittel-Leck (R290)</label>
   <label><input type="checkbox" id="v3R">Automatisch drehen</label>
  </div>
  <p class="mini">Typ-Modelle sind schematisch mit typischen Proportionen; die Praxisbeispiele sind maßstäblich nach Angebot.</p>
@@ -294,6 +294,82 @@ nav.nv a:hover,nav.nv a:focus-visible{background:var(--soft)}
 .ru b{font-family:"Inter Tight",sans-serif;font-size:17px}
 @media(max-width:600px){.ru{grid-template-columns:minmax(0,1fr);gap:4px}}
 </style>
+
+<style>
+.rt{width:100%;border-collapse:collapse;font-size:15px;min-width:820px}
+.rt th,.rt td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.rt th{font-size:13px;color:var(--mut);font-weight:600}
+.rt td b{font-family:"Inter Tight",sans-serif;font-size:16px}
+.cls{display:inline-block;min-width:3.2em;text-align:center;padding:2px 8px;border-radius:6px;font-weight:700;font-size:14px}
+.c-A1{background:light-dark(#e1efe4,#1c3423);color:light-dark(#1e5a2d,#9fd9ad)}
+.c-A2L{background:light-dark(#fff0d2,#3a2f12);color:light-dark(#7a5300,#ffd27a)}
+.c-A3{background:light-dark(#ffe0e0,#3d1c1c);color:light-dark(#a01818,#ff9d9d)}
+.c-B2L{background:light-dark(#ece3f7,#2c2238);color:light-dark(#5b2d91,#cdb0f2)}
+.mxw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 40px;align-items:start;margin:8px 0 28px}
+@media(max-width:860px){.mxw{grid-template-columns:minmax(0,1fr)}}
+.mx{display:grid;grid-template-columns:6.5em repeat(4,minmax(0,1fr));gap:4px;font-size:14px}
+.mx div{padding:8px 6px;border-radius:6px;text-align:center;background:var(--soft)}
+.mx .h{background:none;color:var(--mut);font-size:13px}
+.mx .rh{text-align:left;background:none;font-weight:600}
+.hv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;margin:14px 0 4px;border-radius:12px;overflow:hidden}
+.hv div{padding:14px 16px;background:var(--soft);border-right:1px solid var(--line)}
+.hv b{display:block;font-family:"Inter Tight",sans-serif;font-size:17px;margin-bottom:4px}
+.hv div:nth-child(1) b{color:#c77700}.hv div:nth-child(2) b{color:var(--red)}.hv div:nth-child(3) b{color:var(--acc)}
+.km4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 32px;margin-top:10px}
+.km4 div{padding:14px 0;border-top:3px solid var(--line)}
+.km4 b{display:flex;gap:10px;align-items:center;font-family:"Inter Tight",sans-serif;font-size:18px;margin-bottom:6px}
+.gauge{height:16px;border-radius:8px;background:var(--soft);position:relative;overflow:hidden;margin:8px 0 4px}
+.gauge i{position:absolute;left:0;top:0;bottom:0;border-radius:8px}
+</style>
+<section id="kaeltemittel"><div class="w">
+ <h2>Kältemittel: Was R290 & Co. für Haube und Wand bedeuten</h2>
+ <p class="lead">Die F-Gase-Verordnung (EU) 2024/573 drängt teilfluorierte Kältemittel mit hohem Treibhauspotenzial schrittweise aus dem Markt. Neue Wärmepumpen und Kaltwassersätze laufen deshalb zunehmend mit Propan (R290), mit A2L-Kältemitteln oder mit CO₂. Akustisch ändert sich wenig – sicherheitstechnisch viel: Eine Haube darf aus einem kleinen Leck keine explosionsfähige Wolke machen.</p>
+ <div class="mxw">
+  <div>
+   <h3>Sicherheitsgruppen nach ISO 817 / EN 378</h3>
+   <p>Der Buchstabe steht für die Giftigkeit (A geringer, B höher), die Ziffer für die Brennbarkeit.</p>
+   <div class="mx">
+    <div class="h"></div><div class="h">1 nicht brennbar</div><div class="h">2L schwer entflammbar</div><div class="h">2 entflammbar</div><div class="h">3 hoch entflammbar</div>
+    <div class="rh">A geringe Toxizität</div><div class="c-A1">R410A, R134a, R513A, R515B, R744</div><div class="c-A2L">R32, R454B, R1234ze, R1234yf</div><div>R152a</div><div class="c-A3">R290, R600a, R1270</div>
+    <div class="rh">B höhere Toxizität</div><div>–</div><div class="c-B2L">R717 (Ammoniak)</div><div>–</div><div>–</div>
+   </div>
+  </div>
+  <div>
+   <h3>Warum das die Haube betrifft</h3>
+   <ul class="l">
+    <li>Eine Haube ist ein umschlossener Raum. Tritt Kältemittel aus, sammelt es sich dort – bei Gasen schwerer als Luft am Boden.</li>
+    <li>Bei brennbaren Kältemitteln entscheidet die Konzentration: unterhalb der unteren Explosionsgrenze (UEG) brennt nichts, darüber genügt ein Funke.</li>
+    <li>Bei nicht brennbaren Kältemitteln geht es um Erstickungsgefahr – relevant bei Innenaufstellung und in begehbaren Hauben.</li>
+    <li>Die Zoneneinteilung (ATEX) und die Risikobeurteilung liegen beim Gerätehersteller und Betreiber. Die Haube schafft die konstruktiven Voraussetzungen dafür.</li>
+   </ul>
+  </div>
+ </div>
+ <div class="scroll"><table class="rt" id="rtab"><thead><tr><th>Kältemittel</th><th>Gruppe</th><th>GWP</th><th>Dichte zu Luft</th><th>UEG</th><th>Typisch in</th><th>Was das für Haube und Aufstellung heißt</th></tr></thead><tbody></tbody></table></div>
+ <p class="mini" style="margin-top:6px">GWP nach IPCC AR4 (Basis der F-Gase-Verordnung), UEG nach ISO 817 / EN 378 – Orientierungswerte. Verbindlich sind Datenblatt, Herstellerfreigabe und die Risikobeurteilung nach EN 378 und nationalen Vorschriften.</p>
+
+ <h3 style="margin-top:36px;font-size:24px">R290 im Detail: sieben Regeln für die Haube</h3>
+ <p>Propan ist ungiftig, aber hoch entzündlich und rund 1,5-mal schwerer als Luft – es fließt wie Wasser nach unten. Eine Haube um eine R290-Anlage ist machbar, aber nur mit schriftlicher Freigabe des Geräteherstellers und einer Bauweise, in der ausgetretenes Propan frei abfließen kann. Der BWP-Leitfaden sieht eine nachträgliche Einhausung grundsätzlich kritisch.</p>
+ <div class="two" id="r290"></div>
+
+ <h3 style="margin-top:32px">Havariefall: die Ventilatoren des Geräts lüften die Haube</h3>
+ <p>Die passiven Maßnahmen wirken immer, auch bei Stromausfall. Für den Leckagefall kommt eine Gaswarnanlage dazu, die die vorhandenen Geräteventilatoren nutzt – statt einer eigenen Ex-Lüftung mit Kanälen.</p>
+ <div class="hv"><div><b>Voralarm</b>Bodennaher Gassensor (Infrarot, Ex-Ausführung) meldet; die Gaswarnzentrale außerhalb der Ex-Zone schaltet die Ventilatoren auf 100 %. Außenluft strömt bodennah nach, Abluft geht senkrecht weg von Fenstern.</div><div><b>Hauptalarm</b>Verdichter aus, Ventilatoren laufen weiter, Blitzleuchte und Hupe am Zugang, Meldung an die Gebäudeleittechnik.</div><div><b>Entwarnung</b>Nachlauf der Ventilatoren, Wiederanlauf erst nach Quittierung. Voraussetzung: Der Hersteller gibt den Ventilatorbetrieb im Leckagefall frei.</div></div>
+
+ <h3 style="margin-top:32px">Rechner: Wann wird es in der Haube kritisch?</h3>
+ <p>Vergleicht die Füllmenge mit der Menge, die das Haubenvolumen bis zur UEG füllt – einmal gleichmäßig verteilt, einmal als Schicht am Boden (bzw. bei Ammoniak unter dem Dach), wie es bei einem Leck ohne Luftbewegung tatsächlich passiert.</p>
+ <div class="calc">
+  <label>Kältemittel<select id="uK"></select></label>
+  <label>Füllmenge im Gerät (kg)<input id="uM" type="number" inputmode="decimal" value="8" min="0" step="0.5"></label>
+  <label>Haube innen Länge (m)<input id="uL" type="number" inputmode="decimal" value="4" min="0.5" step="0.1"></label>
+  <label>Breite (m)<input id="uB" type="number" inputmode="decimal" value="2.5" min="0.5" step="0.1"></label>
+  <label>Höhe (m)<input id="uH" type="number" inputmode="decimal" value="2.6" min="0.5" step="0.1"></label>
+  <div class="res" id="uOut" aria-live="polite"></div>
+ </div>
+ <p class="mini" style="margin-top:8px">Vereinfachte Abschätzung ohne Luftwechsel, Wind und Ausströmverhalten; Schicht 0,3 m hoch. Ersetzt keine Risikobeurteilung. Beispiel: Eine Doppelhaube mit ca. 197 m³ erreicht gleichmäßig verteilt schon mit rund 7,5 kg Propan die UEG – am Boden geschichtet lokal deutlich früher.</p>
+
+ <h3 style="margin-top:32px">Die anderen Kältemittel</h3>
+ <div class="km4" id="km4"></div>
+</div></section>
 <section id="hauben"><div class="w">
  <h2>Schallhauben planen: Akustik und Aerodynamik gleichzeitig</h2>
  <p class="lead">Eine Haube ist gut, wenn sie die nötige Dämmung in den kritischen Oktaven bringt, ohne das Gerät zu ersticken. Die Anlage muss in der Haube genauso effizient laufen wie im Freien.</p>
@@ -325,6 +401,61 @@ nav.nv a:hover,nav.nv a:focus-visible{background:var(--soft)}
  <p class="mini" style="margin-top:8px">Einfachbeugung nach DIN ISO 9613-2: D = 10·lg(3 + 20·z/λ), begrenzt auf 20 dB, ohne seitliche Umwege, Boden- und Wettereinfluss. Gesamtwert gewichtet mit dem Spektrum des oben gewählten Anlagentyps.</p>
 </div></section>
 
+
+<style>
+#rkSvg{width:100%;height:auto;display:block;background:var(--panel);border-radius:14px}
+#rkSvg text{font:600 13px Inter,sans-serif;fill:var(--dst)}
+#rkSvg .t2{fill:var(--acc)}#rkSvg .t3{fill:var(--red)}
+#rkSvg .ln{stroke:var(--dst);stroke-width:1.5;fill:none}
+#rkSvg .tb{fill:var(--kf);stroke:var(--acc);stroke-width:2}
+#rkSvg .pf{fill:var(--acc)}
+.ilr{display:grid;grid-template-columns:4.2em minmax(0,1fr) 5.4em;gap:10px;align-items:center;padding:4px 0;font-size:14px}
+.ilb{position:relative;height:18px;background:var(--soft);border-radius:4px}
+.ilb i{position:absolute;top:0;bottom:0;background:var(--acc);border-radius:4px;opacity:.35}
+.ilb b{position:absolute;top:0;bottom:0;background:var(--acc);border-radius:4px}
+.ilr .d{font:700 15px "Inter Tight",sans-serif;text-align:right;white-space:nowrap}
+.fm{font-family:"Inter Tight",sans-serif;font-size:18px;background:var(--soft);border-radius:10px;padding:12px 16px;margin:10px 0;overflow-x:auto;white-space:nowrap}
+</style>
+<section id="rk200"><div class="w">
+ <h2>Abluft-Schalldämpfer RK-200: Röhren statt Kulissen</h2>
+ <p class="lead">Aufsatz-Schalldämpfer für Wärmepumpen, Kaltwassersätze und Rückkühler mit Ausblas nach oben. Statt dicker Kulissen mit Mineralwolle strömt die Luft durch perforierte HSA3-Röhren – faserfrei, nicht brennbar (A1) und mit nur rund 8 Pa Druckverlust im Bezugsfall von 100.000 m³/h. Die HSA3-Röhren sind eine Entwicklung der ABSORA GmbH.</p>
+ <div class="mxw" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)">
+  <svg id="rkSvg" viewBox="0 0 640 420" role="img" aria-label="Schnitt und Draufsicht des Abluft-Schalldämpfers RK-200"></svg>
+  <div>
+   <h3>Aufbau</h3>
+   <ul class="l">
+    <li><b>Röhren:</b> HSA3 Ø 200 × 1.000 mm, Lochanteil 8 %, Einlauf mit gerundetem Bördel (r ≈ 30 mm).</li>
+    <li><b>Modul:</b> 2.135 × 1.067,5 mm mit 30 Röhren in vier versetzten Reihen (8/7/8/7), Wabenteilung 260 mm.</li>
+    <li><b>Übergangsrahmen:</b> rund 500 mm Beruhigungsstrecke zwischen Ventilator und Röhren, damit alle Röhren gleichmäßig angeströmt werden.</li>
+    <li><b>Tragwerk:</b> Module in Aluprofile eingehängt, auf eigenem Traggestell oder auf dem Gerät.</li>
+    <li><b>Auslegung:</b> Anzahl der Module aus Luftmenge (max. 5 m/s in den Röhren) und Gerätefläche.</li>
+   </ul>
+  </div>
+ </div>
+ <div class="two" id="rkHow"></div>
+
+ <h3 style="margin-top:32px">Einfügungsdämpfung je Oktave</h3>
+ <div class="mxw" style="margin-bottom:8px">
+  <div><div id="rkIl"></div><div class="leg"><span style="--c:var(--acc)">erwarteter Bereich (unten–oben)</span></div></div>
+  <div>
+   <p>Am stärksten wirkt der Schalldämpfer zwischen 250 und 1.000 Hz – genau dort, wo Axialventilatoren am lautesten sind. Mit dem typischen Ventilatorspektrum ergibt sich eine A-bewertete Minderung von</p>
+   <div class="tot"><b id="rkA"></b><span>im Abluftweg</span></div>
+   <p class="mini">Abschätzung nach Piening mit den Absorptionsgraden von HSA3 (DIN EN ISO 354, ABSORA); 63 Hz und 8 kHz geschätzt. <b>Werte noch nicht gemessen</b> – die Prüfung nach DIN EN ISO 7235 am Prüfmuster ist in Vorbereitung. Durchstrahlung oberhalb ca. 1,7 kHz, Nebenwege und streifender Schalleinfall sind konservativ berücksichtigt.</p>
+  </div>
+ </div>
+
+ <h3 style="margin-top:28px">Rechner: Module und Druckverlust</h3>
+ <div class="fm">Δp = (ζ<sub>Einlauf</sub> 0,05 + λ·L/d 0,15 + (1 − φ)²) · ρ/2 · v²</div>
+ <div class="calc">
+  <label>Luftmenge (m³/h)<input id="rQ" type="number" inputmode="decimal" value="100000" min="1000" step="1000"></label>
+  <label>Freie Pressung des Geräts (Pa, optional)<input id="rP" type="number" inputmode="decimal" value="" min="0" placeholder="z. B. 60"></label>
+  <div class="res" id="rOut" aria-live="polite"></div>
+ </div>
+ <p class="mini" style="margin-top:8px">φ = Röhrenquerschnitt / Modulfläche (≈ 0,41), ρ = 1,2 kg/m³. Ohne Übergangsrahmen. Bezugsfall 100.000 m³/h: 6 Module, 180 Röhren, 4,9 m/s, ≈ 8 Pa. Die vollständige Auslegung mit Gerätebibliothek, Ausschreibungstext und Angebotsanfrage gibt es im <a href="/konfigurator/schalldaempfer/">ForCoTech-Konfigurator</a>.</p>
+
+ <h3 style="margin-top:28px">Wann RK-200 – und wann nicht</h3>
+ <div class="km4" id="rkWhen"></div>
+</div></section>
 <section id="abschaetzung"><div class="w">
  <h2>Schnellabschätzung am Immissionsort</h2>
  <p class="lead">Reicht das? Ein Blick in Sekunden – für die Anfrage, nicht für das Gutachten.</p>
@@ -660,6 +791,103 @@ $('#learn').innerHTML=[
 ].map(l=>`<div><b>${l[0]}</b>${l[1]}</div>`).join('');
 $('#bx').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;if(window.V3id)window.V3id(b.dataset.ex);document.getElementById('iso3d').scrollIntoView()});
 
+
+/* Kältemittel */
+const KM=[
+['R290 (Propan)','A3',3,'1,5×','0,038 kg/m³','Monoblock-WP, Kaltwassersätze, Gewerbekälte','Herstellerfreigabe, kein Boden, keine Senke, keine Zündquellen, unverschließbare Öffnungen; Leck fließt am Boden ab.'],
+['R32','A2L',675,'1,8×','0,307 kg/m³','Split- und Monoblock-WP, Klimageräte','Schwer entflammbar, brennt langsam; trotzdem keine Senken und keine Zündquellen in der Haube, Herstellervorgaben zu Abständen beachten.'],
+['R454B','A2L',466,'2,2×','0,296 kg/m³','Kaltwassersätze, Rooftops (Nachfolger R410A)','Wie R32; sammelt sich wegen hoher Dichte besonders am Boden – Bodenöffnungen wichtig.'],
+['R1234ze(E)','A2L',7,'3,9×','0,303 kg/m³','Kaltwassersätze mit Schrauben- und Turboverdichter','Sehr schwer, sehr niedriges GWP; bei Innenaufstellung Gaswarnung und Notlüftung nach EN 378.'],
+['R1234yf','A2L',4,'3,9×','0,289 kg/m³','Kleinere Kaltwassersätze, Fahrzeuge','Wie R1234ze.'],
+['R410A','A1',2088,'2,5×','nicht brennbar','Bestandsanlagen (VRF, Split, Kaltwasser)','Nicht brennbar; Auslaufmodell durch F-Gase-Verordnung. Haube unkritisch, im Raum Erstickungsgefahr bei großen Mengen.'],
+['R134a / R513A / R515B','A1','1430 / 631 / 293','3,5×','nicht brennbar','Schrauben- und Turbo-Kaltwassersätze','Nicht brennbar, schwer; Innenaufstellung: Kältemittelwarnung und Notlüftung nach EN 378, Haube im Raum darf sie nicht behindern.'],
+['R744 (CO₂)','A1',1,'1,5×','nicht brennbar','CO₂-Booster, Hochtemperatur-WP','Sehr hohe Drücke (über 100 bar): Abblaseleitungen der Sicherheitsventile nie in die Haube führen; Erstickungsgefahr am Boden.'],
+['R717 (Ammoniak)','B2L',0,'0,6×','0,116 kg/m³','Großkälte, Großwärmepumpen','Giftig, stechend riechend, leichter als Luft – steigt nach oben. Abluft oben frei, Gaswarnung, meist Maschinenraum statt Haube.']];
+document.querySelector('#rtab tbody').innerHTML=KM.map(k=>`<tr><td><b>${k[0]}</b></td><td><span class="cls c-${k[1]}">${k[1]}</span></td><td>${typeof k[2]==='number'?k[2].toLocaleString('de-DE'):k[2]}</td><td>${k[3]}</td><td>${k[4]}</td><td>${k[5]}</td><td>${k[6]}</td></tr>`).join('');
+$('#r290').innerHTML=pts([
+['1 · Kein Boden, keine Senke','Die Haube bleibt unten offen – ohne Sockel, Schwellen, Wannen oder Vertiefungen, mit Gefälle nach außen. Im Abflussweg kein Lichtschacht, Gully oder Dachablauf.'],
+['2 · Keine Zündquellen','Keine Leuchten, Steckdosen, Schalter oder Antriebe in der Haube – außer in Ex-Ausführung für die festgelegte Zone. Haubenrahmen im Potentialausgleich; ganz aus Metall ohne isolierende Beläge (Elektrostatik nach TRGS 727).'],
+['3 · Unverschließbare Öffnungen','Bodenspalt umlaufend auf mindestens zwei Seiten, Querschnitt mit dem Hersteller abgestimmt. Keine Klappen – oder nur stromlos offen und winddrucksicher. Wirkt auch bei Sturm, Schnee und stehenden Ventilatoren.'],
+['4 · Herstellerfreigabe','Schriftliche Freigabe der konkreten Haube durch den Gerätehersteller; Aufstell- und Sicherheitskonzept werden fortgeschrieben. Eine Ventilator-Spülung des Herstellers darf die Haube nicht behindern.'],
+['5 · Zonen und Druckentlastung','Die Zonen legt die Risikobeurteilung fest. Liegt eine Ex-Zone in der Haube, sind Entlastungsflächen nach DIN EN 14994 nötig – der offene Luftaustritt im Dach ist die natürliche Entlastungsfläche.'],
+['6 · Zielkonflikt mit der Akustik','Jede Bodenöffnung ist eine Schallbrücke. Lösung: umlaufende Schallschürze mit Abstand oder flaches Labyrinth mit HSA3-Auskleidung, immer mit Gefälle nach außen; Gasabfluss und Luftführung per CFD prüfen.'],
+['7 · Wer macht was','Die Haube liefert die konstruktiven Voraussetzungen. ATEX-Konzept, Zoneneinteilung, Gaswarnung und Anlagenbetrieb sind Sache von Gerätehersteller, Planer und Betreiber – das gehört ausdrücklich in die Leistungsabgrenzung des Angebots.'],
+['Kennzeichnung','Am Zugang: Hinweis auf brennbares Kältemittel, Verhalten im Leckagefall, Ansprechpartner. Innenverkleidung A1 (HSA3), weitere Absorber mindestens B1.']]);
+$('#km4').innerHTML=[
+['A2L','R32, R454B, R1234ze, R1234yf','Schwer entflammbar mit sehr geringer Brenngeschwindigkeit, aber eine UEG gibt es auch hier. Gleiche Grundsätze wie bei R290 – bodenoffen, keine Senken, keine Zündquellen –, nur mit deutlich mehr Reserve, weil die UEG rund achtmal höher liegt.'],
+['A1','R410A, R134a, R513A, R515B','Nicht brennbar. Im Freien für die Haube unkritisch. In Technikräumen gelten der praktische Grenzwert und die Anforderungen der EN 378 an Kältemittelwarnung und Notlüftung – eine Haube im Raum darf Sensoren und Lüftung nicht abschirmen.'],
+['A1','R744 (CO₂)','Nicht brennbar, aber Drücke über 100 bar. Abblaseleitungen ins Freie, nie in die Haube; CO₂ ist schwerer als Luft – bei begehbaren Hauben und Innenräumen Erstickungsgefahr am Boden, Gaswarnung vorsehen.'],
+['B2L','R717 (Ammoniak)','Giftig und schwer entflammbar, aber leichter als Luft: Es steigt nach oben. Bei Einhausungen muss die Abluft oben frei abziehen können; Gaswarnung und Notlüftung sind Pflicht, meist im Maschinenraum statt in einer Haube.']
+].map(k=>`<div><b><span class="cls c-${k[0]}">${k[0]}</span>${k[1]}</b>${k[2]}</div>`).join('');
+const UK=[['R290 (Propan)',.038,0],['R32',.307,0],['R454B',.296,0],['R1234ze(E)',.303,0],['R1234yf',.289,0],['R717 (Ammoniak)',.116,1]];
+$('#uK').innerHTML=UK.map((u,i)=>`<option value="${i}">${u[0]} – UEG ${u[1].toLocaleString('de-DE')} kg/m³</option>`).join('');
+function uegCalc(){
+ const u=UK[+$('#uK').value],m=+$('#uM').value,L=+$('#uL').value,Bw=+$('#uB').value,Hh=+$('#uH').value,o=$('#uOut');
+ if(!(m>=0&&L>0&&Bw>0&&Hh>0)){o.textContent='Bitte alle Werte eingeben.';return}
+ const V=L*Bw*Hh,mU=V*u[1],pM=m/mU*100,Vs=L*Bw*Math.min(.3,Hh),pS=m/(Vs*u[1])*100;
+ const n=(v,d=1)=>v.toLocaleString('de-DE',{maximumFractionDigits:d});
+ const col=p=>p>=100?'var(--red)':p>=25?'#c77700':'var(--acc)';
+ const bar=(p,t)=>`<div style="margin-top:10px">${t}: <b style="color:${col(p)}">${n(p,0)} % der UEG</b><div class="gauge"><i style="width:${Math.min(100,p)}%;background:${col(p)}"></i></div></div>`;
+ const v=pS>=100?'Ein vollständiges Leck kann in der Haube eine zündfähige Atmosphäre bilden. Eine Haube ist nur mit Herstellerfreigabe, offener Bauweise und Gasabfluss nach außen vertretbar – Havariekonzept vorsehen.':pS>=25?'Kritischer Bereich: offene Bauweise, Bodenöffnungen und Herstellerfreigabe sind Pflicht.':'Rechnerisch viel Reserve – die Grundsätze (kein Boden, keine Zündquellen) gelten trotzdem.';
+ o.innerHTML=`<div class="big" style="color:${col(pS)}">${n(m)} kg ↔ UEG bei ${n(mU)} kg</div><div>Haubenvolumen ${n(V)} m³. ${u[2]?'Ammoniak steigt auf – die Schicht bildet sich unter dem Dach.':'Das Gas sinkt zu Boden.'}</div>${bar(pM,'gleichmäßig verteilt')}${bar(pS,u[2]?'Schicht 0,3 m unter dem Dach':'Schicht 0,3 m am Boden')}<p style="margin-top:10px">${v}</p>`;
+}
+['uK','uM','uL','uB','uH'].forEach(id=>$('#'+id).addEventListener('input',uegCalc));uegCalc();
+
+/* RK-200 */
+{
+const g=[],T2=(x,y,t,c='',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${t}</text>`;
+g.push('<defs><marker id="ma" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#e8833a"/></marker></defs>');
+// Schnitt
+g.push('<rect x="30" y="330" width="250" height="60" rx="4" style="fill:var(--dev);stroke:var(--dst)"/>'+T2(155,365,'Gerät mit Axialventilator'));
+g.push('<ellipse cx="155" cy="328" rx="80" ry="7" style="fill:var(--dst)"/>');
+g.push('<path class="ln" style="stroke-dasharray:6 4" d="M40 325V270M270 325V270"/>'+T2(155,300,'Übergangsrahmen ≈ 500 mm'));
+for(let i=0;i<5;i++){const x=52+i*46;g.push(`<rect class="tb" x="${x}" y="110" width="34" height="160" rx="3"/>`);for(let y=118;y<266;y+=10)g.push(`<circle class="pf" cx="${x+3}" cy="${y}" r="1.6"/><circle class="pf" cx="${x+31}" cy="${y}" r="1.6"/>`);g.push(`<path d="M${x+17} 262V100" style="stroke:#e8833a;stroke-width:3;fill:none" marker-end="url(#ma)"/>`)}
+g.push(`<path d="M290 270V110" class="ln"/><path d="M285 270H295M285 110H295" class="ln"/>`+T2(300,195,'1.000 mm','','start'));
+g.push(T2(155,92,'Röhren HSA3 Ø 200 · 8 % gelocht','t2'));
+// Wellen kleiner werdend
+[[250,10],[205,7],[160,4.5],[125,2.5]].forEach(([y,a])=>g.push(`<path d="M${52+17-12} ${y} q6 -${a} 12 0 t12 0" style="stroke:var(--red);stroke-width:2;fill:none"/>`));
+g.push(T2(30,60,'Schnitt','','start'));
+// Draufsicht Modul
+g.push(T2(372,60,'Draufsicht Modul','','start'));
+const mx0=372,my0=80,mw=250,mh=130;g.push(`<rect x="${mx0}" y="${my0}" width="${mw}" height="${mh}" rx="4" style="fill:none;stroke:var(--dst);stroke-width:2"/>`);
+for(let r=0;r<4;r++){const n=r%2?7:8,off=r%2?15.2:0;for(let i=0;i<n;i++)g.push(`<circle class="tb" cx="${mx0+16+off+i*30.4}" cy="${my0+19+r*30.5}" r="11.5"/>`)}
+g.push(T2(mx0+mw/2,my0+mh+22,'2.135 × 1.067,5 mm · 30 Röhren (8/7/8/7)')+T2(mx0+mw/2,my0+mh+42,'Wabenteilung 260 mm','t2'));
+// Detail Wand
+const dx=340,dy=290;g.push(T2(340,278,'Detail Röhrenwand','','start'));
+g.push(`<rect x="${dx}" y="${dy}" width="70" height="110" style="fill:var(--kf);opacity:.6"/>`);
+g.push(`<path d="M${dx+70} ${dy}V${dy+110}" style="stroke:var(--acc);stroke-width:4;stroke-dasharray:8 5"/>`);
+g.push(`<path d="M${dx+80} ${dy+100}V${dy+10}" style="stroke:#e8833a;stroke-width:3;fill:none" marker-end="url(#ma)"/>`);
+g.push(`<path d="M${dx+110} ${dy+60} q-8 -6 -16 0 t-16 0" style="stroke:var(--red);stroke-width:2;fill:none"/>`);
+g.push(T2(dx+122,dy+22,'Luft strömt hindurch','','start')+T2(dx+122,dy+46,'Schall dringt durch','t3','start')+T2(dx+122,dy+64,'die Löcher in den','t3','start')+T2(dx+122,dy+82,'Zwischenraum und','t3','start')+T2(dx+122,dy+100,'wird zu Wärme','t3','start'));
+g.push(T2(dx+35,dy+60,'Zwischen-','t2')+T2(dx+35,dy+78,'raum','t2'));
+document.getElementById('rkSvg').innerHTML=g.join('');
+}
+$('#rkHow').innerHTML=pts([
+['Absorption statt Umlenkung','Die Luft strömt gerade durch die Röhren. Der Schall dringt durch die Perforation (8 % offene Fläche) in die Zwischenräume zwischen den Röhren. Perforiertes Blech und Luftvolumen dahinter wirken als Resonanzabsorber – die Schallenergie wird in Wärme umgewandelt. HSA3 erreicht nach DIN EN ISO 354 einen Absorptionsgrad von bis zu 0,99 bei 200 Hz.'],
+['Mehr Oberfläche pro Querschnitt','Ein Schalldämpfer dämpft umso mehr, je mehr absorbierende Oberfläche auf den freien Querschnitt kommt. Nach Piening gilt D ≈ 1,5 · α · U/A · L. Für eine Röhre ist U/A = 4/d – bei Ø 200 mm und 1 m Länge theoretisch bis rund 30 · α dB. Praktisch begrenzen Ein- und Austritt, Nebenwege und Durchstrahlung den Wert.'],
+['Durchstrahlung bei hohen Tönen','Oberhalb von ca. 1,7 kHz ist die Wellenlänge kleiner als der Röhrendurchmesser: Der Schall „schießt“ gerade durch, ohne die Wand oft zu berühren. Deshalb fällt die Dämpfung über 2 kHz ab – bei Ventilatoren unkritisch, weil dort ohnehin wenig Energie liegt.'],
+['Wenig Druckverlust','Glatte Röhren, gerundeter Einlauf und große freie Fläche: Einlauf ζ 0,05, Reibung λ 0,03, dazu der Austrittsverlust. Im Bezugsfall rund 8 Pa – Axialventilatoren von Kaltwassersätzen vertragen typisch höchstens ca. 60 Pa für Ansaugung und Abluft zusammen.'],
+['Ganz aus Metall','Faserfrei, nicht brennbar (A1), nimmt kein Wasser auf, UV- und frostbeständig, abwaschbar und sortenrein recycelbar. Kein Witterungsschutz nötig, die Wirkung lässt nicht nach.'],
+['Vorteil bei R290','Ohne isolierende Beläge durchgehend leitfähig und über das Tragwerk geerdet – das vereinfacht die Zündquellenbewertung (TRGS 727). Ob am Austritt eine Ex-Zone liegt, bestimmt die Risikobeurteilung des Herstellers.']]);
+const IL_LO=[4,10,18,18,17,12,8,5],IL_HI=[7,14,22,22,21,16,12,8],FAN_A=[-14,-8,-4,-3,-5,-8,-12,-18],OB8=['63','125','250','500','1k','2k','4k','8k'];
+$('#rkIl').innerHTML=IL_HI.map((h,i)=>`<div class="ilr"><span style="white-space:nowrap">${OB8[i]} Hz</span><div class="ilb"><i style="width:${h/25*100}%"></i><b style="width:${IL_LO[i]/25*100}%"></b></div><span class="d">${IL_LO[i]}–${h} dB</span></div>`).join('');
+{const S=a=>10*Math.log10(a.reduce((x,v)=>x+10**(v/10),0));const t=S(FAN_A);const lo=t-S(FAN_A.map((v,i)=>v-IL_LO[i])),hi=t-S(FAN_A.map((v,i)=>v-IL_HI[i]));$('#rkA').textContent=`≈ ${Math.round(lo)}–${Math.round(hi)} dB(A)`}
+function rkCalc(){
+ const Q=+$('#rQ').value,P=+$('#rP').value,o=$('#rOut');
+ if(!(Q>0)){o.textContent='Bitte Luftmenge eingeben.';return}
+ const At=30*Math.PI*.01,phi=At/(2.135*1.0675),q=Q/3600,nM=Math.max(1,Math.ceil(q/(5*At))),v=q/(nM*At),dyn=.6*v*v,dp=(.05+.15+(1-phi)**2)*dyn;
+ const n=(x,d=1)=>x.toLocaleString('de-DE',{maximumFractionDigits:d});
+ let pr='';if(P>0){const s=dp/P*100;pr=s<=50?`<span class="ok">${n(s,0)} % der freien Pressung – unkritisch.</span>`:s<=100?`<span style="color:#c77700">${n(s,0)} % der freien Pressung – Betriebspunkt vom Hersteller bestätigen lassen.</span>`:`<span class="bad">Mehr als die freie Pressung – die Luftmenge sinkt. Mit dem Hersteller klären (EC-Ventilatoren mit höherer Pressung).</span>`}
+ o.innerHTML=`<div class="big ok">≈ ${n(dp)} Pa</div><div>${nM} Module · ${nM*30} Röhren · ${n(v,2)} m/s in den Röhren · Modulfläche ${n(nM*2.135*1.0675)} m²</div><div class="mini" style="margin-top:4px">Einlauf ${n(.05*dyn)} Pa · Reibung ${n(.15*dyn)} Pa · Austritt ${n((1-phi)**2*dyn)} Pa (dynamischer Druck ${n(dyn)} Pa)</div>${pr?`<div style="margin-top:6px">${pr}</div>`:''}`;
+}
+['rQ','rP'].forEach(id=>$('#'+id).addEventListener('input',rkCalc));rkCalc();
+$('#rkWhen').innerHTML=[
+['Passt gut','Geräte mit Ausblas nach oben, bei denen das Ventilatorgeräusch dominiert: Kaltwassersätze, Wärmepumpen, Rückkühler. Typisch 10–15 dB(A) Minderung im Abluftweg ohne komplette Haube.'],
+['Kombinieren','Strahlen Gehäuse und Verdichter seitlich spürbar ab, den Schalldämpfer mit einer Schallschutzwand kombinieren – die Wand nimmt die seitliche Abstrahlung, RK-200 den Abluftweg.'],
+['Haube statt Aufsatz','Bei hohen Minderungen (über ca. 15 dB(A)), lautem Verdichter oder seitlichem Ausblas ist eine Gesamteinhausung die bessere Lösung; dort sitzen die Röhren als Abluftschalldämpfer im Dach oder an der Stirnseite.'],
+['Vorher klären','Freie Pressung der Ventilatoren, Tragfähigkeit des Geräts bzw. eigenes Traggestell, Wind- und Schneelast, Revisionszugang zu den Ventilatoren.']
+].map(k=>`<div><b>${k[0]}</b>${k[1]}</div>`).join('');
+
 /* Start */
 const fromHash=()=>{const i=T.findIndex(t=>'#'+t.id===location.hash);if(i>=0)sel(i,false)};
 sel(0,false);fromHash();
@@ -672,7 +900,7 @@ addEventListener('hashchange',fromHash);
 const host=document.getElementById('v3w'),cv=document.getElementById('v3c'),msg=document.getElementById('v3m'),q=s=>document.querySelector(s);
 const sel3=q('#v3t');
 const TT3=window.TT||[];
-sel3.innerHTML=`<optgroup label="Anlagentypen">${TT3.map(t=>`<option value="${t.id}">${t.name}</option>`).join('')}</optgroup><optgroup label="Praxisbeispiele (maßstäblich)"><option value="ex-a">Beispiel A: Trane RTSF 110 – Haube im Keller</option><option value="ex-b">Beispiel B: Trane RTWF 135 – Haube außen</option></optgroup>`;
+sel3.innerHTML=`<optgroup label="Anlagentypen">${TT3.map(t=>`<option value="${t.id}">${t.name}</option>`).join('')}</optgroup><optgroup label="Beispiele (maßstäblich)"><option value="ex-a">Beispiel A: Trane RTSF 110 – Haube im Keller</option><option value="ex-b">Beispiel B: Trane RTWF 135 – Haube außen</option><option value="rk200">Abluft-Schalldämpfer RK-200 auf Kaltwassersatz</option></optgroup>`;
 sel3.value=(TT3[window.curIndex||0]||{}).id||'wp-h';
 sel3.addEventListener('change',()=>{const id=sel3.value,ix=TT3.findIndex(t=>t.id===id);if(ix>=0&&window.selType)window.selType(ix);else if(window.V3id)window.V3id(id)});
 if(!window.THREE){msg.textContent='Die 3D-Bibliothek konnte nicht geladen werden – bitte Seite neu laden.'}
@@ -688,12 +916,13 @@ const ground=new X.Mesh(new X.PlaneGeometry(400,400),new X.ShadowMaterial({opaci
 let grid=null;
 const M=(c,o)=>new X.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.1},o||{}));
 const fin=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');g.fillStyle='#aebdbf';g.fillRect(0,0,32,32);g.fillStyle='#667a7d';for(let i=0;i<32;i+=4)g.fillRect(i,0,1.6,32);const t=new X.CanvasTexture(c);t.wrapS=t.wrapT=X.RepeatWrapping;return t})();
-const mat={shell:M(0xe2e8e9,{metalness:.2,roughness:.45}),dark:M(0x36423f,{roughness:.5,side:X.DoubleSide}),blade:M(0x232b2a),cmp:M(0x6d8184,{metalness:.35,roughness:.35}),alu:M(0xc8d1d3,{metalness:.35,roughness:.35}),panel:M(0x13a39a,{transparent:true,opacity:.2,depthWrite:false,side:X.DoubleSide}),baffle:M(0x8fdcd5,{roughness:.85}),bld:M(0xd6dcdd,{transparent:true,opacity:.3,depthWrite:false,side:X.DoubleSide}),slab:M(0xb9c3c4,{roughness:.9}),pipe:M(0xb07a4f,{metalness:.4,roughness:.4}),rub:M(0x1d2324,{roughness:.9}),spring:M(0x5d7a3f,{metalness:.4}),acc:M(0x13a39a),red:M(0xc62828,{roughness:.4})};
+const mat={shell:M(0xe2e8e9,{metalness:.2,roughness:.45}),dark:M(0x36423f,{roughness:.5,side:X.DoubleSide}),blade:M(0x232b2a),cmp:M(0x6d8184,{metalness:.35,roughness:.35}),alu:M(0xc8d1d3,{metalness:.35,roughness:.35}),panel:M(0x13a39a,{transparent:true,opacity:.2,depthWrite:false,side:X.DoubleSide}),baffle:M(0x8fdcd5,{roughness:.85,side:X.DoubleSide}),bld:M(0xd6dcdd,{transparent:true,opacity:.3,depthWrite:false,side:X.DoubleSide}),slab:M(0xb9c3c4,{roughness:.9}),pipe:M(0xb07a4f,{metalness:.4,roughness:.4}),rub:M(0x1d2324,{roughness:.9}),spring:M(0x5d7a3f,{metalness:.4}),acc:M(0x13a39a),red:M(0xc62828,{roughness:.4})};
 const mRed=new X.MeshBasicMaterial({color:0xe03a3e}),mIn=new X.MeshBasicMaterial({color:0x2f8fd8}),mOut=new X.MeshBasicMaterial({color:0xe8833a});
+const mGas=new X.MeshBasicMaterial({color:0x8e44ad}),lGas=new X.LineBasicMaterial({color:0x8e44ad,transparent:true,opacity:.45});
 const lIn=new X.LineBasicMaterial({color:0x2f8fd8,transparent:true,opacity:.4}),lOut=new X.LineBasicMaterial({color:0xe8833a,transparent:true,opacity:.4});
 const lineM=new X.LineBasicMaterial({color:0x22302f,transparent:true,opacity:.55});
 const UPV=new X.Vector3(0,1,0);
-let root=null,D,H,A,N,U=.3,edges=[],labels=[],spin=[],flows=[],pulses=[],tmpM=[],coneG=null;
+let LK,lastHood=null,root=null,D,H,A,N,U=.3,edges=[],labels=[],spin=[],flows=[],pulses=[],tmpM=[],coneG=null;
 let zInit=1,mode='iso',az=PI/4,el=Math.atan(1/Math.SQRT2),zf=1,base=4,tgt=new X.Vector3(),auto=false;
 
 const edge=(o,a)=>{const l=new X.LineSegments(new X.EdgesGeometry(o.geometry,a||20),lineM);o.add(l);edges.push(l)};
@@ -705,13 +934,13 @@ function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);
 function lab(t,x,y,z,k,par){const c=document.createElement('canvas'),g=c.getContext('2d'),fs=46,f=`600 ${fs}px Inter, system-ui, sans-serif`;g.font=f;const w=Math.ceil(g.measureText(t).width)+40;c.width=w;c.height=fs+28;g.font=f;const col={n:['#ffffff','#c62828'],c:['#ffffff','#30474a'],s:['#0f9a93','#ffffff']}[k];g.fillStyle=col[0];rr(g,3,3,w-6,c.height-6,18);g.fill();if(k!=='s'){g.strokeStyle=col[1];g.lineWidth=4;g.stroke()}g.fillStyle=col[1];g.textBaseline='middle';g.fillText(t,20,c.height/2+2);const tex=new X.CanvasTexture(c);tex.encoding=X.sRGBEncoding;const s=new X.Sprite(new X.SpriteMaterial({map:tex,depthTest:false,transparent:true}));const h=U*.62;s.scale.set(h*w/c.height,h,1);s.center.set(.5,0);s.position.set(x,y,z);s.renderOrder=10;(par||D).add(s);labels.push(s)}
 function src(x,y,z,t){const s=new X.Mesh(new X.SphereGeometry(U*.16,16,12),mRed);s.position.set(x,y,z);s.renderOrder=5;N.add(s);const pm=new X.MeshBasicMaterial({color:0xe03a3e,transparent:true,opacity:.4,depthWrite:false});tmpM.push(pm);const p=new X.Mesh(new X.SphereGeometry(U*.16,16,12),pm);p.position.copy(s.position);N.add(p);pulses.push({p,ph:Math.random()});lab(t,x,y+U*.3,z,'n',N)}
 function upd(f,dt){f.off=(f.off+dt*U*5/f.len)%1;const n=f.os.length;f.os.forEach((o,i)=>{const t=(f.off+i/n)%1;o.position.copy(f.c.getPointAt(t));o.quaternion.setFromUnitVectors(UPV,f.c.getTangentAt(t).normalize())})}
-function flow(pts,k){const c=new X.CatmullRomCurve3(pts.map(p=>new X.Vector3(p[0],p[1],p[2])));A.add(new X.Line(new X.BufferGeometry().setFromPoints(c.getPoints(48)),k==='in'?lIn:lOut));const len=c.getLength(),n=Math.max(2,Math.round(len/(U*2.2))),os=[];for(let i=0;i<n;i++){const o=new X.Mesh(coneG,k==='in'?mIn:mOut);A.add(o);os.push(o)}const f={c,len,os,off:Math.random()};flows.push(f);upd(f,0)}
+function flow(pts,k,grp){grp=grp||A;const c=new X.CatmullRomCurve3(pts.map(p=>new X.Vector3(p[0],p[1],p[2])));grp.add(new X.Line(new X.BufferGeometry().setFromPoints(c.getPoints(48)),k==='in'?lIn:k==='gas'?lGas:lOut));const len=c.getLength(),n=Math.max(2,Math.round(len/(U*2.2))),os=[];for(let i=0;i<n;i++){const o=new X.Mesh(coneG,k==='in'?mIn:k==='gas'?mGas:mOut);grp.add(o);os.push(o)}const f={c,len,os,off:Math.random()};flows.push(f);upd(f,0)}
 function sub(r,h){if(h[0]>=r[1]||h[1]<=r[0]||h[2]>=r[3]||h[3]<=r[2])return[r];const o=[],a0=Math.max(r[0],h[0]),a1=Math.min(r[1],h[1]);if(h[0]>r[0])o.push([r[0],h[0],r[2],r[3]]);if(h[1]<r[1])o.push([h[1],r[1],r[2],r[3]]);if(h[2]>r[2])o.push([a0,a1,r[2],h[2]]);if(h[3]<r[3])o.push([a0,a1,h[3],r[3]]);return o.filter(v=>v[1]-v[0]>1e-3&&v[3]-v[2]>1e-3)}
 function put(f,b,a,c,wa,wb,m,t,par,ed){const[x0,x1,y0,y1,z0,z1]=b;if(f==='f'||f==='k')return bx(wa,wb,t,a,c,f==='f'?z1-t/2:z0+t/2,m,par,ed);if(f==='l'||f==='r')return bx(t,wb,wa,f==='r'?x1-t/2:x0+t/2,c,a,m,par,ed);return bx(wa,t,wb,a,y1-t/2,c,m,par,ed)}
 function walls(b,faces,holes,m,th,par){const[x0,x1,y0,y1,z0,z1]=b;faces.forEach(f=>{const F=f==='f'||f==='k'?[x0,x1,y0,y1]:f==='t'?[x0,x1,z0,z1]:[z0,z1,y0,y1];let rs=[F];(holes[f]||[]).forEach(h=>{rs=rs.flatMap(r=>sub(r,h))});rs.forEach(r=>{const a=(r[0]+r[1])/2,c=(r[2]+r[3])/2,wa=r[1]-r[0],wb=r[3]-r[2];put(f,b,a,c,wa,wb,m,th,par);if(m!==mat.panel)return;const tb=th*.9,tt=th*1.15,na=Math.max(1,Math.round(wa/1.15)),nb=Math.max(1,Math.round(wb/1.2));for(let i=1;i<na;i++)put(f,b,r[0]+wa*i/na,c,tb,wb,mat.alu,tt,par,false);for(let j=1;j<nb;j++)put(f,b,a,r[2]+wb*j/nb,wa,tb,mat.alu,tt,par,false);if(r[0]>F[0]+1e-3)put(f,b,r[0]+tb/2,c,tb,wb,mat.alu,tt,par,false);if(r[1]<F[1]-1e-3)put(f,b,r[1]-tb/2,c,tb,wb,mat.alu,tt,par,false);if(r[2]>F[2]+1e-3)put(f,b,a,r[2]+tb/2,wa,tb,mat.alu,tt,par,false);if(r[3]<F[3]-1e-3)put(f,b,a,r[3]-tb/2,wa,tb,mat.alu,tt,par,false)})})}
 function frame(b,t,par){const[x0,x1,y0,y1,z0,z1]=b,cx=(x0+x1)/2,cyy=(y0+y1)/2,cz=(z0+z1)/2;const Y=[y0+t/2,y1-t/2],Z=[z0+t/2,z1-t/2],XX=[x0+t/2,x1-t/2];Y.forEach(y=>Z.forEach(z=>bx(x1-x0,t,t,cx,y,z,mat.alu,par,false)));XX.forEach(x=>Z.forEach(z=>bx(t,y1-y0,t,x,cyy,z,mat.alu,par,false)));XX.forEach(x=>Y.forEach(y=>bx(t,t,z1-z0,x,y,cz,mat.alu,par,false)))}
 function kulBox(x0,x1,y0,y1,z0,z1,sp,par){par=par||H;const L=sp==='x'?x1-x0:z1-z0,n=Math.max(2,Math.round(L/(U*1.5))),p=L/n,t=p*.45;for(let i=0;i<n;i++){const c=(sp==='x'?x0:z0)+p*(i+.5);if(sp==='x')bx(t,y1-y0,z1-z0,c,(y0+y1)/2,(z0+z1)/2,mat.baffle,par);else bx(x1-x0,y1-y0,t,(x0+x1)/2,(y0+y1)/2,c,mat.baffle,par)}frame([x0,x1,y0,y1,z0,z1],Math.max(.02,U*.07),par)}
-function hood(s){const[x0,x1,y0,y1,z0,z1]=s.b,th=Math.max(.035,U*.2),holes={f:[],k:[],l:[],r:[],t:[]};(s.kul||[]).forEach(k=>holes[k[0]].push(k.slice(1,5)));if(s.holes)for(const f in s.holes)holes[f].push(...s.holes[f]);(s.hut||[]).forEach(h=>{if(h[6]!==0)holes.t.push([h[0],h[1],h[2],h[3]])});
+function hood(s){if(!lastHood&&s.b[3]-s.b[2]>.5)lastHood=s.b;const[x0,x1,y0,y1,z0,z1]=s.b,th=Math.max(.035,U*.2),holes={f:[],k:[],l:[],r:[],t:[]};(s.kul||[]).forEach(k=>holes[k[0]].push(k.slice(1,5)));if(s.holes)for(const f in s.holes)holes[f].push(...s.holes[f]);(s.hut||[]).forEach(h=>{if(h[6]!==0)holes.t.push([h[0],h[1],h[2],h[3]])});
  walls(s.b,s.faces||['f','k','l','r','t'],holes,mat.panel,th,H);if(!s.noFrame)frame(s.b,th*.9,H);
  (s.kul||[]).forEach(k=>{const[f,a0,a1,b0,b1,dp]=k;if(f==='f')kulBox(a0,a1,b0,b1,z1-dp,z1,'x');else if(f==='k')kulBox(a0,a1,b0,b1,z0,z0+dp,'x');else if(f==='l')kulBox(x0,x0+dp,b0,b1,a0,a1,'z');else if(f==='r')kulBox(x1-dp,x1,b0,b1,a0,a1,'z');else kulBox(a0,a1,y1-dp,y1,b0,b1,'x')});
  (s.hut||[]).forEach(h=>{const b=[h[0],h[1],h[4],h[5],h[2],h[3]];walls(b,['f','k','l','r'],{},mat.panel,th,H);frame(b,th*.9,H);kulBox(h[0]+th,h[1]-th,h[4]+(h[5]-h[4])*.25,h[5],h[2]+th,h[3]-th,'x')})}
@@ -797,6 +1026,21 @@ const MOD={
  for(const y of[.3,.5,.7,.9])cy(.1,1.0,-1.7,y,1.3,mat.baffle,'x',H);
  bx(.25,.22,.5,2.5,2.31,0,mat.red,H);
  lab('Dach geschlossen – Wetterschutz',0,2.75,0,'s',H);lab('Zuluft-Gitter + 4 HSA3-Röhren Ø 200 × 1,0 m',-1.85,1.2,1.6,'s',H);lab('Abluftstutzen → bauseitiger Ventilator',2.6,2.6,0,'s',H);lab('Stirnpaneele abnehmbar (Rohrbündel ziehen)',2.4,1.5,-.9,'s',H)}},
+'rk200':{U:.42,Z:1.05,f(){
+ bx(6.4,.18,2.2,0,.09,0,mat.dark);
+ for(const s of[-1,1])bx(6.3,1.9,.04,0,1.2,s*1.08,coil(6.3));
+ for(const x of[-3.18,3.18])bx(.04,2.2,2.2,x,1.3,0,mat.shell);
+ bx(6.4,.08,2.2,0,2.4,0,mat.shell);bx(1.2,.9,1.6,-2.4,.65,0,mat.cmp);
+ const fx=[-2.135,0,2.135],fz=[-.55,.55];fx.forEach(x=>fz.forEach(z=>fan(x,2.5,z,.48,'y')));
+ for(const x of fx)for(const z of fz){for(const s of[-1,1])flow([[x,1.2,s*3.0],[x,1.2,s*1.3],[x,1.9,s*.4],[x,2.45,z]],'in')}
+ for(const x of fx)for(const z of fz)flow([[x,2.6,z],[x,3.4,z],[x,4.6,z],[x,5.6,z]],'out');
+ lab('Kaltwassersatz, 6 Axialventilatoren, ca. 100.000 m³/h',0,.2,1.3,'c');
+ src(0,2.6,.55,'Ventilatoren – Abluftweg');src(-2.4,.9,.85,'Verdichter – seitlich, nicht gemindert');
+ const y0=2.44,yT=y0+.5,th=.04;
+ walls([-3.2,3.2,y0,yT,-1.1,1.1],['f','k','l','r'],{},mat.panel,th,H);frame([-3.2,3.2,y0,yT,-1.1,1.1],.045,H);
+ for(let mi=0;mi<3;mi++)for(let mj=0;mj<2;mj++){const ox=-3.2+mi*2.135,oz=-1.1+mj*1.0675;frame([ox,ox+2.135,yT,yT+1.0,oz,oz+1.0675],.04,H);
+  for(let r=0;r<4;r++){const n=r%2?7:8,off=r%2?.13:0;for(let i=0;i<n;i++){const t=new X.Mesh(new X.CylinderGeometry(.1,.1,1.0,20,1,true),mat.baffle);t.position.set(ox+.155+off+i*.26,yT+.5,oz+.196+r*.225);H.add(t);edge(t,40)}}}
+ lab('Übergangsrahmen 500 mm (Beruhigungsstrecke)',3.2,2.7,1.1,'s',H);lab('RK-200: 6 Module · 180 HSA3-Röhren Ø 200 × 1.000 mm',0,4.15,0,'s',H);lab('100.000 m³/h · 4,9 m/s · ≈ 8 Pa',0,3.9,0,'s',H)}},
 'wasser':{U:.42,Z:1.45,f(){
  bx(8,.2,5.2,0,-.1,0,mat.slab);bx(8,.3,5.2,0,3.65,0,mat.bld);walls([-4,4,0,3.5,-2.6,2.6],['k','r'],{r:[[-.6,.6,2.0,2.8]]},mat.bld,.15,D);
  bx(3.2,.12,1.3,-1.0,.32,0,mat.dark);for(const x of[-2.4,.4])for(const z of[-.5,.5])cy(.07,.26,x,.13,z,mat.spring);
@@ -812,16 +1056,20 @@ const MOD={
  lab('Verdichter-Dämmhaube',-.9,1.95,.45,'s',H);lab('elastische Abhängung',3.2,2.7,1.0,'s',H);lab('Lüftungskulisse',3.8,2.95,-.9,'s',H)}}
 };
 
+function leak(){const b=lastHood;if(!b)return;const cx=(b[0]+b[1])/2,cz=(b[4]+b[5])/2,hx=(b[1]-b[0])/2,hz=(b[5]-b[4])/2,mg=Math.max(.6,U*3);
+ for(let i=0;i<8;i++){const a=i*PI/4,dx=Math.cos(a),dz=Math.sin(a),k=Math.min(hx/Math.max(Math.abs(dx),1e-6),hz/Math.max(Math.abs(dz),1e-6));flow([[cx,Math.min(.9,b[3]*.35),cz],[cx+dx*k*.35,.1,cz+dz*k*.35],[cx+dx*k*.85,.05,cz+dz*k*.85],[cx+dx*(k+mg),.04,cz+dz*(k+mg)]],'gas',LK)}
+ const pm=new X.MeshBasicMaterial({color:0x8e44ad,transparent:true,opacity:.16,depthWrite:false,side:X.DoubleSide});tmpM.push(pm);const pl=new X.Mesh(new X.PlaneGeometry(2*hx+2*mg,2*hz+2*mg),pm);pl.rotation.x=-PI/2;pl.position.set(cx,.012,cz);LK.add(pl);
+ lab('R290-Leck: Propan sinkt und fließt unter der Haube ab – kein Boden, keine Senke',cx,.15,b[5]+mg*.6,'n',LK)}
 function clear(){if(!root)return;S.remove(root);root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.isSprite){o.material.map.dispose();o.material.dispose()}});tmpM.forEach(m=>{if(m.map)m.map.dispose();m.dispose()})}
 function build(i){const t=(window.TT||[])[i];if(t)buildId(t.id)}
-function buildId(id){if(!MOD[id])return;clear();edges=[];labels=[];spin=[];flows=[];pulses=[];tmpM=[];const m=MOD[id];U=m.U;zInit=m.Z||1;coneG=new X.ConeGeometry(U*.13,U*.38,10);root=new X.Group();D=new X.Group();H=new X.Group();A=new X.Group();N=new X.Group();root.add(D,H,A,N);m.f();S.add(root);sel3.value=id;fit();apply()}
+function buildId(id){if(!MOD[id])return;clear();edges=[];labels=[];spin=[];flows=[];pulses=[];tmpM=[];const m=MOD[id];U=m.U;zInit=m.Z||1;coneG=new X.ConeGeometry(U*.13,U*.38,10);root=new X.Group();D=new X.Group();H=new X.Group();A=new X.Group();N=new X.Group();LK=new X.Group();root.add(D,H,A,N,LK);lastHood=null;m.f();leak();S.add(root);sel3.value=id;fit();apply()}
 function fit(){root.updateMatrixWorld(true);const bb=new X.Box3();[D,H,N].forEach(g=>g.traverse(o=>{if(o.isMesh){o.geometry.computeBoundingBox();bb.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld))}}));const sz=bb.getSize(new X.Vector3());base=Math.max(sz.x,sz.y,sz.z,.5);bb.getCenter(tgt);
  sun.position.set(tgt.x+base*1.2,tgt.y+base*2.2,tgt.z+base*.9);sun.target.position.copy(tgt);const sc=sun.shadow.camera;sc.left=sc.bottom=-base*1.3;sc.right=sc.top=base*1.3;sc.near=.1;sc.far=base*8;sc.updateProjectionMatrix();
  if(grid){S.remove(grid);grid.geometry.dispose()}const step=base<3?.25:.5,size=Math.ceil(base*2.6/step)*step;grid=new X.GridHelper(size,Math.round(size/step),0x8fa8aa,0xcbd8d9);grid.position.set(tgt.x,.002,tgt.z);grid.material.transparent=true;grid.material.opacity=.6;S.add(grid);zf=zInit;proj()}
 function place(){const d=new X.Vector3(Math.cos(el)*Math.sin(az),Math.sin(el),Math.cos(el)*Math.cos(az));pc.position.copy(tgt).addScaledVector(d,base*2.6/zf);pc.lookAt(tgt);oc.position.copy(tgt).addScaledVector(d,base*5);oc.lookAt(tgt);oc.near=.01;oc.far=base*12;oc.updateProjectionMatrix()}
 function proj(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;R.setSize(w,h,false);const as=w/h;pc.aspect=as;pc.updateProjectionMatrix();const hh=base*.74/zf;oc.left=-hh*as;oc.right=hh*as;oc.top=hh;oc.bottom=-hh;place()}
-function apply(){if(!root)return;H.visible=q('#v3H').checked;A.visible=q('#v3A').checked;N.visible=q('#v3N').checked;const L=q('#v3L').checked;labels.forEach(s=>s.visible=L);const I=q('#v3I').checked;mat.shell.transparent=I;mat.shell.opacity=I?.18:1;mat.shell.depthWrite=!I;mat.shell.needsUpdate=true;const P=mat.panel,op=mode!=='iso'&&!I;P.color.setHex(op?0xd3d8d9:I&&mode!=='iso'?0xb9c4c6:0x13a39a);P.transparent=!op;P.opacity=op?1:(mode==='iso'?.2:.22);P.depthWrite=op;P.roughness=op?.5:.6;P.metalness=op?.25:.1;P.needsUpdate=true;edges.forEach(e=>e.visible=mode==='iso');ground.visible=mode!=='iso';if(grid)grid.visible=mode==='iso';auto=q('#v3R').checked}
-['#v3H','#v3A','#v3N','#v3I','#v3L','#v3R'].forEach(s=>q(s).addEventListener('change',apply));
+function apply(){if(!root)return;H.visible=q('#v3H').checked;if(LK)LK.visible=q('#v3G').checked;A.visible=q('#v3A').checked;N.visible=q('#v3N').checked;const L=q('#v3L').checked;labels.forEach(s=>s.visible=L);const I=q('#v3I').checked;mat.shell.transparent=I;mat.shell.opacity=I?.18:1;mat.shell.depthWrite=!I;mat.shell.needsUpdate=true;const P=mat.panel,op=mode!=='iso'&&!I;P.color.setHex(op?0xd3d8d9:I&&mode!=='iso'?0xb9c4c6:0x13a39a);P.transparent=!op;P.opacity=op?1:(mode==='iso'?.2:.22);P.depthWrite=op;P.roughness=op?.5:.6;P.metalness=op?.25:.1;P.needsUpdate=true;edges.forEach(e=>e.visible=mode==='iso');ground.visible=mode!=='iso';if(grid)grid.visible=mode==='iso';auto=q('#v3R').checked}
+['#v3H','#v3A','#v3N','#v3I','#v3L','#v3R','#v3G'].forEach(s=>q(s).addEventListener('change',apply));
 function setMode(m){mode=m;q('#v3iso').setAttribute('aria-pressed',m==='iso');q('#v3ren').setAttribute('aria-pressed',m!=='iso');apply()}
 q('#v3iso').addEventListener('click',()=>setMode('iso'));q('#v3ren').addEventListener('click',()=>setMode('ren'));
 const V={iso:[PI/4,Math.atan(1/Math.SQRT2)],f:[0,.02],s:[PI/2,.02],t:[0,1.55]};
@@ -838,7 +1086,7 @@ cv.addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowLeft')az+=.12;else 
 const ro=new ResizeObserver(proj);ro.observe(host);
 let vis=true;const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting});io.observe(host);
 const red=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=performance.now();
-function tick(now){requestAnimationFrame(tick);const dt=Math.min(.05,(now-last)/1000);last=now;if(!vis||!root)return;if(!red){spin.forEach(s=>s.rotation.y+=dt*9);if(A.visible)flows.forEach(f=>upd(f,dt));pulses.forEach(p=>{p.ph=(p.ph+dt*.7)%1;p.p.scale.setScalar(1+p.ph*3);p.p.material.opacity=.45*(1-p.ph)});if(auto){az+=dt*.25;place()}}R.render(S,mode==='iso'?oc:pc)}
+function tick(now){requestAnimationFrame(tick);const dt=Math.min(.05,(now-last)/1000);last=now;if(!vis||!root)return;if(!red){spin.forEach(s=>s.rotation.y+=dt*9);flows.forEach(f=>upd(f,dt));pulses.forEach(p=>{p.ph=(p.ph+dt*.7)%1;p.p.scale.setScalar(1+p.ph*3);p.p.material.opacity=.45*(1-p.ph)});if(auto){az+=dt*.25;place()}}R.render(S,mode==='iso'?oc:pc)}
 window.V3=build;window.V3id=buildId;
 const go=()=>{build(window.curIndex||0);msg.textContent='Ziehen: drehen · Mausrad oder zwei Finger: zoomen · Pfeiltasten im Bild';requestAnimationFrame(tick)};
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go,go);

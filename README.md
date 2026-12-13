@@ -182,3 +182,13 @@ Läuft in Zweigen und Pull Requests automatisch (`.github/workflows/pruefung.yml
 Veröffentlichung (`.github/workflows/veroeffentlichen.yml`): Nur wenn die Prüfung besteht, werden die Seiten
 veröffentlicht – ohne `tools/`, `_src/`, README und CLAUDE.md; die zusammengestellten Seiten werden dabei noch einmal
 geprüft (`tools/check.py --root _site`). Voraussetzung: Settings → Pages → Source „GitHub Actions“.
+
+## Schallschutz-App (PWA)
+
+/schallschutz/ (nur Deutsch, handgeschriebene Seite `schallschutz/index.html`): interaktive Übersicht zu Anlagentypen,
+Luftführung, Schallquellen, Frequenzen, Maßnahmen, Enteisung, Körperschall, Schallhauben und Schallwänden mit drehbaren
+3D-Modellen (three.js r128, lokal in `schallschutz/three.min.js`) und Rechnern. Installierbar als Web-App über
+`schallschutz/manifest.webmanifest` und `schallschutz/sw.js` (Offline-Cache). Schriften lokal in `schallschutz/fonts/`,
+keine externen Dienste. Nach jeder Änderung an der App in `sw.js` die Konstante `VERSION` hochzählen, damit installierte
+Apps die neue Fassung laden. Verlinkt von /leitfaden/ (Abschnitt „Interaktiv: die Schallschutz-App“); Sitemap-Eintrag in
+tools/build_news.py.

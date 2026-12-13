@@ -109,7 +109,7 @@ nav.nv a:hover,nav.nv a:focus-visible{background:var(--soft)}
 @media(min-width:900px){nav.nv{position:sticky;top:0;z-index:5}}
 </style>
 <nav class="nv" aria-label="Abschnitte"><div class="scroll">
-<a href="#iso3d">3D-Ansicht</a><a href="#beispiel">Praxisbeispiel</a><a href="#typ">Typ im Detail</a><a href="#frequenz">Frequenzen</a><a href="#massnahmen">Maßnahmen</a><a href="#enteisung">Enteisung</a><a href="#koerperschall">Körperschall</a><a href="#kaeltemittel">Kältemittel</a><a href="#hauben">Schallhauben</a><a href="#montage">Montage</a><a href="#waende">Schallwände</a><a href="#rk200">Schalldämpfer RK-200</a><a href="#abschaetzung">Abschätzung</a><a href="#checkliste">Checkliste</a>
+<a href="#iso3d">3D-Ansicht</a><a href="#beispiel">Praxisbeispiel</a><a href="#typ">Typ im Detail</a><a href="#frequenz">Frequenzen</a><a href="#massnahmen">Maßnahmen</a><a href="#enteisung">Enteisung</a><a href="#koerperschall">Körperschall</a><a href="#kaeltemittel">Kältemittel</a><a href="#hauben">Schallhauben</a><a href="#zuluft-oben">Zuluft von oben</a><a href="#montage">Montage</a><a href="#waende">Schallwände</a><a href="#rk200">Schalldämpfer RK-200</a><a href="#abschaetzung">Abschätzung</a><a href="#checkliste">Checkliste</a>
 </div></nav>
 
 <style>
@@ -373,6 +373,65 @@ nav.nv a:hover,nav.nv a:focus-visible{background:var(--soft)}
 <section id="hauben"><div class="w">
  <h2>Schallhauben planen: Akustik und Aerodynamik gleichzeitig</h2>
  <p class="lead">Eine Haube ist gut, wenn sie die nötige Dämmung in den kritischen Oktaven bringt, ohne das Gerät zu ersticken. Die Anlage muss in der Haube genauso effizient laufen wie im Freien.</p>
+ <style>
+ .dk{list-style:none;margin:18px 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 28px;counter-reset:d}
+ .dk li{counter-increment:d;position:relative;padding:14px 0 14px 52px;border-top:1px solid var(--line)}
+ .dk li::before{content:counter(d);position:absolute;left:0;top:12px;width:38px;height:38px;border-radius:10px;background:var(--acc);color:#fff;font:700 18px/38px "Inter Tight",sans-serif;text-align:center}
+ .dk b{display:block;font-family:"Inter Tight",sans-serif;font-size:18px;margin-bottom:2px}
+ #tiSvg{width:100%;height:auto;display:block;background:var(--panel);border-radius:14px;margin-top:14px}
+ #tiSvg text{font:600 14px Inter,sans-serif;fill:var(--dst)}
+ #tiSvg .tt{font-size:16px;fill:var(--ink)}#tiSvg .ac{fill:var(--acc)}#tiSvg .bl{fill:#2f8fd8}#tiSvg .or{fill:#c8621e}
+ </style>
+ <h3 style="font-size:24px;margin-top:6px" id="designkriterien">Designkriterien unserer Schallhauben</h3>
+ <p>Eine Schallhaube ist mehr als eine Dämmhülle. Sie wird nach diesen Kriterien ausgelegt – in dieser Reihenfolge:</p>
+ <ol class="dk">
+  <li><b>Optimaler Schallschutz</b>Die geforderte Minderung in den kritischen Oktaven, allseitig gleichmäßig – ohne Schwachstellen an Öffnungen, Türen und Fugen.</li>
+  <li><b>Kein Leistungsverlust der Anlage</b>Optimierte Luftströmung im Gehäuse: geringer Druckverlust, keine Rezirkulation. Die Anlage arbeitet in der Haube so effizient wie im Freien.</li>
+  <li><b>Uneingeschränkter Zugang</b>Service und Wartung ohne Einschränkung: Alle Paneele sind einzeln ausbaubar, Schaltkasten, Verdichter und Register bleiben erreichbar.</li>
+  <li><b>Luftgeschwindigkeit in der Haube ≤ 7 m/s</b>An keiner Stelle in der Haube mehr als 7 m/s – das begrenzt Druckverlust und Strömungsgeräusch.</li>
+  <li><b>Gezielte Luftführung</b>Die Haube führt die Luft um architektonische Hindernisse herum und schützt vor Wind, der sonst zu Rezirkulation führt. Weil sich Zu- und Abluft versetzen lassen, können mehrere Anlagen dicht nebeneinander stehen.</li>
+  <li><b>Schutz vor unbefugtem Zugriff</b>Die geschlossene Hülle schützt die Anlage vor Vandalismus, Manipulation und unbefugtem Zugang.</li>
+  <li><b>Architektonisches Element</b>Durch die Farbwahl der Paneele fügt sich die Haube in die Umgebung ein und wird Teil der Gestaltung von Dach oder Fassade.</li>
+  <li><b>Einfache Montage und Einbringung</b>Modulare Bauweise aus Aluprofilen und Paneelen: Teile passen durch Türen und Treppenhäuser, die Montage auf der Baustelle ist schnell – und der Rückbau sortenrein.</li>
+ </ol>
+
+ <h3 style="font-size:24px;margin-top:36px" id="zuluft-oben">Variante: Zuluft von oben, versetzt zur Abluft</h3>
+ <p>Statt die Zuluft über Kulissen in den Seitenwänden anzusaugen, kommt sie von oben – über Zuluftkulissen am Dachrand, seitlich versetzt und tiefer als der mittige Abluftaustritt. Die Seitenwände sind dann geschlossen und bestehen nur noch aus ausbaubaren Paneelen für Service und Wartung.</p>
+ <svg id="tiSvg" viewBox="0 0 960 470" role="img" aria-label="Schnitt: Zuluft über Kulissen am Dachrand, Abluft mittig und höher, Seitenwände geschlossen">
+  <defs><marker id="tiB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#2f8fd8"/></marker><marker id="tiO" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#e8833a"/></marker>
+  <pattern id="tiK" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" style="fill:var(--kf)"/><line x1="4" y1="0" x2="4" y2="9" style="stroke:var(--acc);stroke-width:3"/></pattern></defs>
+  <text class="tt" x="30" y="32">Schnitt quer zur Anlage</text>
+  <line x1="40" y1="420" x2="700" y2="420" style="stroke:var(--dst);stroke-width:2"/>
+  <!-- Gerät -->
+  <rect x="230" y="250" width="240" height="160" rx="4" style="fill:var(--dev);stroke:var(--dst);stroke-width:1.5"/>
+  <path d="M242 262L336 398M458 262L364 398" style="stroke:var(--coil);stroke-width:8;stroke-dasharray:2 3;fill:none"/>
+  <rect x="290" y="238" width="120" height="12" rx="4" style="fill:var(--dst)"/>
+  <!-- Haube -->
+  <path d="M110 420V200H150M550 200H590V420" style="fill:none;stroke:var(--acc);stroke-width:5"/>
+  <rect x="150" y="200" width="20" height="8" style="fill:var(--acc)"/><rect x="530" y="200" width="20" height="8" style="fill:var(--acc)"/>
+  <path d="M170 204H270M430 204H530" style="stroke:var(--acc);stroke-width:5"/>
+  <rect x="110" y="150" width="60" height="50" style="fill:url(#tiK);stroke:var(--acc);stroke-width:2"/>
+  <rect x="530" y="150" width="60" height="50" style="fill:url(#tiK);stroke:var(--acc);stroke-width:2"/>
+  <rect x="270" y="90" width="160" height="114" style="fill:url(#tiK);stroke:var(--acc);stroke-width:2"/>
+  <path d="M110 150V140H170V150M530 150V140H590V150" style="stroke:var(--acc);stroke-width:2;fill:none;opacity:.0"/>
+  <!-- Luft -->
+  <path d="M140 110V190Q140 230 170 240V300Q190 320 250 300" style="stroke:#2f8fd8;stroke-width:4;fill:none" marker-end="url(#tiB)"/>
+  <path d="M560 110V190Q560 230 530 240V300Q510 320 450 300" style="stroke:#2f8fd8;stroke-width:4;fill:none" marker-end="url(#tiB)"/>
+  <path d="M350 234V40" style="stroke:#e8833a;stroke-width:5;fill:none" marker-end="url(#tiO)"/>
+  <path d="M300 60Q330 70 340 52M400 60Q370 70 360 52" style="stroke:#e8833a;stroke-width:2;fill:none;stroke-dasharray:4 4"/>
+  <!-- Wind -->
+  <path d="M20 250H95" style="stroke:var(--dst);stroke-width:3;stroke-dasharray:8 6;fill:none" marker-end="url(#tiO)"/><text x="20" y="240">Wind</text>
+  <text x="140" y="290" text-anchor="middle" class="ac" transform="rotate(-90 140 290)" style="font-size:13px">ausbaubare Paneele</text>
+  <text x="560" y="290" text-anchor="middle" class="ac" transform="rotate(90 560 290)" style="font-size:13px">ausbaubare Paneele</text>
+  <!-- Legende rechts -->
+  <text class="or" x="720" y="70">Abluft mittig, höher,</text><text class="or" x="720" y="90">mit hoher Geschwindigkeit:</text><text class="or" x="720" y="110">Der Strahl reißt Umgebungs-</text><text class="or" x="720" y="130">luft mit (Bernoulli) und</text><text class="or" x="720" y="150">hält Abstand zur Zuluft.</text>
+  <text class="bl" x="720" y="200">Zuluft am Dachrand, tiefer</text><text class="bl" x="720" y="220">und seitlich versetzt, mit</text><text class="bl" x="720" y="240">geringer Geschwindigkeit</text><text class="bl" x="720" y="260">über Kulissen.</text>
+  <text class="ac" x="720" y="310">Seitenwände geschlossen:</text><text class="ac" x="720" y="330">Dämmung allseitig gleich,</text><text class="ac" x="720" y="350">nur ausbaubare Paneele</text><text class="ac" x="720" y="370">für Service und Wartung.</text>
+  <text x="720" y="420">Schema, nicht maßstäblich</text>
+ </svg>
+ <div class="two" id="tiPts" style="margin-top:14px"></div>
+
+ <h3 style="font-size:24px;margin-top:36px">Planung in acht Schritten</h3>
  <ol class="steps" id="steps"></ol>
  <div class="rules" id="rules"></div>
  <style>
@@ -973,6 +1032,13 @@ $('#rkWhen').innerHTML=[
 ['Vorher klären','Freie Pressung der Ventilatoren, Tragfähigkeit des Geräts bzw. eigenes Traggestell, Wind- und Schneelast, Revisionszugang zu den Ventilatoren.']
 ].map(k=>`<div><b>${k[0]}</b>${k[1]}</div>`).join('');
 
+$('#tiPts').innerHTML=pts([
+['Allseitig gleiche Dämmung','Ohne Kulissen in den Seitenwänden gibt es dort keine akustischen Schwachstellen: Alle Wände dämmen gleich, die Haube strahlt in keine Richtung bevorzugt ab – günstig, wenn Immissionsorte auf mehreren Seiten liegen.'],
+['Bernoulli-Effekt nutzen','Die Abluft verlässt die Haube mittig, höher und schnell. Der Strahl reißt Umgebungsluft mit und erzeugt um sich herum einen leichten Unterdruck – die Luft über der Haube bleibt in Bewegung, die Abluft wird nach oben weggetragen statt zurück zur Zuluft.'],
+['Versetzt und höhengestaffelt','Zuluft am Dachrand, tiefer und mit geringer Geschwindigkeit; Abluft in der Mitte und höher. So wird keine Abluft wieder angesaugt – auch bei Seitenwind, weil die geschlossenen Wände den Wind von der Ansaugung fernhalten.'],
+['Service über Paneele','Die Seitenwände bestehen nur aus ausbaubaren Paneelen. Für Wartung, Registerreinigung oder Verdichtertausch wird das jeweilige Feld herausgenommen – Türen braucht es nicht.'],
+['Gut für Reihen von Anlagen','Weil keine Seitenwand ansaugt, können mehrere Hauben dicht nebeneinander stehen, ohne sich gegenseitig warme oder kalte Luft zuzuspielen.'],
+['Nachweis per CFD','Lage und Höhe von Zu- und Abluft, Druckverlust (Luftgeschwindigkeit überall ≤ 7 m/s) und Rezirkulation bei Wind werden projektbezogen per CFD geprüft. Bei R290 bleiben die Bodenöffnungen trotzdem nötig.']]);
 /* Start */
 const fromHash=()=>{const i=T.findIndex(t=>'#'+t.id===location.hash);if(i>=0)sel(i,false)};
 sel(0,false);fromHash();
@@ -985,7 +1051,7 @@ addEventListener('hashchange',fromHash);
 const host=document.getElementById('v3w'),cv=document.getElementById('v3c'),msg=document.getElementById('v3m'),q=s=>document.querySelector(s);
 const sel3=q('#v3t');
 const TT3=window.TT||[];
-sel3.innerHTML=`<optgroup label="Anlagentypen">${TT3.map(t=>`<option value="${t.id}">${t.name}</option>`).join('')}</optgroup><optgroup label="Beispiele (maßstäblich)"><option value="ex-a">Beispiel A: Trane RTSF 110 – Haube im Keller</option><option value="ex-b">Beispiel B: Trane RTWF 135 – Haube außen</option><option value="rk200">Abluft-Schalldämpfer RK-200 auf Kaltwassersatz</option></optgroup>`;
+sel3.innerHTML=`<optgroup label="Anlagentypen">${TT3.map(t=>`<option value="${t.id}">${t.name}</option>`).join('')}</optgroup><optgroup label="Beispiele (maßstäblich)"><option value="ex-a">Beispiel A: Trane RTSF 110 – Haube im Keller</option><option value="ex-b">Beispiel B: Trane RTWF 135 – Haube außen</option><option value="rk200">Abluft-Schalldämpfer RK-200 auf Kaltwassersatz</option><option value="topin">Variante: Zuluft von oben, versetzt zur Abluft</option></optgroup>`;
 sel3.value=(TT3[window.curIndex||0]||{}).id||'wp-h';
 sel3.addEventListener('change',()=>{const id=sel3.value,ix=TT3.findIndex(t=>t.id===id);if(ix>=0&&window.selType)window.selType(ix);else if(window.V3id)window.V3id(id)});
 if(!window.THREE){msg.textContent='Die 3D-Bibliothek konnte nicht geladen werden – bitte Seite neu laden.'}
@@ -1126,6 +1192,16 @@ const MOD={
  for(let mi=0;mi<3;mi++)for(let mj=0;mj<2;mj++){const ox=-3.2+mi*2.135,oz=-1.1+mj*1.0675;frame([ox,ox+2.135,yT,yT+1.0,oz,oz+1.0675],.04,H);
   for(let r=0;r<4;r++){const n=r%2?7:8,off=r%2?.13:0;for(let i=0;i<n;i++){const t=new X.Mesh(new X.CylinderGeometry(.1,.1,1.0,20,1,true),mat.baffle);t.position.set(ox+.155+off+i*.26,yT+.5,oz+.196+r*.225);H.add(t);edge(t,40)}}}
  lab('Übergangsrahmen 500 mm (Beruhigungsstrecke)',3.2,2.7,1.1,'s',H);lab('RK-200: 6 Module · 180 HSA3-Röhren Ø 200 × 1.000 mm',0,4.15,0,'s',H);lab('100.000 m³/h · 4,9 m/s · ≈ 8 Pa',0,3.9,0,'s',H)}},
+'topin':{U:.32,f(){
+ bx(4,.15,2.2,0,.075,0,mat.dark);for(const x of[-1.96,1.96])for(const z of[-1.06,1.06])bx(.08,2.2,.08,x,1.25,z,mat.dark);
+ bx(4,.08,2.2,0,2.36,0,mat.shell);for(const x of[-1.98,1.98])bx(.04,2.2,2.2,x,1.25,0,mat.shell);
+ for(const s of[1,-1]){const c=bx(3.84,1.75,.05,0,1.5,s*.6,coil(3.84));c.rotation.x=s*.54}
+ for(const x of[-1.4,-.8])for(const z of[-.3,.3])cy(.16,.45,x,.38,z,mat.cmp);
+ for(const x of[-1.3,0,1.3])fan(x,2.5,0,.55,'y');
+ for(const x of[-1.3,0,1.3]){for(const s of[1,-1])flow([[x,4.6,s*1.5],[x,3.1,s*1.5],[x,2.3,s*1.65],[x,1.5,s*1.55],[x,1.4,s*.9],[x,1.9,s*.25],[x,2.45,0]],'in');flow([[x,2.6,0],[x,4.2,0],[x,6.2,0]],'out')}
+ src(0,2.65,0,'Ventilatoren');src(-1.1,.5,.3,'Verdichter');
+ hood({b:[-2.7,2.7,0,2.8,-2,2],hut:[[-2.1,2.1,-.85,.85,2.8,4.0],[-2.45,2.45,1.15,1.85,2.8,3.3],[-2.45,2.45,-1.85,-1.15,2.8,3.3]]});
+ lab('Abluft mittig und höher – der Strahl reißt Umgebungsluft mit',0,4.15,0,'s',H);lab('Zuluft von oben am Dachrand, versetzt',1.6,3.45,1.5,'s',H);lab('Seitenwände: nur ausbaubare Service-Paneele',2.7,1.4,2.0,'s',H)}},
 'wasser':{U:.42,Z:1.45,f(){
  bx(8,.2,5.2,0,-.1,0,mat.slab);bx(8,.3,5.2,0,3.65,0,mat.bld);walls([-4,4,0,3.5,-2.6,2.6],['k','r'],{r:[[-.6,.6,2.0,2.8]]},mat.bld,.15,D);
  bx(3.2,.12,1.3,-1.0,.32,0,mat.dark);for(const x of[-2.4,.4])for(const z of[-.5,.5])cy(.07,.26,x,.13,z,mat.spring);

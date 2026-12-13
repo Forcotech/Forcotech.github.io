@@ -36,7 +36,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scr
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .simv{margin:18px 0 0;background:#0e1214;border-radius:12px;overflow:hidden}.simv video{display:block;width:100%;height:auto;background:#000}.simv figcaption{font-size:13px;color:#b5c2c4;padding:10px 14px}.simk{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.simk div{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:12px 14px;font-size:14px}.simk b{display:block;margin-bottom:4px}@media(max-width:700px){.simk{grid-template-columns:1fr}}
 .cta{margin-top:28px;display:grid;grid-template-columns:1fr;gap:16px;padding:22px 24px;border-radius:14px;background:var(--band);color:#fff}.cta h3{margin:0 0 6px;font-size:21px;color:#fff}.cta p{margin:0;color:#d8e6e7;font-size:15px;max-width:720px}.cta-b{display:flex;flex-wrap:wrap;gap:10px}.cta .cb{display:inline-block;padding:11px 18px;border-radius:9px;font:600 15px/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer;border:1.5px solid #fff;background:#fff;color:var(--band)}.cta .cb.s{background:transparent;color:#fff}.cta .cb:hover{opacity:.9}
-.cx{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.cx button{min-height:40px;padding:8px 14px;border-radius:9px;border:1.5px solid var(--acc);background:transparent;color:var(--ink);font:600 14px/1.2 inherit;font-family:inherit;cursor:pointer}.cx button.p{background:var(--acc);color:#fff}#toast{position:fixed;left:50%;bottom:24px;width:max-content;max-width:90vw;text-align:center;transform:translate(-50%,20px);background:#1d2122;color:#fff;padding:12px 18px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.3)}#toast.on{opacity:1;transform:translate(-50%,0)}.notes{margin-top:26px;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--panel)}.notes h3{margin:0 0 4px;font-size:19px}.notes ol{margin:10px 0 0;padding-left:22px}.notes li{margin:10px 0}.notes pre{white-space:pre-wrap;font:14px/1.45 inherit;font-family:inherit;margin:0 0 6px}.notes .nx{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:7px;padding:4px 10px;font-size:13px;cursor:pointer}
+.cx{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.cx button{min-height:40px;padding:8px 14px;border-radius:9px;border:1.5px solid var(--acc);background:transparent;color:var(--ink);font:600 14px/1.2 inherit;font-family:inherit;cursor:pointer}.cx button.p{background:var(--acc);color:#fff}.cx a.cfgx{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:9px;background:var(--red);color:#fff;font:600 14px/1.2 inherit;font-family:inherit;text-decoration:none}.cx a.cfgx::after{content:" →";margin-left:4px}#toast{position:fixed;left:50%;bottom:24px;width:max-content;max-width:90vw;text-align:center;transform:translate(-50%,20px);background:#1d2122;color:#fff;padding:12px 18px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.3)}#toast.on{opacity:1;transform:translate(-50%,0)}.notes{margin-top:26px;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--panel)}.notes h3{margin:0 0 4px;font-size:19px}.notes ol{margin:10px 0 0;padding-left:22px}.notes li{margin:10px 0}.notes pre{white-space:pre-wrap;font:14px/1.45 inherit;font-family:inherit;margin:0 0 6px}.notes .nx{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:7px;padding:4px 10px;font-size:13px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -636,6 +636,7 @@ section[id],h3[id]{scroll-margin-top:72px}[id^="calc-"]{scroll-margin-top:190px}
  <h3 style="margin-top:28px">Calculateur : modules et perte de charge</h3>
  <div class="fm">Δp = (ζ<sub>Entrée</sub> 0,05 + λ·L/d 0,15 + (1 − φ)²) · ρ/2 · v²</div>
  <div class="calc" id="calc-rk">
+  <a class="cfgx" hidden href="/konfigurator/fr/schalldaempfer/">Reprendre dans le configurateur</a>
   <label>Débit d’air (m³/h)<input id="rQ" type="number" inputmode="decimal" value="100000" min="1000" step="1000"></label>
   <label>Pression disponible de l’appareil (Pa, facultatif)<input id="rP" type="number" inputmode="decimal" value="" min="0" placeholder="z. B. 60"></label>
   <div class="res" id="rOut" aria-live="polite"></div>
@@ -649,6 +650,7 @@ section[id],h3[id]{scroll-margin-top:72px}[id^="calc-"]{scroll-margin-top:190px}
  <h2>Estimation rapide au point de réception</h2>
  <p class="lead">Est-ce suffisant ? Un coup d’œil en quelques secondes – pour la demande, pas pour l’expertise.</p>
  <div class="calc" id="calc-ta">
+  <a class="cfgx" hidden href="/konfigurator/fr/">Reprendre dans le configurateur</a>
   <label>Puissance acoustique L<sub>WA</sub> appareil(s) dB(A)<input id="eL" type="number" inputmode="decimal" value="82"></label>
   <label>Distance au point de réception (m)<input id="eR" type="number" inputmode="decimal" value="25" min="1"></label>
   <label>Implantation<select id="eQ"><option value="3">libre au sol/en toiture</option><option value="6">devant un mur</option><option value="9">dans un angle</option></select></label>
@@ -976,7 +978,10 @@ const calcText=c=>{let h=c.previousElementSibling;while(h&&!/^H[23]$/.test(h.tag
 document.querySelectorAll('.calc[id^="calc-"]').forEach(c=>{const d=document.createElement('div');d.className='cx';
  const a=document.createElement('button');a.type='button';a.textContent='Copier le résumé';a.onclick=async()=>{try{await navigator.clipboard.writeText(calcText(c));toast('Copié')}catch(e){toast('Copie impossible – veuillez sélectionner et copier manuellement')}};
  const b=document.createElement('button');b.type='button';b.className='p';b.textContent='Reprendre dans la demande';b.onclick=()=>{const t=calcText(c);const k=NOTES.findIndex(n=>n.id===c.id);if(k>=0)NOTES[k]={id:c.id,t};else NOTES.push({id:c.id,t});nSave();nRender();toast('Ajouté – voir sous la liste de contrôle')};
- d.append(b,a);c.append(d)});
+ d.append(b,a);const g=c.querySelector('a.cfgx');if(g){g.hidden=false;g.addEventListener('click',()=>{const q=new URLSearchParams({src:'schallschutz'});const v=id=>{const e=document.getElementById(id);return e?String(e.value).trim():''};
+  if(c.id==='calc-ta'){const ZM={'0':'6','1':'4','2':'3','3':'2','4':'1','5':'0','6':'5'},RM={'3':'0','6':'3','9':'6'};if(v('eL'))q.set('lw',v('eL'));if(v('eR'))q.set('dist',v('eR'));q.set('refl',RM[v('eQ')]||'0');q.set('kt',v('eK')||'0');if(ZM[v('eG')])q.set('zone',ZM[v('eG')])}
+  else{if(v('rQ'))q.set('vol',v('rQ'));if(v('rP'))q.set('dp',v('rP'))}
+  g.href=g.href.split('?')[0]+'?'+q.toString()});d.prepend(g)}c.append(d)});
 nRender();
 const reqText=()=>'Liste de contrôle demande protection acoustique\n'+CK.map((c,i)=>`${st[i]?'[x]':'[ ]'} ${c[0]} – ${c[1]}`).join('\n')+(NOTES.length?'\n\n'+'Valeurs des calculateurs'+'\n\n'+NOTES.map(n=>n.t).join('\n\n'):'');
 $('#cmail').addEventListener('click',()=>{location.href='mailto:info@forcotech.com?subject='+encodeURIComponent('Demande protection acoustique')+'&body='+encodeURIComponent(reqText())});

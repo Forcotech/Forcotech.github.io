@@ -36,6 +36,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scr
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .simv{margin:18px 0 0;background:#0e1214;border-radius:12px;overflow:hidden}.simv video{display:block;width:100%;height:auto;background:#000}.simv figcaption{font-size:13px;color:#b5c2c4;padding:10px 14px}.simk{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.simk div{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:12px 14px;font-size:14px}.simk b{display:block;margin-bottom:4px}@media(max-width:700px){.simk{grid-template-columns:1fr}}
 .cta{margin-top:28px;display:grid;grid-template-columns:1fr;gap:16px;padding:22px 24px;border-radius:14px;background:var(--band);color:#fff}.cta h3{margin:0 0 6px;font-size:21px;color:#fff}.cta p{margin:0;color:#d8e6e7;font-size:15px;max-width:720px}.cta-b{display:flex;flex-wrap:wrap;gap:10px}.cta .cb{display:inline-block;padding:11px 18px;border-radius:9px;font:600 15px/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer;border:1.5px solid #fff;background:#fff;color:var(--band)}.cta .cb.s{background:transparent;color:#fff}.cta .cb:hover{opacity:.9}
+.cx{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.cx button{min-height:40px;padding:8px 14px;border-radius:9px;border:1.5px solid var(--acc);background:transparent;color:var(--ink);font:600 14px/1.2 inherit;font-family:inherit;cursor:pointer}.cx button.p{background:var(--acc);color:#fff}#toast{position:fixed;left:50%;bottom:24px;width:max-content;max-width:90vw;text-align:center;transform:translate(-50%,20px);background:#1d2122;color:#fff;padding:12px 18px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.3)}#toast.on{opacity:1;transform:translate(-50%,0)}.notes{margin-top:26px;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--panel)}.notes h3{margin:0 0 4px;font-size:19px}.notes ol{margin:10px 0 0;padding-left:22px}.notes li{margin:10px 0}.notes pre{white-space:pre-wrap;font:14px/1.45 inherit;font-family:inherit;margin:0 0 6px}.notes .nx{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:7px;padding:4px 10px;font-size:13px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -106,14 +107,26 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scr
 
 <style>
 nav.nv{background:var(--bg);border-bottom:1px solid var(--line)}
-nav.nv .scroll{display:flex;gap:4px;padding:8px 20px;max-width:1240px;margin:0 auto}
+nav.nv{position:sticky;top:0;z-index:20}
+nav.nv .nvi{display:flex;align-items:center;gap:8px;max-width:1240px;margin:0 auto;padding:0 20px}
+nav.nv .scroll{display:flex;gap:4px;padding:8px 0;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+nav.nv .scroll::-webkit-scrollbar{display:none}
 nav.nv a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;white-space:nowrap}
 nav.nv a:hover,nav.nv a:focus-visible{background:var(--soft)}
-@media(min-width:900px){nav.nv{position:sticky;top:0;z-index:5}}
+nav.nv .scroll a.on{background:var(--soft);box-shadow:inset 0 -3px 0 var(--acc);font-weight:600}
+.qk{position:relative;flex:none}
+.qk summary{list-style:none;cursor:pointer;padding:9px 14px;border-radius:9px;background:var(--acc);color:#fff;font-weight:600;font-size:15px;white-space:nowrap;min-height:42px;display:flex;align-items:center;gap:6px}
+.qk summary::-webkit-details-marker{display:none}
+.qk summary::after{content:"▾";font-size:12px}
+.qk[open] summary::after{content:"▴"}
+.qkm{position:absolute;right:0;top:calc(100% + 6px);background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.18);padding:8px;display:grid;min-width:300px;z-index:30}
+.qkm a{padding:10px 12px;border-radius:8px}
+section[id],h3[id]{scroll-margin-top:72px}[id^="calc-"]{scroll-margin-top:190px}
+@media(max-width:560px){.qk summary{font-size:0;padding:9px 12px}.qk summary::before{content:"⚙";font-size:18px}.qkm{position:fixed;left:10px;right:10px;top:60px;min-width:0}}
 </style>
-<nav class="nv" aria-label="Sections"><div class="scroll">
+<nav class="nv" aria-label="Sections"><div class="nvi"><div class="scroll" id="nvs">
 <a href="#iso3d">Vue 3D</a><a href="#beispiel">Cas pratique</a><a href="#typ">Type en détail</a><a href="#frequenz">Fréquences</a><a href="#massnahmen">Mesures</a><a href="#enteisung">Dégivrage</a><a href="#koerperschall">Bruit solidien</a><a href="#kaeltemittel">Fluides frigorigènes</a><a href="#hauben">Caissons acoustiques</a><a href="#stroemung">Simulation des flux d’air</a><a href="#zuluft-oben">Aspiration par le haut</a><a href="#montage">Montage</a><a href="#waende">Écrans antibruit</a><a href="#rk200">Silencieux RK-200</a><a href="#abschaetzung">Estimation</a><a href="#checkliste">Liste de contrôle</a>
-</div></nav>
+</div><details class="qk" id="qk"><summary>Calculateurs &amp; croquis</summary><div class="qkm"><a href="#calc-ta">Estimation au point de réception (TA Lärm)</a><a href="#calc-ueg">Calculateur fluide frigorigène (R290, LIE)</a><a href="#calc-wand">Calculateur d’écran antibruit</a><a href="#calc-rk">RK-200 : modules et perte de charge</a><a href="#calc-koerper">Bruit solidien : suspension élastique</a><a href="#montage">Croquis de montage (distance au sol, chevilles)</a><a href="#zuluft-oben">Croquis aspiration par le haut</a><a href="#stroemung">Simulation des flux d’air</a><a href="#checkliste">Liste de contrôle &amp; demande</a></div></details></div></nav>
 
 <style>
 #v3w{position:relative;height:clamp(380px,64vh,640px);background:var(--panel);border-radius:14px;overflow:hidden;touch-action:none}
@@ -305,7 +318,7 @@ nav.nv a:hover,nav.nv a:focus-visible{background:var(--soft)}
  <div class="two" id="kor"></div>
  <h3 style="margin-top:28px">Calculateur : la suspension élastique est-elle efficace ?</h3>
  <p>La suspension n’isole que si la fréquence d’excitation est nettement supérieure à la fréquence propre (rapport supérieur à √2, utile à partir de 3). En dessous, elle amplifie même la vibration.</p>
- <div class="calc">
+ <div class="calc" id="calc-koerper">
   <label>Vitesse d’excitation (tr/min)<input id="kR" type="number" inputmode="decimal" value="960" min="60"></label>
   <label>Écrasement statique sous charge (mm)<input id="kD" type="number" inputmode="decimal" value="5" min="0.5" step="0.5"></label>
   <div class="res" id="kOut" aria-live="polite"></div>
@@ -386,7 +399,7 @@ nav.nv a:hover,nav.nv a:focus-visible{background:var(--soft)}
 
  <h3 style="margin-top:32px">Calculateur : quand la situation devient-elle critique dans le caisson ?</h3>
  <p>Compare la charge en fluide avec la quantité qui remplit le volume du caisson jusqu’à la LIE – une fois répartie uniformément, une fois en couche au sol (ou sous le toit pour l’ammoniac), comme cela se produit réellement lors d’une fuite sans mouvement d’air.</p>
- <div class="calc">
+ <div class="calc" id="calc-ueg">
   <label>Fluides frigorigènes<select id="uK"></select></label>
   <label>Charge de fluide dans l’appareil (kg)<input id="uM" type="number" inputmode="decimal" value="8" min="0" step="0.5"></label>
   <label>Longueur intérieure du caisson (m)<input id="uL" type="number" inputmode="decimal" value="4" min="0.5" step="0.1"></label>
@@ -563,7 +576,7 @@ nav.nv a:hover,nav.nv a:focus-visible{background:var(--soft)}
  <p class="lead">Un écran diffracte le son par son arête. Plus le détour est long par rapport au trajet direct, plus l’écrantage est important – beaucoup aux hautes fréquences, peu aux basses. Plus d’environ 20 dB n’est pas possible avec un écran simple.</p>
  <div class="two" id="wall"></div>
  <h3 style="margin-top:28px">Calculateur : atténuation d’un écran</h3>
- <div class="calc">
+ <div class="calc" id="calc-wand">
   <label>Hauteur de la source (m)<input id="wS" type="number" inputmode="decimal" value="1.5" step="0.1"></label>
   <label>Hauteur de l’écran (m)<input id="wH" type="number" inputmode="decimal" value="3" step="0.1"></label>
   <label>Distance source → écran (m)<input id="wA" type="number" inputmode="decimal" value="2" step="0.1" min="0.1"></label>
@@ -622,7 +635,7 @@ nav.nv a:hover,nav.nv a:focus-visible{background:var(--soft)}
 
  <h3 style="margin-top:28px">Calculateur : modules et perte de charge</h3>
  <div class="fm">Δp = (ζ<sub>Entrée</sub> 0,05 + λ·L/d 0,15 + (1 − φ)²) · ρ/2 · v²</div>
- <div class="calc">
+ <div class="calc" id="calc-rk">
   <label>Débit d’air (m³/h)<input id="rQ" type="number" inputmode="decimal" value="100000" min="1000" step="1000"></label>
   <label>Pression disponible de l’appareil (Pa, facultatif)<input id="rP" type="number" inputmode="decimal" value="" min="0" placeholder="z. B. 60"></label>
   <div class="res" id="rOut" aria-live="polite"></div>
@@ -635,7 +648,7 @@ nav.nv a:hover,nav.nv a:focus-visible{background:var(--soft)}
 <section id="abschaetzung"><div class="w">
  <h2>Estimation rapide au point de réception</h2>
  <p class="lead">Est-ce suffisant ? Un coup d’œil en quelques secondes – pour la demande, pas pour l’expertise.</p>
- <div class="calc">
+ <div class="calc" id="calc-ta">
   <label>Puissance acoustique L<sub>WA</sub> appareil(s) dB(A)<input id="eL" type="number" inputmode="decimal" value="82"></label>
   <label>Distance au point de réception (m)<input id="eR" type="number" inputmode="decimal" value="25" min="1"></label>
   <label>Implantation<select id="eQ"><option value="3">libre au sol/en toiture</option><option value="6">devant un mur</option><option value="9">dans un angle</option></select></label>
@@ -664,9 +677,10 @@ footer{background:var(--band);color:#cfe6e4;padding:28px 0;font-size:14px}footer
  <p class="lead">S’il manque un élément, il faut deviner. Les coches sont enregistrées uniquement dans votre navigateur.</p>
  <ul class="ck" id="ck"></ul>
  <div class="bt"><button id="cp">Copier la liste en texte</button><button class="s" id="cr">Réinitialiser les coches</button><span id="cm" class="mini" aria-live="polite"></span></div>
+ <div class="notes" id="notes" hidden><h3>Valeurs des calculateurs</h3><p class="mini">Ces résumés sont joints à la demande par e-mail et à « Copier la liste en texte ».</p><ol id="notesL"></ol></div>
  <div class="cta" id="anfrage-cta">
   <div><h3>Parler de votre projet</h3><p>Envoyez-nous les informations de la liste de contrôle – nous dimensionnons le caisson pour votre projet et établissons l’offre.</p></div>
-  <div class="cta-b"><a class="cb" href="/fr/#contact">Envoyer une demande</a><button class="cb s" id="cmail">Envoyer la liste par e-mail</button><a class="cb s" href="/konfigurator/fr/">Ouvrir l’outil de planification</a></div>
+  <div class="cta-b"><a class="cb" href="/fr/#contact">Envoyer une demande</a><button class="cb s" id="cmail">Envoyer la demande par e-mail</button><a class="cb s" href="/konfigurator/fr/">Ouvrir l’outil de planification</a></div>
  </div>
 </div></section>
 <footer><div class="w">Aide technique de ForCoTech – un produit d’ABSORA GmbH, conçu par Silent Engineering di Romolo Vicari. Tous les chiffres sont des valeurs indicatives et ne remplacent pas une conception, une prévision acoustique ou un calcul statique propres au projet. Demandes : <a href="mailto:info@forcotech.com">info@forcotech.com</a> · <a href="/fr/">forcotech.com</a> · <a href="/fr/mentions-legales/">Mentions légales</a> · <a href="/fr/confidentialite/">Confidentialité</a><span id="iosHint" hidden> · iPhone/iPad : Partager → « Sur l’écran d’accueil » installe l’application.</span></div></footer>
@@ -952,8 +966,21 @@ const ck=$('#ck');
 ck.innerHTML=CK.map((c,i)=>`<li><label><input type="checkbox" id="ck${i}" ${st[i]?'checked':''}><span>${c[0]}<small>${c[1]}</small></span></label></li>`).join('');
 ck.addEventListener('change',e=>{const i=e.target.id.slice(2);st[i]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(x){}});
 $('#cr').addEventListener('click',()=>{st={};try{localStorage.removeItem(KEY)}catch(x){}ck.querySelectorAll('input').forEach(c=>c.checked=false);$('#cm').textContent='Réinitialiser'});
-$('#cmail').addEventListener('click',()=>{const t='Liste de contrôle demande protection acoustique\n'+CK.map((c,i)=>`${st[i]?'[x]':'[ ]'} ${c[0]} – ${c[1]}`).join('\n');location.href='mailto:info@forcotech.com?subject='+encodeURIComponent('Demande protection acoustique')+'&body='+encodeURIComponent(t)});
-$('#cp').addEventListener('click',async()=>{const t='Liste de contrôle demande protection acoustique\n'+CK.map((c,i)=>`${st[i]?'[x]':'[ ]'} ${c[0]} – ${c[1]}`).join('\n');try{await navigator.clipboard.writeText(t);$('#cm').textContent='Copié'}catch(e){$('#cm').textContent='Copie impossible – veuillez sélectionner et copier manuellement'}});
+const NKEY='ss-notes-v1';let NOTES=[];try{NOTES=JSON.parse(localStorage.getItem(NKEY)||'[]')}catch(e){}
+const nSave=()=>{try{localStorage.setItem(NKEY,JSON.stringify(NOTES))}catch(e){}};
+const nRender=()=>{const b=$('#notes'),l=$('#notesL');b.hidden=!NOTES.length;l.innerHTML='';NOTES.forEach((n,k)=>{const li=document.createElement('li');const pre=document.createElement('pre');pre.textContent=n.t;const x=document.createElement('button');x.type='button';x.className='nx';x.textContent='Supprimer';x.onclick=()=>{NOTES.splice(k,1);nSave();nRender()};li.append(pre,x);l.append(li)})};
+const toast=m=>{let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)};
+const calcText=c=>{let h=c.previousElementSibling;while(h&&!/^H[23]$/.test(h.tagName))h=h.previousElementSibling;if(!h)h=c.closest('section').querySelector('h2');
+ const rows=[...c.querySelectorAll('label')].map(l=>{const f=l.querySelector('input,select');if(!f)return '';const q=l.cloneNode(true);q.querySelectorAll('input,select').forEach(x=>x.remove());const k=q.textContent.replace(/\s+/g,' ').trim();const v=f.tagName==='SELECT'?f.options[f.selectedIndex].text:(f.value||'–');return `${k}: ${v}`}).filter(Boolean);
+ const o=c.querySelector('[id$="Out"]');const sec=c.closest('section'),nl=sec&&document.querySelector(`#nvs a[href="#${sec.id}"]`),ht=h.textContent.trim();return `${nl&&h.tagName!=='H2'?nl.textContent.trim()+' – ':''}${ht}\n${rows.map(r=>'· '+r).join('\n')}\n→ ${(o?o.innerText:'').replace(/\s*\n\s*/g,' ').trim()}`};
+document.querySelectorAll('.calc[id^="calc-"]').forEach(c=>{const d=document.createElement('div');d.className='cx';
+ const a=document.createElement('button');a.type='button';a.textContent='Copier le résumé';a.onclick=async()=>{try{await navigator.clipboard.writeText(calcText(c));toast('Copié')}catch(e){toast('Copie impossible – veuillez sélectionner et copier manuellement')}};
+ const b=document.createElement('button');b.type='button';b.className='p';b.textContent='Reprendre dans la demande';b.onclick=()=>{const t=calcText(c);const k=NOTES.findIndex(n=>n.id===c.id);if(k>=0)NOTES[k]={id:c.id,t};else NOTES.push({id:c.id,t});nSave();nRender();toast('Ajouté – voir sous la liste de contrôle')};
+ d.append(b,a);c.append(d)});
+nRender();
+const reqText=()=>'Liste de contrôle demande protection acoustique\n'+CK.map((c,i)=>`${st[i]?'[x]':'[ ]'} ${c[0]} – ${c[1]}`).join('\n')+(NOTES.length?'\n\n'+'Valeurs des calculateurs'+'\n\n'+NOTES.map(n=>n.t).join('\n\n'):'');
+$('#cmail').addEventListener('click',()=>{location.href='mailto:info@forcotech.com?subject='+encodeURIComponent('Demande protection acoustique')+'&body='+encodeURIComponent(reqText())});
+$('#cp').addEventListener('click',async()=>{const t=reqText();try{await navigator.clipboard.writeText(t);$('#cm').textContent='Copié'}catch(e){$('#cm').textContent='Copie impossible – veuillez sélectionner et copier manuellement'}});
 
 /* Praxisbeispiel */
 const OB=['125','250','500','1k','2k','4k','8k'];
@@ -1338,6 +1365,14 @@ const go=()=>{build(window.curIndex||0);msg.textContent='Glisser : rotation · m
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go,go);
 }
 }
+
+{const nv=document.getElementById('nvs'),qk=document.getElementById('qk');
+ const L=[...nv.querySelectorAll('a')],S=L.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ let cur=null;const upd=()=>{const y=window.scrollY+110;let k=-1;S.forEach((e,i)=>{if(e.getBoundingClientRect().top+window.scrollY<=y)k=i});const a=L[k]||null;if(a!==cur){if(cur)cur.classList.remove('on');cur=a;if(a){a.classList.add('on');nv.scrollTo({left:a.offsetLeft-nv.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}}};
+ let rq=0;window.addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;upd()})},{passive:true});upd();
+ qk.addEventListener('click',e=>{if(e.target.closest('.qkm a'))qk.open=false});
+ document.addEventListener('click',e=>{if(qk.open&&!qk.contains(e.target))qk.open=false});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&qk.open){qk.open=false;qk.querySelector('summary').focus()}});}
 </script>
 <script>
 {

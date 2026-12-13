@@ -1,0 +1,29 @@
+{
+  "name": "Protection acoustique des installations CVC – ForCoTech",
+  "short_name": "Acoustique",
+  "description": "Vue d’ensemble interactive : circulation d’air, sources de bruit, fréquences, mesures, dégivrage, bruit solidien, caissons acoustiques et écrans antibruit – avec modèles 3D et calculateurs.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1d2122",
+  "theme_color": "#1d2122",
+  "icons": [
+    {
+      "src": "/schallschutz/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/schallschutz/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/schallschutz/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

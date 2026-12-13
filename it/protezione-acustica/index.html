@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protezione acustica degli impianti tecnici</title>
+<link rel="alternate" hreflang="de" href="https://www.forcotech.com/schallschutz/"><link rel="alternate" hreflang="en" href="https://www.forcotech.com/en/noise-control/"><link rel="alternate" hreflang="fr" href="https://www.forcotech.com/fr/protection-acoustique/"><link rel="alternate" hreflang="it" href="https://www.forcotech.com/it/protezione-acustica/"><link rel="alternate" hreflang="es" href="https://www.forcotech.com/es/proteccion-acustica/"><link rel="alternate" hreflang="x-default" href="https://www.forcotech.com/schallschutz/">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d2122">
+<link rel="icon" type="image/png" sizes="192x192" href="/schallschutz/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/schallschutz/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Protezione acustica">
+<meta name="description" content="Panoramica interattiva sulla protezione acustica di pompe di calore, refrigeratori, sistemi VRV/VRF e dry cooler – con modelli 3D, calcolatori e regole di progettazione per cabine acustiche e barriere antirumore.">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/schallschutz/fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(/schallschutz/fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:600;font-display:swap;src:url(/schallschutz/fonts/inter-tight-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:700;font-display:swap;src:url(/schallschutz/fonts/inter-tight-latin-700-normal.woff2) format("woff2")}
+</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1a1c);--ink:light-dark(#132224,#e4eded);--mut:light-dark(#4f6265,#9db1b3);--line:light-dark(#d5e1e2,#23383b);--band:light-dark(#1d2122,#121516);--acc:light-dark(#0f9a93,#34c6bd);--red:light-dark(#d32f2f,#ff6b6b);--soft:light-dark(#eef5f5,#13282b);--panel:light-dark(#f7fafa,#0f2427);--dev:light-dark(#e3ecec,#1b3337);--dst:light-dark(#3d5457,#a9c1c3);--cmp:light-dark(#c9d8d9,#2a464a);--coil:light-dark(#7a9a9d,#6d9194);--kf:light-dark(#d9f2f0,#0f3b3c);--bld:light-dark(#f0f3f3,#17292c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:10px}h3{font-size:19px;margin:0 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.lead{color:var(--mut);font-size:17px;margin-bottom:24px}
+ul.l{margin:0;padding-left:20px}ul.l li{margin:4px 0}
+button,input,select{font:inherit;color:inherit}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.mini{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.fbar{background:#fff;border-bottom:4px solid #d32027}.fbar .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}.fbar img{height:64px;width:auto;display:block}.fbar a{color:#1d2122;font-size:15px}.lsw{display:flex;gap:2px;margin-left:auto}.lsw a{padding:10px 8px;text-decoration:none;font-weight:600;border-radius:6px}.lsw a[aria-current]{color:#d32027}.lsw a:hover{background:#f2f2f2}.hero{background:var(--band);color:#eef2f2;padding:28px 0 36px}
+.hero .top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+.hero h1{font-size:clamp(32px,5vw,52px);max-width:18ch}
+.hero .by{color:#c9d1d2;font-size:15px}
+.hero p{color:#d6dcdd}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 16px}
+.tabs button{background:transparent;border:1.5px solid #5a6466;color:#eef2f2;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:#d32027;border-color:#d32027;color:#fff;font-weight:600}
+.tabs button:focus-visible,.tg label:focus-within{outline:3px solid #ffd166;outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+.pan{background:var(--panel);color:var(--ink);border-radius:14px;padding:12px}
+#sch{width:100%;height:auto;display:block}
+#sch .dev{fill:var(--dev);stroke:var(--dst);stroke-width:1.5}
+#sch .cmp{fill:var(--cmp);stroke:var(--dst);stroke-width:1.2}
+#sch .bld{fill:var(--bld);stroke:var(--dst);stroke-width:2}
+#sch .fan{fill:var(--dst)}
+#sch .coil{stroke:var(--coil);stroke-width:8;stroke-dasharray:2 3;fill:none}
+#sch .gr{stroke:var(--dst);stroke-width:2;fill:none}
+#sch .pipe{stroke:var(--dst);stroke-width:5;fill:none}
+#sch .spr{stroke:var(--dst);stroke-width:2;fill:none}
+#sch .a{fill:none;stroke-width:3.5;stroke-linecap:round}
+#sch .in{stroke:#2f8fd8}#sch .out{stroke:#e8833a}
+#sch .n circle{fill:var(--red)}#sch .n line{stroke:var(--red);stroke-width:1.2}
+#sch text{font:600 13px Inter,sans-serif;paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+#sch .n text{fill:var(--red)}#sch .lb{fill:var(--dst)}#sch .hl{fill:var(--acc)}
+#sch .hood{fill:none;stroke:var(--acc);stroke-width:3.5;stroke-linejoin:round}
+#sch .k{fill:url(#hatch);stroke:var(--acc);stroke-width:2}
+#sch .pl{animation:pu 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pu{from{transform:scale(1);opacity:.7}to{transform:scale(4.2);opacity:0}}
+#sch:not(.sA) .A,#sch:not(.sN) .N,#sch:not(.sH) .H{display:none}
+.tg{display:flex;flex-wrap:wrap;gap:6px 16px;padding:8px 4px 2px}
+.tg label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:15px}
+.tg input{width:20px;height:20px;accent-color:var(--acc)}
+.sw{width:22px;height:5px;border-radius:3px;display:inline-block}
+.info h3{font-size:24px;margin-bottom:4px}
+.info .ex{color:#c9d1d2;font-size:14px;margin-bottom:12px}
+.info p{color:#e6eaea}
+.src{list-style:none;margin:10px 0 0;padding:0}
+.src li{padding:10px 0;border-top:1px solid #3a4244}
+.src b{color:#ffb0a8;font-weight:600}
+.src span{display:block;font-size:14px;color:#c9d1d2}
+</style>
+<div class="fbar"><div class="w"><a href="/it/"><img src="/img/forcotech-logo.png" width="415" height="231" alt="ForCoTech – Stop Noise · Enjoy Silence · Improve Efficiency – Engineered with Absora Technology"></a><nav class="lsw" aria-label="Sprache / Language"><a href="/schallschutz/" lang="de">DE</a><a href="/en/noise-control/" lang="en">EN</a><a href="/fr/protection-acoustique/" lang="fr">FR</a><a href="/it/protezione-acustica/" lang="it" aria-current="page">IT</a><a href="/es/proteccion-acustica/" lang="es">ES</a></nav><span><button id="inst" hidden>Installa l’app</button> <a href="/it/">forcotech.com</a></span></div></div>
+<header class="hero">
+ <div class="w">
+  <div class="top"><h1>Protezione acustica degli impianti tecnici</h1><div class="by">ForCoTech – un prodotto di ABSORA GmbH</div></div>
+  <p>Dove scorre l’aria, dove nasce il rumore e come progettare cabine e barriere – per ogni tipo di impianto. Scegliere un tipo, attivare o disattivare i livelli.</p>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="stage">
+   <div class="pan">
+    <svg id="sch" class="sA sN" viewBox="0 0 640 340" role="img" aria-label="Schema del tipo di impianto selezionato"></svg>
+    <div class="tg">
+     <label><input type="checkbox" id="tA" checked><span class="sw" style="background:#2f8fd8"></span><span class="sw" style="background:#e8833a"></span>Flusso d’aria</label>
+     <label><input type="checkbox" id="tN" checked><span class="sw" style="background:var(--red)"></span>Sorgenti di rumore</label>
+     <label><input type="checkbox" id="tH"><span class="sw" style="background:var(--acc)"></span>Soluzione acustica</label>
+    </div>
+   </div>
+   <div class="info" id="info"></div>
+  </div>
+ </div>
+</header>
+
+<style>
+nav.nv{background:var(--bg);border-bottom:1px solid var(--line)}
+nav.nv .scroll{display:flex;gap:4px;padding:8px 20px;max-width:1240px;margin:0 auto}
+nav.nv a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;white-space:nowrap}
+nav.nv a:hover,nav.nv a:focus-visible{background:var(--soft)}
+@media(min-width:900px){nav.nv{position:sticky;top:0;z-index:5}}
+</style>
+<nav class="nv" aria-label="Sezioni"><div class="scroll">
+<a href="#iso3d">Vista 3D</a><a href="#beispiel">Caso pratico</a><a href="#typ">Tipo in dettaglio</a><a href="#frequenz">Frequenze</a><a href="#massnahmen">Misure</a><a href="#enteisung">Sbrinamento</a><a href="#koerperschall">Rumore strutturale</a><a href="#kaeltemittel">Refrigeranti</a><a href="#hauben">Cabine acustiche</a><a href="#zuluft-oben">Aspirazione dall’alto</a><a href="#montage">Montaggio</a><a href="#waende">Barriere antirumore</a><a href="#rk200">Silenziatore RK-200</a><a href="#abschaetzung">Stima</a><a href="#checkliste">Checklist</a>
+</div></nav>
+
+<style>
+#v3w{position:relative;height:clamp(380px,64vh,640px);background:var(--panel);border-radius:14px;overflow:hidden;touch-action:none}
+#v3c{width:100%;height:100%;display:block;cursor:grab;outline:none}
+#v3c:focus-visible{box-shadow:inset 0 0 0 3px var(--acc)}
+#v3c:active{cursor:grabbing}
+#v3m{position:absolute;left:12px;right:12px;bottom:10px;font-size:13px;color:var(--mut);pointer-events:none}
+.v3bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 12px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:10px 14px;min-height:44px;min-width:44px;cursor:pointer;color:var(--ink)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--band);color:#fff}
+.seg button:focus-visible,.v3bar select:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.v3bar select{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;max-width:100%}
+.v3tg{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:8px}
+.v3tg label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:15px}
+.v3tg input{width:20px;height:20px;accent-color:var(--acc)}
+</style>
+<section id="iso3d"><div class="w">
+ <h2>Vista 3D: impianto e soluzione acustica</h2>
+ <p class="lead">Vista isometrica orientabile per l’approccio tecnico, rendering con luci e ombre per la presentazione. I flussi d’aria sono animati, le sorgenti di rumore pulsano e la cabina in profili di alluminio, pannelli e silenziatori può essere mostrata o nascosta.</p>
+ <div class="v3bar">
+  <select id="v3t" aria-label="Tipo di impianto"></select>
+  <div class="seg" role="group" aria-label="Visualizzazione"><button id="v3iso" aria-pressed="true">Isometria</button><button id="v3ren" aria-pressed="false">Rendering</button></div>
+  <div class="seg" role="group" aria-label="Direzione di vista"><button data-v="iso">Iso</button><button data-v="f">Fronte</button><button data-v="s">Lato</button><button data-v="t">Alto</button></div>
+  <div class="seg" role="group" aria-label="Zoom"><button id="v3zi" aria-label="Ingrandisci">+</button><button id="v3zo" aria-label="Riduci">−</button></div>
+ </div>
+ <div id="v3w"><canvas id="v3c" tabindex="0" aria-label="Modello 3D orientabile dell’impianto selezionato"></canvas><div id="v3m">Caricamento del modello 3D …</div></div>
+ <div class="v3tg">
+  <label><input type="checkbox" id="v3H" checked>Soluzione acustica</label>
+  <label><input type="checkbox" id="v3A" checked>Flusso d’aria</label>
+  <label><input type="checkbox" id="v3N" checked>Sorgenti di rumore</label>
+  <label><input type="checkbox" id="v3I">Interno / vista in sezione</label>
+  <label><input type="checkbox" id="v3L" checked>Didascalie</label>
+  <label><input type="checkbox" id="v3G">Perdita di refrigerante (R290)</label>
+  <label><input type="checkbox" id="v3R">Rotazione automatica</label>
+ </div>
+ 
+ <style>
+ .snd{margin-top:14px;padding:16px;border-radius:14px;background:var(--soft);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 24px;align-items:center}
+ @media(max-width:760px){.snd{grid-template-columns:minmax(0,1fr)}}
+ .snd h3{margin:0 0 4px}
+ .sbtn{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+ .sbtn button{min-height:44px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600}
+ .sbtn button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+ .sbtn button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+ #sndSpec{width:100%;height:130px;display:block;background:var(--panel);border-radius:10px}
+ .snd label.vol{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
+ .snd input[type=range]{flex:1;accent-color:var(--acc);min-height:30px}
+ </style>
+ <div class="snd" id="snd">
+  <div>
+   <h3>Ascolto: senza e con cabina</h3>
+   <p class="mini" style="margin:0">Componenti sonore tipiche di una pompa di calore aria-acqua da attivare e disattivare – singolarmente o insieme.</p>
+   <div class="sbtn" role="group" aria-label="Sorgenti di rumore"><button data-s="fan" aria-pressed="false">Ventilatore</button><button data-s="cmp" aria-pressed="false">Compressore</button><button data-s="dft" aria-pressed="false">Sbrinamento</button><button id="sStop">Stop</button></div>
+   <div class="seg" role="group" aria-label="Cabina"><button id="sOff" aria-pressed="true">Senza cabina</button><button id="sOn" aria-pressed="false">Con cabina</button></div>
+   <label class="vol" style="margin-top:10px">Volume <input type="range" id="sVol" min="0" max="1" step="0.01" value="0.5"></label>
+  </div>
+  <div>
+   <canvas id="sndSpec" aria-label="Spettro di frequenza in tempo reale dell’ascolto"></canvas>
+   <p class="mini" style="margin:6px 0 0">Spettro in tempo reale 30 Hz – 10 kHz. Campione sintetico, non calibrato: in realtà la cabina abbassa il livello di 20–30 dB(A) – qui ridotto a circa 14 dB con un’attenuazione più forte delle alte frequenze, affinché la differenza resti udibile anche con gli altoparlanti del computer. Le basse frequenze si sentono meglio in cuffia.</p>
+  </div>
+ </div>
+<p class="mini">I modelli dei tipi sono schematici con proporzioni tipiche; i casi pratici sono in scala secondo l’offerta.</p>
+</div></section>
+
+<style>
+.bx2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px;margin-top:8px}
+@media(max-width:860px){.bx2{grid-template-columns:minmax(0,1fr)}}
+.bxh{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;border-top:3px solid var(--ink);padding-top:12px;margin-bottom:8px}
+.bxh h3{margin:0;font-size:21px}
+.kv{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:0 12px;font-size:15px;margin:8px 0 14px}
+.kv dt{color:var(--mut);padding:5px 0;border-bottom:1px solid var(--line)}.kv dd{margin:0;padding:5px 0;border-bottom:1px solid var(--line)}
+.oc{display:grid;grid-template-columns:4.2em minmax(0,1fr) 3.6em;gap:10px;align-items:center;padding:4px 0;font-size:14px}
+.ob{position:relative;height:22px;background:var(--soft);border-radius:4px}
+.ob i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.ob .g{background:light-dark(#b9c6c8,#3a5154)}.ob .h{background:var(--acc);top:5px;bottom:5px}
+.oc.hot .h{background:var(--red)}
+.oc .d{font:700 15px "Inter Tight",sans-serif;text-align:right}
+.tot{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:12px 0 4px}
+.tot b{font:700 clamp(28px,4vw,38px) "Inter Tight",sans-serif;color:var(--acc)}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:6px}
+.leg span::before{content:"";display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.go3{min-height:44px;padding:10px 16px;border-radius:10px;border:1.5px solid #d32027;background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
+.go3:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.learn{margin-top:36px;columns:2 340px;column-gap:48px}
+.learn div{break-inside:avoid;padding:12px 0;border-top:1px solid var(--line)}
+.learn b{display:block;font-family:"Inter Tight",sans-serif;font-size:17px}
+</style>
+<section id="beispiel"><div class="w">
+ <h2>Caso pratico: due pompe di calore acqua-acqua, ≈ 30 dB di perdita di inserzione</h2>
+ <p class="lead">Pompe di calore a vite da 87 e 91 dB(A), una in un seminterrato angusto, l’altra all’aperto. Cosa porta la cabina per ottava secondo la previsione – e perché alla fine restano quasi solo le basse frequenze. Tutti i valori sono previsioni dagli spettri del produttore (stima, non misurata, senza trasmissione laterale).</p>
+ <div class="bx2" id="bx"></div>
+ <div class="learn" id="learn"></div>
+</div></section>
+
+<style>
+.dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px}
+@media(max-width:760px){.dg{grid-template-columns:minmax(0,1fr)}}
+.spec{display:flex;align-items:flex-end;gap:6px;height:190px;padding-top:10px;border-bottom:2px solid var(--ink)}
+.spec div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;align-items:center}
+.spec i{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--acc);transition:height .35s}
+.spec i.hot{background:var(--red)}
+.sx{display:flex;gap:6px}.sx span{flex:1;text-align:center;font-size:13px;color:var(--mut)}
+.blk{border-left:4px solid var(--acc);padding-left:16px}
+.blk.r{border-color:var(--red)}
+</style>
+<section id="typ"><div class="w">
+ <h2 id="dT"></h2>
+ <p class="lead" id="dL"></p>
+ <div class="dg">
+  <div>
+   <h3>Spettro tipico (ottave)</h3>
+   <div class="spec" id="spec"></div>
+   <div class="sx" id="sx"></div>
+   <p class="mini" style="margin-top:8px">Distribuzione qualitativa della potenza sonora, non un valore misurato – le bande dominanti sono in rosso. Per la progettazione usare sempre lo spettro per ottava del produttore.</p>
+  </div>
+  <div class="blk r"><h3>Cosa funziona prima qui</h3><ul class="l" id="dM"></ul></div>
+  <div class="blk"><h3>Sbrinamento & acqua</h3><ul class="l" id="dI"></ul></div>
+  <div class="blk"><h3>Rumore strutturale</h3><ul class="l" id="dK"></ul></div>
+  <div class="blk" style="grid-column:1/-1"><h3>Cabina / barriera – particolarità di questo tipo</h3><ul class="l" id="dH"></ul></div>
+ </div>
+</div></section>
+
+<style>
+.fq{position:relative}
+.fr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.fr .t{font-size:15px}.fr .t small{display:block;color:var(--mut);font-size:13px}
+.fb{position:relative;height:18px;background:var(--soft);border-radius:9px}
+.fb i{position:absolute;top:0;bottom:0;border-radius:9px;background:var(--red)}
+.fb.g i{background:var(--acc)}
+.fax{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;margin-top:6px}
+.fax .ax{position:relative;height:40px;font-size:13px;color:var(--mut)}
+.fax .ax span{position:absolute;transform:translateX(-50%);text-align:center;line-height:1.25;white-space:nowrap}
+.fh{font-weight:600;margin:26px 0 4px}
+@media(max-width:600px){.fr,.fax{grid-template-columns:minmax(0,1fr)}.fax>div:first-child{display:none}.fax .ax span:nth-child(even){display:none}}
+</style>
+<section id="frequenz"><div class="w">
+ <h2>Le basse frequenze sono il vero problema</h2>
+ <p class="lead">La frequenza di passaggio delle pale dei ventilatori e i compressori sono spesso sotto i 250 Hz. Lì le lunghezze d’onda sono di 1,4–5 metri – assorbitori, pareti e cabine perdono efficacia e i vicini sentono soprattutto il ronzio. Secondo la TA Lärm tedesca, tonalità e impulsività comportano ciascuna una penalità di 3 o 6 dB.</p>
+ <div class="fh">Dove nasce il rumore</div>
+ <div id="fq1"></div>
+ <div class="fh">Dove agisce ciascuna misura</div>
+ <div id="fq2"></div>
+ <div class="fax"><div></div><div class="ax" id="fax"></div></div>
+ <p class="mini">Frequenza logaritmica, sotto la lunghezza d’onda in aria. Gli intervalli sono valori indicativi tipici.</p>
+</div></section>
+
+<style>
+.mr{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) 5.5em;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.mr .t small{display:block;color:var(--mut);font-size:13px}
+.mr .v{font:700 17px "Inter Tight",sans-serif;text-align:right}
+.mb{position:relative;height:14px;background:var(--soft);border-radius:7px}
+.mb i{position:absolute;top:0;bottom:0;border-radius:7px;background:var(--acc)}
+.mgrp{font-weight:600;margin:22px 0 2px;color:var(--acc)}
+@media(max-width:600px){.mr{grid-template-columns:minmax(0,1fr) 4.5em}.mr .mb{grid-column:1/-1;order:3}}
+</style>
+<section id="massnahmen"><div class="w">
+ <h2>Ordine: sorgente, posizionamento, poi componenti</h2>
+ <p class="lead">Ogni decibel guadagnato alla sorgente costa meno di un decibel nella cabina. Riduzioni di livello al ricettore, intervalli tipici in dB(A):</p>
+ <div id="ms"></div>
+ <p class="mini" style="margin-top:10px">I livelli si sommano in modo logaritmico: due apparecchi ugualmente rumorosi = +3 dB, dieci = +10 dB. Una cabina non può mai essere migliore del suo punto debole (apertura del silenziatore, porta, giunto).</p>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.pt{padding:14px 0;border-top:2px solid var(--ink)}
+.pt b{display:block;font-family:"Inter Tight",sans-serif;font-size:18px;margin-bottom:4px}
+</style>
+<section id="enteisung"><div class="w">
+ <h2>Sbrinamento: acqua, ghiaccio e picchi di rumore notturni</h2>
+ <p class="lead">Le pompe di calore aria-acqua e le unità VRF in riscaldamento sbrinano regolarmente la batteria – soprattutto tra 0 e +5 °C con aria umida. La cabina deve consentirlo.</p>
+ <div class="two" id="ice"></div>
+</div></section>
+
+<style>
+.calc{background:var(--soft);border-radius:14px;padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px 18px;align-items:end;margin-top:18px}
+.calc label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
+.calc input,.calc select{font-size:16px;padding:10px 12px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.calc input:focus-visible,.calc select:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.res{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px}
+.big{font:700 clamp(28px,4vw,40px) "Inter Tight",sans-serif;line-height:1.1}
+.ok{color:var(--acc)}.bad{color:var(--red)}
+</style>
+<section id="koerperschall"><div class="w">
+ <h2>Rumore strutturale: disaccoppiare prima che l’edificio partecipi</h2>
+ <p class="lead">Le vibrazioni di compressori, ventilatori e pompe passano tramite piedi, telai, tubazioni e canaline nell’edificio e tornano udibili come rumore aereo lontano – tipicamente come ronzio nella stanza sotto l’impianto in copertura. Nessuna cabina può evitarlo.</p>
+ <div class="two" id="kor"></div>
+ <h3 style="margin-top:28px">Calcolatore: il supporto elastico funziona?</h3>
+ <p>Il supporto isola solo se la frequenza di eccitazione è nettamente superiore alla frequenza propria (rapporto oltre √2, utile da 3). Al di sotto amplifica addirittura la vibrazione.</p>
+ <div class="calc">
+  <label>Velocità di eccitazione (giri/min)<input id="kR" type="number" inputmode="decimal" value="960" min="60"></label>
+  <label>Cedimento statico sotto carico (mm)<input id="kD" type="number" inputmode="decimal" value="5" min="0.5" step="0.5"></label>
+  <div class="res" id="kOut" aria-live="polite"></div>
+ </div>
+ <p class="mini" style="margin-top:8px">Modello a un grado di libertà non smorzato: f₀ ≈ 15,8 / √cedimento[mm] Hz. Gli elastomeri sono in genere a 8–20 Hz, le molle in acciaio a 2–6 Hz.</p>
+</div></section>
+
+<style>
+.steps{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 28px;counter-reset:s}
+.steps li{counter-increment:s;padding:14px 0 14px 46px;position:relative;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:32px;height:32px;border-radius:50%;background:var(--band);color:#fff;font:700 15px/32px "Inter Tight",sans-serif;text-align:center}
+.steps b{display:block}
+.rules{margin-top:30px}
+.ru{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.ru b{font-family:"Inter Tight",sans-serif;font-size:17px}
+@media(max-width:600px){.ru{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+
+<style>
+.rt{width:100%;border-collapse:collapse;font-size:15px;min-width:820px}
+.rt th,.rt td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.rt th{font-size:13px;color:var(--mut);font-weight:600}
+.rt td b{font-family:"Inter Tight",sans-serif;font-size:16px}
+.cls{display:inline-block;min-width:3.2em;text-align:center;padding:2px 8px;border-radius:6px;font-weight:700;font-size:14px}
+.c-A1{background:light-dark(#e1efe4,#1c3423);color:light-dark(#1e5a2d,#9fd9ad)}
+.c-A2L{background:light-dark(#fff0d2,#3a2f12);color:light-dark(#7a5300,#ffd27a)}
+.c-A3{background:light-dark(#ffe0e0,#3d1c1c);color:light-dark(#a01818,#ff9d9d)}
+.c-B2L{background:light-dark(#ece3f7,#2c2238);color:light-dark(#5b2d91,#cdb0f2)}
+.mxw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 40px;align-items:start;margin:8px 0 28px}
+@media(max-width:860px){.mxw{grid-template-columns:minmax(0,1fr)}}
+.mx{display:grid;grid-template-columns:6.5em repeat(4,minmax(0,1fr));gap:4px;font-size:14px}
+.mx div{padding:8px 6px;border-radius:6px;text-align:center;background:var(--soft)}
+.mx .h{background:none;color:var(--mut);font-size:13px}
+.mx .rh{text-align:left;background:none;font-weight:600}
+.hv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;margin:14px 0 4px;border-radius:12px;overflow:hidden}
+.hv div{padding:14px 16px;background:var(--soft);border-right:1px solid var(--line)}
+.hv b{display:block;font-family:"Inter Tight",sans-serif;font-size:17px;margin-bottom:4px}
+.hv div:nth-child(1) b{color:#c77700}.hv div:nth-child(2) b{color:var(--red)}.hv div:nth-child(3) b{color:var(--acc)}
+.km4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 32px;margin-top:10px}
+.km4 div{padding:14px 0;border-top:3px solid var(--line)}
+.km4 b{display:flex;gap:10px;align-items:center;font-family:"Inter Tight",sans-serif;font-size:18px;margin-bottom:6px}
+.gauge{height:16px;border-radius:8px;background:var(--soft);position:relative;overflow:hidden;margin:8px 0 4px}
+.gauge i{position:absolute;left:0;top:0;bottom:0;border-radius:8px}
+</style>
+<section id="kaeltemittel"><div class="w">
+ <h2>Refrigeranti: cosa significano R290 & Co. per cabine e barriere</h2>
+ <p class="lead">Il regolamento UE sui gas fluorurati (UE) 2024/573 sta eliminando gradualmente dal mercato gli HFC ad alto potenziale di riscaldamento globale. Le nuove pompe di calore e i refrigeratori funzionano quindi sempre più spesso a propano (R290), con refrigeranti A2L o a CO₂. Acusticamente cambia poco – in termini di sicurezza molto: una cabina non deve trasformare una piccola perdita in una nube esplosiva.</p>
+ <div class="mxw">
+  <div>
+   <h3>Gruppi di sicurezza secondo ISO 817 / EN 378</h3>
+   <p>La lettera indica la tossicità (A minore, B maggiore), il numero l’infiammabilità.</p>
+   <div class="mx">
+    <div class="h"></div><div class="h">1 non infiammabile</div><div class="h">2L leggermente infiammabile</div><div class="h">2 infiammabile</div><div class="h">3 altamente infiammabile</div>
+    <div class="rh">A tossicità minore</div><div class="c-A1">R410A, R134a, R513A, R515B, R744</div><div class="c-A2L">R32, R454B, R1234ze, R1234yf</div><div>R152a</div><div class="c-A3">R290, R600a, R1270</div>
+    <div class="rh">B tossicità maggiore</div><div>–</div><div class="c-B2L">R717 (ammoniaca)</div><div>–</div><div>–</div>
+   </div>
+  </div>
+  <div>
+   <h3>Perché riguarda la cabina</h3>
+   <ul class="l">
+    <li>Una cabina è uno spazio chiuso. Se fuoriesce refrigerante, vi si accumula – a terra per i gas più pesanti dell’aria.</li>
+    <li>Con i refrigeranti infiammabili conta la concentrazione: sotto il limite inferiore di esplosività (LIE) non brucia nulla, sopra basta una scintilla.</li>
+    <li>Con i refrigeranti non infiammabili il rischio è l’asfissia – rilevante per installazioni interne e cabine accessibili.</li>
+    <li>La zonizzazione (ATEX) e la valutazione dei rischi spettano al produttore dell’apparecchio e al gestore. La cabina ne crea i presupposti costruttivi.</li>
+   </ul>
+  </div>
+ </div>
+ <div class="scroll"><table class="rt" id="rtab"><thead><tr><th>Refrigeranti</th><th>Gruppo</th><th>GWP</th><th>Densità rispetto all’aria</th><th>LIE</th><th>Tipico in</th><th>Conseguenze per cabina e installazione</th></tr></thead><tbody></tbody></table></div>
+ <p class="mini" style="margin-top:6px">GWP secondo IPCC AR4 (base del regolamento sui gas fluorurati), LIE secondo ISO 817 / EN 378 – valori indicativi. Fanno fede scheda tecnica, approvazione del produttore e valutazione dei rischi secondo EN 378 e le norme nazionali.</p>
+
+ <h3 style="margin-top:36px;font-size:24px">R290 in dettaglio: sette regole per la cabina</h3>
+ <p>Il propano non è tossico, ma altamente infiammabile e circa 1,5 volte più pesante dell’aria – scorre verso il basso come l’acqua. Una cabina attorno a un impianto R290 è realizzabile, ma solo con l’approvazione scritta del produttore e una costruzione in cui il propano fuoriuscito possa defluire liberamente. La guida dell’associazione tedesca delle pompe di calore (BWP) considera per principio con riserva le cabine aggiunte a posteriori.</p>
+ <div class="two" id="r290"></div>
+
+ <h3 style="margin-top:32px">In caso di perdita: i ventilatori dell’apparecchio ventilano la cabina</h3>
+ <p>Le misure passive funzionano sempre, anche in caso di blackout. In caso di perdita si aggiunge un rilevamento gas che sfrutta i ventilatori esistenti dell’apparecchio – invece di una ventilazione Ex separata con canali.</p>
+ <div class="hv"><div><b>Preallarme</b>Un rilevatore di gas vicino al pavimento (infrarosso, versione Ex) segnala; la centrale di rilevamento fuori dalla zona Ex porta i ventilatori al 100 %. L’aria esterna entra vicino al pavimento, l’aria espulsa esce verticalmente lontano dalle finestre.</div><div><b>Allarme principale</b>Compressori spenti, ventilatori in funzione, lampeggiante e sirena all’accesso, segnalazione al BMS.</div><div><b>Fine allarme</b>Post-ventilazione, riavvio solo dopo conferma. Presupposto: il produttore autorizza il funzionamento dei ventilatori in caso di perdita.</div></div>
+
+ <h3 style="margin-top:32px">Calcolatore: quando diventa critico nella cabina?</h3>
+ <p>Confronta la carica di refrigerante con la quantità che riempie il volume della cabina fino al LIE – una volta distribuita uniformemente, una volta come strato a pavimento (o sotto il tetto per l’ammoniaca), come avviene realmente in una perdita senza movimento d’aria.</p>
+ <div class="calc">
+  <label>Refrigeranti<select id="uK"></select></label>
+  <label>Carica di refrigerante nell’apparecchio (kg)<input id="uM" type="number" inputmode="decimal" value="8" min="0" step="0.5"></label>
+  <label>Lunghezza interna della cabina (m)<input id="uL" type="number" inputmode="decimal" value="4" min="0.5" step="0.1"></label>
+  <label>Larghezza (m)<input id="uB" type="number" inputmode="decimal" value="2.5" min="0.5" step="0.1"></label>
+  <label>Altezza (m)<input id="uH" type="number" inputmode="decimal" value="2.6" min="0.5" step="0.1"></label>
+  <div class="res" id="uOut" aria-live="polite"></div>
+ </div>
+ <p class="mini" style="margin-top:8px">Stima semplificata senza ricambio d’aria, vento e comportamento della perdita; strato di 0,3 m. Non sostituisce una valutazione dei rischi. Esempio: una cabina doppia di circa 197 m³ raggiunge il LIE con soli 7,5 kg di propano distribuiti uniformemente – come strato a pavimento localmente molto prima.</p>
+
+ <h3 style="margin-top:32px">Gli altri refrigeranti</h3>
+ <div class="km4" id="km4"></div>
+</div></section>
+<section id="hauben"><div class="w">
+ <h2>Progettare cabine: acustica e aerodinamica insieme</h2>
+ <p class="lead">Una cabina è buona se fornisce l’attenuazione richiesta nelle ottave critiche senza soffocare l’apparecchio. L’impianto deve funzionare nella cabina con la stessa efficienza che all’aperto.</p>
+ <style>
+ .dk{list-style:none;margin:18px 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 28px;counter-reset:d}
+ .dk li{counter-increment:d;position:relative;padding:14px 0 14px 52px;border-top:1px solid var(--line)}
+ .dk li::before{content:counter(d);position:absolute;left:0;top:12px;width:38px;height:38px;border-radius:10px;background:var(--acc);color:#fff;font:700 18px/38px "Inter Tight",sans-serif;text-align:center}
+ .dk b{display:block;font-family:"Inter Tight",sans-serif;font-size:18px;margin-bottom:2px}
+ #tiSvg{width:100%;height:auto;display:block;background:var(--panel);border-radius:14px;margin-top:14px}
+ #tiSvg text{font:600 14px Inter,sans-serif;fill:var(--dst)}
+ #tiSvg .tt{font-size:16px;fill:var(--ink)}#tiSvg .ac{fill:var(--acc)}#tiSvg .bl{fill:#2f8fd8}#tiSvg .or{fill:#c8621e}
+ </style>
+ <h3 style="font-size:24px;margin-top:6px" id="designkriterien">Criteri di progettazione delle nostre cabine acustiche</h3>
+ <p>Una cabina acustica è più di un involucro isolante. Viene progettata secondo questi criteri – in questo ordine:</p>
+ <ol class="dk">
+  <li><b>Protezione acustica ottimale</b>La riduzione richiesta nelle ottave critiche, uniforme su tutti i lati – senza punti deboli in aperture, porte e giunti.</li>
+  <li><b>Nessuna perdita di prestazioni dell’impianto</b>Flusso d’aria ottimizzato nella cabina: bassa perdita di carico, nessun ricircolo. L’impianto funziona nella cabina con la stessa efficienza che all’aperto.</li>
+  <li><b>Accesso illimitato</b>Assistenza e manutenzione senza limitazioni: ogni pannello è smontabile singolarmente, quadro elettrico, compressori e batterie restano accessibili.</li>
+  <li><b>Velocità dell’aria nella cabina ≤ 7 m/s</b>In nessun punto della cabina oltre 7 m/s – questo limita la perdita di carico e il rumore di flusso.</li>
+  <li><b>Guida mirata dell’aria</b>La cabina conduce l’aria attorno agli ostacoli architettonici e protegge dal vento, che altrimenti provocherebbe ricircolo. Poiché mandata e aspirazione possono essere sfalsate, più impianti possono essere posizionati affiancati.</li>
+  <li><b>Protezione dall’accesso non autorizzato</b>L’involucro chiuso protegge l’impianto da vandalismo, manomissioni e accessi non autorizzati.</li>
+  <li><b>Elemento architettonico</b>Grazie alla scelta del colore dei pannelli la cabina si integra nell’ambiente e diventa parte del progetto della copertura o della facciata.</li>
+  <li><b>Montaggio e trasporto semplici</b>Costruzione modulare in profili di alluminio e pannelli: i pezzi passano da porte e vani scala, il montaggio in cantiere è rapido – e lo smontaggio permette la separazione per materiale.</li>
+ </ol>
+
+ <h3 style="font-size:24px;margin-top:36px" id="zuluft-oben">Variante: aspirazione dall’alto, sfalsata rispetto alla mandata</h3>
+ <p>Invece di aspirare l’aria tramite silenziatori nelle pareti laterali, essa arriva dall’alto – attraverso silenziatori di aspirazione sul bordo del tetto, sfalsati lateralmente e più in basso rispetto all’uscita di mandata centrale. Le pareti laterali restano così chiuse e sono composte solo da pannelli smontabili per assistenza e manutenzione.</p>
+ <svg id="tiSvg" viewBox="0 0 960 470" role="img" aria-label="Sezione: aspirazione tramite silenziatori sul bordo del tetto, mandata centrale e più alta, pareti laterali chiuse">
+  <defs><marker id="tiB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#2f8fd8"/></marker><marker id="tiO" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#e8833a"/></marker>
+  <pattern id="tiK" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" style="fill:var(--kf)"/><line x1="4" y1="0" x2="4" y2="9" style="stroke:var(--acc);stroke-width:3"/></pattern></defs>
+  <text class="tt" x="30" y="32">Sezione trasversale dell’impianto</text>
+  <line x1="40" y1="420" x2="700" y2="420" style="stroke:var(--dst);stroke-width:2"/>
+  <!-- Gerät -->
+  <rect x="230" y="250" width="240" height="160" rx="4" style="fill:var(--dev);stroke:var(--dst);stroke-width:1.5"/>
+  <path d="M242 262L336 398M458 262L364 398" style="stroke:var(--coil);stroke-width:8;stroke-dasharray:2 3;fill:none"/>
+  <rect x="290" y="238" width="120" height="12" rx="4" style="fill:var(--dst)"/>
+  <!-- Haube -->
+  <path d="M110 420V200H150M550 200H590V420" style="fill:none;stroke:var(--acc);stroke-width:5"/>
+  <rect x="150" y="200" width="20" height="8" style="fill:var(--acc)"/><rect x="530" y="200" width="20" height="8" style="fill:var(--acc)"/>
+  <path d="M170 204H270M430 204H530" style="stroke:var(--acc);stroke-width:5"/>
+  <rect x="110" y="150" width="60" height="50" style="fill:url(#tiK);stroke:var(--acc);stroke-width:2"/>
+  <rect x="530" y="150" width="60" height="50" style="fill:url(#tiK);stroke:var(--acc);stroke-width:2"/>
+  <rect x="270" y="90" width="160" height="114" style="fill:url(#tiK);stroke:var(--acc);stroke-width:2"/>
+  <path d="M110 150V140H170V150M530 150V140H590V150" style="stroke:var(--acc);stroke-width:2;fill:none;opacity:.0"/>
+  <!-- Luft -->
+  <path d="M140 110V190Q140 230 170 240V300Q190 320 250 300" style="stroke:#2f8fd8;stroke-width:4;fill:none" marker-end="url(#tiB)"/>
+  <path d="M560 110V190Q560 230 530 240V300Q510 320 450 300" style="stroke:#2f8fd8;stroke-width:4;fill:none" marker-end="url(#tiB)"/>
+  <path d="M350 234V40" style="stroke:#e8833a;stroke-width:5;fill:none" marker-end="url(#tiO)"/>
+  <path d="M300 60Q330 70 340 52M400 60Q370 70 360 52" style="stroke:#e8833a;stroke-width:2;fill:none;stroke-dasharray:4 4"/>
+  <!-- Wind -->
+  <path d="M20 250H95" style="stroke:var(--dst);stroke-width:3;stroke-dasharray:8 6;fill:none" marker-end="url(#tiO)"/><text x="20" y="240">Vento</text>
+  <text x="140" y="290" text-anchor="middle" class="ac" transform="rotate(-90 140 290)" style="font-size:13px">pannelli smontabili</text>
+  <text x="560" y="290" text-anchor="middle" class="ac" transform="rotate(90 560 290)" style="font-size:13px">pannelli smontabili</text>
+  <!-- Legende rechts -->
+  <text class="or" x="720" y="70">Mandata centrale, più alta,</text><text class="or" x="720" y="90">ad alta velocità:</text><text class="or" x="720" y="110">il getto trascina l’aria</text><text class="or" x="720" y="130">circostante (Bernoulli) e resta</text><text class="or" x="720" y="150">lontano dall’aspirazione.</text>
+  <text class="bl" x="720" y="200">Aspirazione sul bordo del tetto,</text><text class="bl" x="720" y="220">più in basso e sfalsata, a</text><text class="bl" x="720" y="240">bassa velocità</text><text class="bl" x="720" y="260">attraverso silenziatori.</text>
+  <text class="ac" x="720" y="310">Pareti laterali chiuse:</text><text class="ac" x="720" y="330">isolamento uguale ovunque,</text><text class="ac" x="720" y="350">solo pannelli smontabili</text><text class="ac" x="720" y="370">per l’assistenza.</text>
+  <text x="720" y="420">Schema, non in scala</text>
+ </svg>
+ <div class="two" id="tiPts" style="margin-top:14px"></div>
+
+ <h3 style="font-size:24px;margin-top:36px">Progettazione in otto passi</h3>
+ <ol class="steps" id="steps"></ol>
+ <div class="rules" id="rules"></div>
+ <style>
+ #mvSvg{width:100%;height:auto;display:block;background:var(--panel);border-radius:14px;margin-top:14px}
+ #mvSvg text{font:600 14px Inter,sans-serif;fill:var(--dst)}
+ #mvSvg .tt{font-size:16px;fill:var(--ink)}
+ #mvSvg .ok{fill:#1e8a4c}#mvSvg .no{fill:var(--red)}#mvSvg .ac{fill:var(--acc)}
+ #mvSvg .pr{fill:light-dark(#c3ccce,#4b5a5d);stroke:var(--dst);stroke-width:1.2}
+ #mvSvg .pn{fill:var(--kf);stroke:var(--acc);stroke-width:1;opacity:.75}
+ #mvSvg .dm{stroke:var(--ink);stroke-width:1.4;fill:none}
+ .mvl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0 28px;margin-top:14px}
+ .mvl div{padding:12px 0;border-top:3px solid var(--acc)}
+ .mvl b{display:block;font-family:"Inter Tight",sans-serif;font-size:18px;margin-bottom:4px}
+ </style>
+ <h3 style="margin-top:36px;font-size:24px" id="montage">Requisiti in cantiere per il montaggio</h3>
+ <p>Affinché la cabina in profili di alluminio e pannelli possa essere montata in cantiere senza adattamenti, tubazioni, canaline e piano di appoggio devono essere idonei in anticipo. Questi punti fanno parte di ogni offerta e del coordinamento con l’installatore.</p>
+ <svg id="mvSvg" viewBox="0 0 960 520" role="img" aria-label="Schizzo: tubazioni ad almeno 150 mm dal pavimento, canaline fuori dalla zona dei profili, piano di appoggio piano spesso almeno 100 mm con tasselli M8">
+  <defs>
+   <pattern id="beton" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" style="fill:light-dark(#dfe3e4,#2b3436)"/><line x1="0" y1="0" x2="0" y2="10" style="stroke:light-dark(#aab3b5,#4d5a5c);stroke-width:2"/></pattern>
+   <marker id="dmA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" style="fill:var(--ink)"/></marker>
+  </defs>
+  <text class="tt" x="30" y="34">Vista della parete della cabina con passaggi di tubazioni e cavi</text>
+  <!-- Aufstandsfläche -->
+  <rect x="40" y="400" width="560" height="44" style="fill:url(#beton);stroke:var(--dst)"/>
+  <!-- Paneele -->
+  <rect class="pn" x="86" y="104" width="229" height="282"/><rect class="pn" x="331" y="104" width="229" height="282"/>
+  <!-- Profile -->
+  <rect class="pr" x="70" y="90" width="506" height="14"/>
+  <rect class="pr" x="70" y="386" width="506" height="14"/>
+  <rect class="pr" x="70" y="90" width="16" height="310"/><rect class="pr" x="315" y="90" width="16" height="310"/><rect class="pr" x="560" y="90" width="16" height="310"/>
+  <text x="323" y="80" text-anchor="middle">Profili di alluminio 45 × 45 mm</text>
+  <!-- Anker -->
+  <g style="stroke:var(--red);stroke-width:3">
+   <line x1="100" y1="388" x2="100" y2="430"/><line x1="230" y1="388" x2="230" y2="430"/><line x1="323" y1="388" x2="323" y2="430"/><line x1="440" y1="388" x2="440" y2="430"/><line x1="545" y1="388" x2="545" y2="430"/>
+  </g>
+  <text class="no" x="40" y="474">Tasselli M8 nel profilo di base</text>
+  <text x="40" y="500">Superficie piana, calcestruzzo ≥ 100 mm, almeno sotto l’ingombro dei profili</text>
+  <!-- Rohre -->
+  <circle cx="420" cy="331" r="28" style="fill:none;stroke:var(--ink);stroke-width:3"/><circle cx="420" cy="331" r="22" style="fill:#2d3436"/>
+  <circle cx="490" cy="331" r="28" style="fill:none;stroke:var(--ink);stroke-width:3"/><circle cx="490" cy="331" r="22" style="fill:#2d3436"/>
+  <text x="455" y="282" text-anchor="middle">Tubazioni con manicotto</text>
+  <text x="455" y="300" text-anchor="middle">nel campo del pannello</text>
+  <line class="dm" x1="532" y1="353" x2="532" y2="400" marker-start="url(#dmA)" marker-end="url(#dmA)"/>
+  <line class="dm" x1="490" y1="353" x2="540" y2="353" style="stroke-dasharray:3 3"/>
+  <text class="ok" x="612" y="372">≥ 150 mm</text>
+  <line class="dm" x1="540" y1="370" x2="606" y2="368" style="stroke-width:1"/>
+  <!-- Trasse falsch -->
+  <rect x="120" y="374" width="62" height="26" style="fill:#e8a33a;stroke:#9a5b00;opacity:.9"/>
+  <path d="M112 366L190 408M190 366L112 408" style="stroke:var(--red);stroke-width:5"/>
+  <text class="no" x="94" y="150">✗ Canalina a pavimento</text>
+  <text class="no" x="94" y="168">nella zona dei profili</text>
+  <line x1="150" y1="176" x2="150" y2="362" style="stroke:var(--red);stroke-width:1.2;stroke-dasharray:4 3"/>
+  <!-- Trasse richtig -->
+  <rect x="215" y="320" width="62" height="22" style="fill:#e8a33a;stroke:#9a5b00"/>
+  <text class="ok" x="196" y="236">✓ Canalina ≥ 150 mm</text>
+  <text class="ok" x="196" y="254">dal pavimento, nel</text>
+  <text class="ok" x="196" y="272">campo del pannello, non</text>
+  <text class="ok" x="196" y="290">sui montanti</text>
+  <!-- Detail Fußpunkt -->
+  <text class="tt" x="650" y="34">Dettaglio del piede (sezione)</text>
+  <rect x="650" y="250" width="290" height="110" style="fill:url(#beton);stroke:var(--dst)"/>
+  <rect class="pr" x="760" y="160" width="60" height="60"/>
+  <rect class="pr" x="760" y="220" width="60" height="30"/>
+  <path d="M760 160V250" style="stroke:var(--dst)"/>
+  <rect class="pn" x="820" y="80" width="12" height="140"/>
+  <line x1="790" y1="214" x2="790" y2="330" style="stroke:var(--red);stroke-width:5"/>
+  <rect x="778" y="210" width="24" height="9" style="fill:var(--red)"/>
+  <text class="no" x="650" y="150">Tassello M8</text>
+  <line x1="700" y1="156" x2="784" y2="212" style="stroke:var(--red);stroke-width:1.2"/>
+  <text x="650" y="100">Profilo di base</text><line x1="700" y1="106" x2="764" y2="172" style="stroke:var(--dst);stroke-width:1.2"/>
+  <text x="838" y="100">Pannello</text>
+  <line class="dm" x1="930" y1="250" x2="930" y2="360" marker-start="url(#dmA)" marker-end="url(#dmA)"/>
+  <text class="ok" x="900" y="390" text-anchor="middle">≥ 100 mm</text>
+  <text x="650" y="420">piano – dislivelli da compensare in cantiere</text>
+  <text x="650" y="444">Calcestruzzo, cordolo o soletta –</text>
+  <text x="650" y="466">almeno sotto tutti i profili</text>
+ </svg>
+ <div class="mvl">
+  <div><b>Tubazioni ≥ 150 mm dal pavimento</b>Ovunque la tubazione attraversi la parete della cabina, deve trovarsi ad almeno 150 mm dal piano di appoggio. Solo così il profilo di base può passare sotto i tubi senza ostacoli. Passaggio in un campo del pannello con manicotto, mai attraverso un montante.</div>
+  <div><b>Canaline fuori dalla zona dei profili</b>I cavi non devono passare né a pavimento sotto il profilo di base né lungo montanti o profili del telaio. Ammesso: anch’essi ≥ 150 mm dal pavimento attraverso un campo del pannello, oppure dall’alto.</div>
+  <div><b>Piano di appoggio piano ≥ 100 mm</b>La cabina poggia su una superficie in calcestruzzo piana e portante, spessa almeno 100 mm e almeno sotto l’ingombro dei profili – come soletta o cordolo perimetrale.</div>
+  <div><b>Fissaggio con tasselli M8</b>Il profilo di base viene fissato con tasselli M8. Lo spessore minimo di 100 mm garantisce la profondità di ancoraggio e la distanza dal bordo dei tasselli; numero e interasse derivano dal carico del vento.</div>
+ </div>
+ <p class="mini" style="margin-top:8px">Schizzo schematico, non in scala. Concordare in anticipo le deviazioni (pendenza, copertura bituminosa, telaio in acciaio) – in tal caso p. es. con telaio di livellamento o zavorra al posto dei tasselli.</p>
+</div></section>
+
+<style>
+.dz{display:flex;align-items:flex-end;gap:6px;height:130px;border-bottom:2px solid var(--ink);margin-top:10px}
+.dz div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px}
+.dz i{display:block;width:100%;background:var(--acc);border-radius:4px 4px 0 0}
+</style>
+<section id="waende"><div class="w">
+ <h2>Le barriere antirumore funzionano solo se interrompono la linea di vista</h2>
+ <p class="lead">Una barriera diffrange il suono sul suo bordo. Più lungo è il percorso aggiuntivo rispetto a quello diretto, maggiore è lo schermo – molto alle alte frequenze, poco alle basse. Più di circa 20 dB non sono possibili con una barriera semplice.</p>
+ <div class="two" id="wall"></div>
+ <h3 style="margin-top:28px">Calcolatore: schermatura di una barriera</h3>
+ <div class="calc">
+  <label>Altezza della sorgente (m)<input id="wS" type="number" inputmode="decimal" value="1.5" step="0.1"></label>
+  <label>Altezza della barriera (m)<input id="wH" type="number" inputmode="decimal" value="3" step="0.1"></label>
+  <label>Distanza sorgente → barriera (m)<input id="wA" type="number" inputmode="decimal" value="2" step="0.1" min="0.1"></label>
+  <label>Distanza barriera → ricettore (m)<input id="wB" type="number" inputmode="decimal" value="20" step="0.5" min="0.1"></label>
+  <label>Altezza del ricettore, p. es. finestra (m)<input id="wR" type="number" inputmode="decimal" value="5" step="0.1"></label>
+  <div class="res">
+   <div id="wOut" aria-live="polite"></div>
+   <div class="dz" id="wDz"></div>
+  </div>
+ </div>
+ <p class="mini" style="margin-top:8px">Diffrazione semplice secondo ISO 9613-2: D = 10·lg(3 + 20·z/λ), limitata a 20 dB, senza percorsi laterali, effetti del suolo e meteorologici. Valore complessivo ponderato con lo spettro del tipo di impianto scelto sopra.</p>
+</div></section>
+
+
+<style>
+#rkSvg{width:100%;height:auto;display:block;background:var(--panel);border-radius:14px}
+#rkSvg text{font:600 13px Inter,sans-serif;fill:var(--dst)}
+#rkSvg .t2{fill:var(--acc)}#rkSvg .t3{fill:var(--red)}
+#rkSvg .ln{stroke:var(--dst);stroke-width:1.5;fill:none}
+#rkSvg .tb{fill:var(--kf);stroke:var(--acc);stroke-width:2}
+#rkSvg .pf{fill:var(--acc)}
+.ilr{display:grid;grid-template-columns:4.2em minmax(0,1fr) 5.4em;gap:10px;align-items:center;padding:4px 0;font-size:14px}
+.ilb{position:relative;height:18px;background:var(--soft);border-radius:4px}
+.ilb i{position:absolute;top:0;bottom:0;background:var(--acc);border-radius:4px;opacity:.35}
+.ilb b{position:absolute;top:0;bottom:0;background:var(--acc);border-radius:4px}
+.ilr .d{font:700 15px "Inter Tight",sans-serif;text-align:right;white-space:nowrap}
+.fm{font-family:"Inter Tight",sans-serif;font-size:18px;background:var(--soft);border-radius:10px;padding:12px 16px;margin:10px 0;overflow-x:auto;white-space:nowrap}
+</style>
+<section id="rk200"><div class="w">
+ <h2>Silenziatore di mandata RK-200: tubi invece di setti</h2>
+ <p class="lead">Silenziatore da posare su pompe di calore, refrigeratori e dry cooler con mandata verticale. Invece di spessi setti in lana minerale, l’aria scorre attraverso tubi HSA3 forati – senza fibre, incombustibili (A1) e con solo circa 8 Pa di perdita di carico nel caso di riferimento di 100.000 m³/h. I tubi HSA3 sono uno sviluppo di ABSORA GmbH.</p>
+ <div class="mxw" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)">
+  <svg id="rkSvg" viewBox="0 0 640 420" role="img" aria-label="Sezione e pianta del silenziatore di mandata RK-200"></svg>
+  <div>
+   <h3>Costruzione</h3>
+   <ul class="l">
+    <li><b>Tubi:</b> HSA3 Ø 200 × 1.000 mm, foratura 8 %, ingresso con bordo arrotondato (r ≈ 30 mm).</li>
+    <li><b>Modulo:</b> 2.135 × 1.067,5 mm con 30 tubi in quattro file sfalsate (8/7/8/7), passo a nido d’ape 260 mm.</li>
+    <li><b>Telaio di raccordo:</b> circa 500 mm di tratto di calma tra ventilatore e tubi, affinché tutti i tubi siano alimentati uniformemente.</li>
+    <li><b>Struttura:</b> moduli appesi in profili di alluminio, su supporto proprio o sull’apparecchio.</li>
+    <li><b>Dimensionamento:</b> numero di moduli secondo la portata d’aria (max. 5 m/s nei tubi) e l’ingombro dell’apparecchio.</li>
+   </ul>
+  </div>
+ </div>
+ <div class="two" id="rkHow"></div>
+
+ <h3 style="margin-top:32px">Perdita di inserzione per ottava</h3>
+ <div class="mxw" style="margin-bottom:8px">
+  <div><div id="rkIl"></div><div class="leg"><span style="--c:var(--acc)">intervallo atteso (basso–alto)</span></div></div>
+  <div>
+   <p>Il silenziatore agisce di più tra 250 e 1.000 Hz – proprio dove i ventilatori assiali sono più rumorosi. Con lo spettro tipico di un ventilatore si ottiene una riduzione ponderata A di</p>
+   <div class="tot"><b id="rkA"></b><span>sulla mandata</span></div>
+   <p class="mini">Stima secondo Piening con i coefficienti di assorbimento di HSA3 (EN ISO 354, ABSORA); 63 Hz e 8 kHz stimati. <b>Valori non ancora misurati</b> – la prova secondo EN ISO 7235 sul prototipo è in preparazione. Trasmissione diretta sopra circa 1,7 kHz, percorsi laterali e incidenza radente sono considerati in modo prudente.</p>
+  </div>
+ </div>
+
+ <h3 style="margin-top:28px">Calcolatore: moduli e perdita di carico</h3>
+ <div class="fm">Δp = (ζ<sub>Ingresso</sub> 0,05 + λ·L/d 0,15 + (1 − φ)²) · ρ/2 · v²</div>
+ <div class="calc">
+  <label>Portata d’aria (m³/h)<input id="rQ" type="number" inputmode="decimal" value="100000" min="1000" step="1000"></label>
+  <label>Pressione disponibile dell’apparecchio (Pa, facoltativa)<input id="rP" type="number" inputmode="decimal" value="" min="0" placeholder="z. B. 60"></label>
+  <div class="res" id="rOut" aria-live="polite"></div>
+ </div>
+ <p class="mini" style="margin-top:8px">φ = sezione dei tubi / superficie del modulo (≈ 0,41), ρ = 1,2 kg/m³. Senza telaio di raccordo. Caso di riferimento 100.000 m³/h: 6 moduli, 180 tubi, 4,9 m/s, ≈ 8 Pa. Il dimensionamento completo con libreria apparecchi, testo di capitolato e richiesta d’offerta è disponibile nel <a href="/konfigurator/it/schalldaempfer/">configuratore ForCoTech</a>.</p>
+
+ <h3 style="margin-top:28px">Quando RK-200 – e quando no</h3>
+ <div class="km4" id="rkWhen"></div>
+</div></section>
+<section id="abschaetzung"><div class="w">
+ <h2>Stima rapida al ricettore</h2>
+ <p class="lead">Basta? Un controllo in pochi secondi – per la richiesta, non per la perizia.</p>
+ <div class="calc">
+  <label>Potenza sonora L<sub>WA</sub> apparecchio/i dB(A)<input id="eL" type="number" inputmode="decimal" value="82"></label>
+  <label>Distanza dal ricettore (m)<input id="eR" type="number" inputmode="decimal" value="25" min="1"></label>
+  <label>Posizionamento<select id="eQ"><option value="3">libero a terra/in copertura</option><option value="6">davanti a una parete</option><option value="9">in un angolo</option></select></label>
+  <label>Riduzione cabina/barriera (dB)<input id="eD" type="number" inputmode="decimal" value="0" min="0"></label>
+  <label>Penalità tonalità/impulsività (dB)<select id="eK"><option value="0">keiner</option><option value="3">3 dB</option><option value="6">6 dB</option></select></label>
+  <label>Zona (TA Lärm tedesca)<select id="eG"></select></label>
+  <div class="res" id="eOut" aria-live="polite"></div>
+ </div>
+ <p class="mini" style="margin-top:8px">L<sub>p</sub> = L<sub>WA</sub> − 20·lg r − 11 + direttività + penalità − riduzione. Senza assorbimento atmosferico, suolo, meteorologia e rumore preesistente; non sostituisce una previsione secondo TA Lärm / ISO 9613-2. Di notte conta l’ora più rumorosa.</p>
+</div></section>
+
+<style>
+.ck{list-style:none;padding:0;margin:16px 0 0;columns:2 300px;column-gap:40px}
+.ck li{break-inside:avoid;border-top:1px solid var(--line)}
+.ck label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;min-height:44px;cursor:pointer}
+.ck input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
+.ck small{display:block;color:var(--mut);font-size:13px}
+.bt{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.bt button{min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid #d32027;background:#d32027;color:#fff;font-weight:600;cursor:pointer}
+.bt button.s{background:transparent;color:var(--ink)}
+.bt button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+footer{background:var(--band);color:#cfe6e4;padding:28px 0;font-size:14px}footer a{color:#fff}.fbar #inst{min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:#d32027;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}#inst:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+</style>
+<section id="checkliste"><div class="w">
+ <h2>Cosa ci serve prima della progettazione</h2>
+ <p class="lead">Se manca un elemento, bisogna indovinare. Le spunte vengono salvate solo nel vostro browser.</p>
+ <ul class="ck" id="ck"></ul>
+ <div class="bt"><button id="cp">Copia la lista come testo</button><button class="s" id="cr">Azzera le spunte</button><span id="cm" class="mini" aria-live="polite"></span></div>
+</div></section>
+<footer><div class="w">Supporto tecnico di ForCoTech – un prodotto di ABSORA GmbH, progettato da Silent Engineering di Romolo Vicari. Tutti i valori sono indicativi e non sostituiscono una progettazione, una previsione acustica o un calcolo strutturale specifici del progetto. Richieste: <a href="mailto:info@forcotech.com">info@forcotech.com</a> · <a href="/it/">forcotech.com</a> · <a href="/it/note-legali/">Note legali</a> · <a href="/it/privacy/">Privacy</a><span id="iosHint" hidden> · iPhone/iPad: Condividi → «Aggiungi alla schermata Home» installa l’app.</span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const ar=(d,k)=>`<path class="a ${k}" d="${d}" marker-end="url(#m${k})"/>`;
+const no=(x,y,t,lx,ly,an='middle')=>`<g class="n"><line x1="${x}" y1="${y}" x2="${lx}" y2="${ly-5}"/><circle class="pl" cx="${x}" cy="${y}" r="5"/><circle cx="${x}" cy="${y}" r="5.5"/><text x="${lx}" y="${ly}" text-anchor="${an}">${t}</text></g>`;
+const ku=(x,y,w,h)=>`<rect class="k" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+const tx=(x,y,t,c='lb',an='middle')=>`<text class="${c}" x="${x}" y="${y}" text-anchor="${an}">${t}</text>`;
+const sp=(x,y1,y2,c='spr')=>{let d=`M${x} ${y1}`;const n=6,h=(y2-y1)/n;for(let i=1;i<n;i++)d+=` L${x+(i%2?7:-7)} ${y1+h*i}`;return `<path class="${c}" d="${d} L${x} ${y2}"/>`};
+const G='<line class="gr" x1="20" y1="300" x2="620" y2="300"/>';
+const coil=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:url(#coil)"/>`;
+const DEFS=`<defs><marker id="min" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#2f8fd8"/></marker><marker id="mout" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#e8833a"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" style="fill:var(--kf)"/><line x1="0" y1="0" x2="0" y2="8" style="stroke:var(--acc);stroke-width:3"/></pattern><pattern id="coil" width="5" height="5" patternUnits="userSpaceOnUse"><line x1="1.5" y1="0" x2="1.5" y2="5" style="stroke:var(--coil);stroke-width:1.6"/></pattern></defs>`;
+
+const T=[
+{id:'wp-h',tab:'PdC aria-acqua orizzontale',name:'Pompa di calore aria-acqua, mandata orizzontale',ex:'Unità esterne monoblocco e split fino a circa 40 kW, piccole unità VRF con ventilatore frontale',
+air:'Aspirazione attraverso la batteria sul retro e sul lato, mandata orizzontale in avanti tramite uno o due ventilatori assiali. Il getto arriva a diversi metri – freddo e umido in riscaldamento, caldo in raffrescamento.',
+src:[['Ventilatore','Frequenza di passaggio delle pale 50–250 Hz, banda larga fino a 2 kHz – irradia in modo direzionale in avanti'],['Compressore (rotativo/scroll, inverter)','100 Hz–2 kHz, i toni variano con la velocità – irraggiamento attraverso le pareti dell’involucro'],['Valvola a quattro vie durante lo sbrinamento','500 Hz–8 kHz, sibilante e impulsivo – critico di notte']],
+spec:[58,72,80,80,76,70,60,50],
+meas:['Orientare la mandata lontano dal ricettore – la direttività porta spesso 3–6 dB','Modalità silenziosa o notturna con velocità limitata di ventilatori e compressore','Non in angoli, nicchie o sotto sporgenze – la riflessione costa 3–6 dB e causa ricircolo','Cabina con silenziatore di aspirazione sul retro e di mandata sul fronte; se necessario, deviare la mandata verso l’alto'],
+ice:['L’acqua di sbrinamento cade direttamente sotto la batteria: letto di ghiaia o scarico antigelo, mai sui percorsi pedonali','Il getto freddo e umido ghiaccia superfici e silenziatori davanti – prevedere distanza e pendenza','Cabina senza fondo chiuso sotto l’apparecchio'],
+kor:['Antivibranti gomma-metallo o mensole con supporti in elastomero; nessun fissaggio rigido su pareti di locali abitati o camere da letto','Collegamenti idraulici o frigoriferi flessibili','La cabina non tocca l’apparecchio in nessun punto'],
+hood:['Pressione disponibile spesso solo 0–20 Pa: silenziatori corti, larghi, con grande sezione libera','Separazione nella cabina tra mandata e aspirazione per evitare il ritorno di aria fredda','Mantenere quadro elettrico e lato attacchi accessibili tramite porta o pannello rimovibile'],
+draw:{
+base:G+'<rect class="dev" x="190" y="150" width="260" height="150" rx="6"/>'+coil(194,158,16,134)+'<ellipse class="fan" cx="446" cy="225" rx="9" ry="56"/><rect class="cmp" x="290" y="236" width="90" height="56" rx="10"/>'+tx(335,269,'Compressore')+tx(205,143,'Batteria'),
+air:ar('M40 190H180','in')+ar('M40 230H180','in')+ar('M40 270H180','in')+ar('M462 200H610','out')+ar('M462 250H610','out'),
+noise:no(446,225,'Ventilatore',545,140)+no(335,236,'Compressore',335,128)+no(250,200,'Valvola a quattro vie (sbrinamento)',250,100),
+hood:'<path class="hood" d="M120 300V110H520V300"/>'+ku(120,150,30,150)+ku(490,170,30,110)+tx(135,325,'Silenziatore di aspirazione','hl')+tx(505,325,'Silenziatore di mandata','hl')}},
+
+{id:'wp-v',tab:'Refrigeratore / grande PdC',name:'Refrigeratore / grande pompa di calore con batterie a V',ex:'p. es. York YMAE/YVAA, Daikin EWYT, Carrier 61AQ, Trane CGAF/FLEX, HiRef – circa 50–1.500 kW',
+air:'Vista di testa: l’aria scorre attraverso le batterie a V sui due lati lunghi verso l’interno ed è espulsa verticalmente da grandi ventilatori assiali – i ventilatori sono in fila per tutta la lunghezza dell’apparecchio. Entrambi i lati lunghi necessitano di afflusso d’aria libero.',
+src:[['Ventilatori in alto','Frequenza di passaggio delle pale 30–200 Hz con grandi giranti lente, banda larga fino a 2 kHz – irradia verso l’alto e oltre il bordo'],['Sezione compressori','Tandem scroll o vite, 250 Hz–2 kHz, tonale – spesso concentrato su un’estremità'],['Refrigerante, valvola di espansione elettronica, modulo idronico','Sibilo 1–4 kHz; pompe 100–500 Hz']],
+spec:[72,82,85,82,78,72,64,55],
+meas:['Verificare prima le opzioni di fabbrica: low noise / super low noise con cappottatura dei compressori e ventilatori più lenti','Se domina la sezione compressori, cappottarla separatamente – spesso più economico di una cabina completa','Cabina: silenziatori di aspirazione su entrambi i lati lunghi, cuffia di mandata con silenziatori sopra i ventilatori','Contro la componente a bassa frequenza dei ventilatori sono efficaci solo silenziatori lunghi e spessi (≥ 200 mm) o assorbitori a risonanza'],
+ice:['Le versioni a pompa di calore sbrinano grandi quantità d’acqua: canaletta sotto le batterie, scarico con cavo scaldante','I pennacchi di vapore dopo lo sbrinamento attraversano i silenziatori di mandata – materiale resistente alla corrosione e insensibile all’umidità','Far iniziare i silenziatori di aspirazione solo sopra l’altezza della neve locale'],
+kor:['In copertura, antivibranti a molla sotto il telaio (accordati a circa 3–5 Hz)','Giunti antivibranti su tutti gli attacchi idraulici, supporti tubazioni elastici nei primi metri','Cabina su telaio in acciaio o base propria – mai fissata all’apparecchio'],
+hood:['Chiedere al produttore la riserva dei ventilatori: spesso 0–30 Pa di serie, sensibilmente di più per le versioni EC a pressione maggiorata','Prevedere un tratto di calma tra ventilatore e silenziatore di mandata – il getto deve espandersi (CFD)','Evitare il ricircolo oltre il bordo della cabina: mandata più alta dell’aspirazione, cuffia aperta verso l’alto'],
+draw:{
+base:G+'<rect class="cmp" x="195" y="288" width="250" height="12"/><rect class="dev" x="200" y="150" width="240" height="138" rx="4"/><path class="coil" d="M212 160L306 278M428 160L334 278"/><rect class="fan" x="255" y="137" width="130" height="13" rx="4"/><rect class="cmp" x="280" y="248" width="80" height="34" rx="8"/>'+tx(320,270,'Compressore'),
+air:ar('M40 190H224','in')+ar('M40 240H262','in')+ar('M600 190H416','in')+ar('M600 240H378','in')+ar('M320 132V22','out')+ar('M282 132V40','out')+ar('M358 132V40','out'),
+noise:no(320,143,'Ventilatori',470,60,'start')+no(360,265,'Sezione compressori',545,285)+no(259,220,'Refrigerante / valvola di espansione elettronica',110,128),
+hood:'<path class="hood" d="M120 300V110H260V70M380 70V110H520V300"/>'+ku(120,160,30,140)+ku(490,160,30,140)+ku(260,70,120,40)+tx(392,92,'Silenziatore di mandata','hl','start')+tx(135,325,'Silenziatore di aspirazione','hl')+tx(505,325,'Silenziatore di aspirazione','hl')}},
+
+{id:'vrf',tab:'VRV / VRF',name:'Unità esterne VRV/VRF',ex:'p. es. Daikin VRV (RXYQ, RXYSA), Mitsubishi City Multi (PUHY, PURY), Panasonic, Midea V5 – moduli da circa 8–60 kW, spesso combinati',
+air:'Aspirazione attraverso le batterie su tre lati (retro e testate), mandata verticale tramite uno o due ventilatori per modulo. I moduli sono affiancati strettamente – le distanze minime del produttore sono la base di ogni cabina.',
+src:[['Ventilatore','63–500 Hz, irraggiamento verso l’alto'],['Compressore inverter','100 Hz–2 kHz, i toni variano con la velocità e sono quindi particolarmente percepibili'],['Valvola di espansione, refrigerante, elettronica','Sibilo 1–4 kHz, fischio dell’inverter 2–8 kHz – rilevante solo a distanza ravvicinata']],
+spec:[60,72,80,82,78,72,64,56],
+meas:['Modalità notturna tramite contatto o programma orario – tipicamente 3–8 dB, ma a scapito della potenza','Molte serie permettono di impostare in cantiere una pressione esterna maggiore (spesso 30–80 Pa) – verificare la scheda tecnica prima di progettare la cabina','Cabina con silenziatori di aspirazione su tutti i lati di aspirazione e cuffia di mandata propria per ogni modulo'],
+ice:['In riscaldamento cicli di sbrinamento frequenti tra 0 e +5 °C con alta umidità; scaricare l’acqua di sbrinamento sotto ogni modulo','Mai espellere in un volume comune della cabina – cuffie separate per modulo verso l’alto','I rumori di inversione del refrigerante durante lo sbrinamento sono impulsivi: verificarli di notte al ricettore'],
+kor:['Moduli su telaio con antivibranti','Linee frigorifere con curve e lire di dilatazione invece di un percorso rigido','Collari con inserto in elastomero, passaggi a parete disaccoppiati'],
+hood:['I silenziatori non devono avvicinarsi ai lati di aspirazione più della distanza indicata dal produttore','Mantenere accessibile il lato frontale del quadro elettrico – le VRF richiedono assistenza frequente','Nelle combinazioni la cabina attorno a tutti i moduli forma un unico volume – verificare con CFD i cortocircuiti d’aria tra i moduli'],
+draw:{
+base:G+'<rect class="dev" x="170" y="110" width="120" height="190" rx="4"/><rect class="dev" x="350" y="110" width="120" height="190" rx="4"/>'+coil(173,122,10,170)+coil(457,122,10,170)+'<rect class="fan" x="190" y="98" width="80" height="12" rx="4"/><rect class="fan" x="370" y="98" width="80" height="12" rx="4"/><rect class="cmp" x="185" y="236" width="90" height="50" rx="10"/><rect class="cmp" x="365" y="236" width="90" height="50" rx="10"/>'+tx(230,266,'Compressore')+tx(410,266,'Compressore'),
+air:ar('M40 170H160','in')+ar('M40 240H160','in')+ar('M600 170H480','in')+ar('M600 240H480','in')+ar('M230 94V18','out')+ar('M410 94V18','out'),
+noise:no(230,104,'Ventilatore',110,60)+no(230,236,'Compressore inverter',320,325)+no(410,180,'Valvola di espansione elettronica / refrigerante',600,128,'end'),
+hood:'<path class="hood" d="M100 300V75H175V40M285 40V75H355V40M465 40V75H540V300"/>'+ku(100,140,30,160)+ku(510,140,30,160)+ku(175,40,110,35)+ku(355,40,110,35)+tx(320,30,'Silenziatori di mandata','hl')}},
+
+{id:'rk',tab:'Dry cooler',name:'Dry cooler, raffreddatori a secco, condensatori',ex:'p. es. Güntner GFD/GFDV, Kelvion, Thermofin – piani o a V, anche adiabatici',
+air:'Aspirazione dal basso o dal lato attraverso la batteria, mandata verticale tramite file di ventilatori assiali. Senza compressore il rumore è praticamente solo quello dei ventilatori – ma tanti ventilatori e grandi superfici.',
+src:[['Ventilatori','Frequenza di passaggio delle pale 30–200 Hz più banda larga fino a 2 kHz – nettamente dominante'],['Flusso sulla batteria','250 Hz–2 kHz, cresce fortemente con la velocità dell’aria'],['Adiabatico e pompe','Rumore di nebulizzazione e pompe, per lo più secondari']],
+spec:[74,84,84,78,72,66,58,50],
+meas:['Ridurre la velocità e ingrandire la batteria – i ventilatori diventano più silenziosi di circa 50·lg(n₁/n₂): 20 % di velocità in meno ≈ 5 dB','Sostituire con ventilatori più silenziosi (grandi giranti EC, diffusori)','Silenziatori posati sui ventilatori solo con l’approvazione del produttore','Spesso la soluzione più economica: barriera antirumore contro l’irraggiamento laterale più gonna attorno alla sottostruttura'],
+ice:['Nessuno sbrinamento – ma adiabatico: la nebbia nebulizzata non deve inzuppare gli assorbitori','Svuotare l’adiabatico in inverno, scarico antigelo','Foglie e neve si accumulano nei silenziatori della sottostruttura – prevedere aperture di pulizia'],
+kor:['Il problema principale è la struttura in acciaio in copertura: appoggi elastici tra apparecchio e telaio portante','Collegare le tubazioni all’apparecchio con giunti antivibranti','Non collegare rigidamente le passerelle di manutenzione all’apparecchio'],
+hood:['I silenziatori di mandata creano perdita di carico direttamente sul ventilatore – solo con approvazione o sufficiente riserva EC','L’aspirazione dal basso richiede sezione libera: dimensionare generosamente i silenziatori della gonna','L’aria calda espulsa non deve essere riaspirata lateralmente – portare la mandata nettamente sopra il bordo della cabina'],
+draw:{
+base:G+'<rect class="cmp" x="150" y="200" width="8" height="100"/><rect class="cmp" x="482" y="200" width="8" height="100"/><rect class="dev" x="140" y="150" width="360" height="50" rx="4"/>'+coil(146,176,348,16)+'<rect class="fan" x="175" y="138" width="70" height="12" rx="4"/><rect class="fan" x="285" y="138" width="70" height="12" rx="4"/><rect class="fan" x="395" y="138" width="70" height="12" rx="4"/>',
+air:ar('M40 272H190Q250 272 250 212','in')+ar('M600 272H450Q390 272 390 212','in')+ar('M210 133V28','out')+ar('M320 133V28','out')+ar('M430 133V28','out'),
+noise:no(320,144,'Ventilatori',520,100,'start')+no(250,184,'Flusso sulla batteria',110,240),
+hood:'<path class="hood" d="M110 300V200H140M500 200H530V300M140 150V70M500 70V150"/>'+ku(110,215,30,85)+ku(500,215,30,85)+ku(140,70,360,40)+tx(320,325,'Gonna della sottostruttura + silenziatore di mandata (perdita di carico critica)','hl')}},
+
+{id:'verbund',tab:'Impianto frigorifero',name:'Impianti frigoriferi / centrali con gas cooler',ex:'p. es. booster CO₂ (Advansor e altri), refrigerazione commerciale e industriale – compressori in sala macchine, gas cooler o condensatore in copertura',
+air:'Due sorgenti distinte: la centrale compressori in sala macchine, che irradia verso l’esterno attraverso le aperture di ventilazione, e il gas cooler esterno con ventilatori che espellono verso l’alto. Proprio le aperture di ventilazione per il calore disperso sono i ponti acustici.',
+src:[['Compressori alternativi','25–250 Hz dovuti a frequenza di rotazione e pulsazioni di pressione – bassa frequenza, attraversa pareti leggere'],['Tubazioni','Le pulsazioni eccitano le tubazioni – rumore strutturale in solai e pareti'],['Ventilatori del gas cooler','come i dry cooler: 30 Hz–2 kHz'],['Apertura di ventilazione','trasmette il livello della sala verso l’esterno quasi senza attenuazione']],
+spec:[80,82,78,80,82,76,66,56],
+meas:['Aperture della sala macchine con silenziatori – lunghezza secondo l’ottava critica più bassa','Cappottare la centrale con ventilazione forzata se la sala non può essere sigillata','Smorzatori di pulsazioni e percorso delle tubazioni spettano al frigorista – affrontarli per tempo','Trattare il gas cooler come un dry cooler'],
+ice:['Nessuno sbrinamento sul gas cooler; lo sbrinamento degli evaporatori avviene all’interno','Quando in inverno i ventilatori sono fermi, neve e ghiaccio possono depositarsi sui silenziatori di mandata – liberare i ventilatori','Scaricare la condensa dalle linee di aspirazione fredde all’interno di una cappottatura'],
+kor:['Qui il rumore strutturale è spesso il problema principale: telaio della centrale su molle o elastomero','Assorbitori di vibrazioni (tubi flessibili metallici) direttamente sugli attacchi di aspirazione e mandata','Supporti tubazioni elastici, passaggi in pareti e solai disaccoppiati'],
+hood:['La cappottatura necessita di ventilazione: calcolare il calore disperso dei compressori, altrimenti guasti per alta pressione e temperatura','Ogni compressore deve restare accessibile per l’assistenza – porte anziché pannelli fissi','Verifica sull’edificio: valutare insieme aperture, porte e copertura della sala macchine'],
+draw:{
+base:G+'<rect class="bld" x="40" y="140" width="330" height="160"/><rect x="362" y="182" width="16" height="46" style="fill:var(--panel)"/><rect class="dev" x="80" y="235" width="200" height="48" rx="4"/><circle class="cmp" cx="120" cy="259" r="17"/><circle class="cmp" cx="180" cy="259" r="17"/><circle class="cmp" cx="240" cy="259" r="17"/>'+sp(100,283,300)+sp(180,283,300)+sp(260,283,300)+'<path class="pipe" d="M262 235V135"/><rect class="dev" x="150" y="95" width="200" height="40" rx="4"/>'+coil(156,118,188,12)+'<rect class="fan" x="170" y="83" width="70" height="12" rx="4"/><rect class="fan" x="260" y="83" width="70" height="12" rx="4"/><path class="bld" d="M540 300V225L580 195L620 225V300Z"/>'+tx(580,325,'Vicino')+tx(50,165,'Sala macchine','lb','start'),
+air:ar('M48 112H142','in')+ar('M600 112H358','in')+ar('M205 78V14','out')+ar('M295 78V14','out')+ar('M300 205H470','out'),
+noise:no(180,259,'Compressori – bassa frequenza',180,325)+no(262,180,'Tubazione: rumore strutturale',140,200)+no(250,89,'Gas cooler',470,70,'start')+no(370,205,'Apertura di ventilazione',430,175,'start'),
+hood:'<rect class="hood" x="68" y="222" width="224" height="66" rx="6"/><path class="hood" d="M140 138V62M360 138V62"/>'+ku(358,182,26,46)+ku(140,40,220,22)}},
+
+{id:'wasser',tab:'Raffreddato ad acqua / interno',name:'Refrigeratori raffreddati ad acqua & PdC salamoia-acqua',ex:'p. es. Trane RTWF, York YMC², Carrier 30XW – in locale tecnico, smaltimento del calore tramite dry cooler o torre evaporativa',
+air:'Nessun flusso d’aria dei ventilatori sull’apparecchio. Il locale necessita solo di ventilazione per il calore disperso e di ventilazione di emergenza per il refrigerante. Il rumore nasce nel locale e si propaga come rumore aereo attraverso aperture, porte e pareti e come rumore strutturale attraverso pavimento, solaio e tubazioni.',
+src:[['Compressore a vite','500 Hz–2 kHz, fortemente tonale (ingranamento dei rotori)'],['Turbocompressore','1–4 kHz, toni puri acuti'],['Pompe','50–500 Hz più rumore di flusso'],['Tubazioni e sospensioni','Rumore strutturale nei solai – spesso udibile nei locali sovrastanti']],
+spec:[62,70,74,80,86,84,74,60],
+meas:['Cappottatura acustica del compressore come opzione di fabbrica o in retrofit – tratta bene le medie e alte frequenze tonali','Trattamento acustico del locale: assorbitori a soffitto e pareti abbassano il livello di 3–8 dB','Aperture di ventilazione con silenziatori, porte con potere fonoisolante sufficiente','Considerare separatamente il raffreddamento esterno – vedi tipo dry cooler'],
+ice:['Nessuno sbrinamento sull’apparecchio','Riguarda solo l’unità esterna: contenuto di glicole, svuotare l’adiabatico in inverno','Scaricare la condensa dalle linee fredde all’interno di una cappottatura'],
+kor:['Apparecchio su molle o basamento flottante (sistema massa-molla)','Giunti in gomma su tutti gli attacchi delle tubazioni, sospensioni elastiche per diversi metri','Nessun collegamento rigido con solai leggeri o pareti di locali sensibili'],
+hood:['Una cappottatura nel locale necessita di smaltimento del calore e di grandi aperture di manutenzione (sostituzione del compressore, estrazione dei fasci tubieri)','Rilevamento del refrigerante e ventilazione di emergenza secondo EN 378 non devono essere ostacolati','Con refrigeranti dei gruppi A2L/A3 nessuna sorgente di innesco nella cappottatura'],
+draw:{
+base:'<rect class="cmp" x="30" y="60" width="580" height="22"/>'+tx(320,76,'Solaio – uffici / abitazioni sopra')+'<rect class="cmp" x="30" y="300" width="580" height="14"/><path class="gr" d="M30 82V300M610 82V140M610 200V300"/><rect class="dev" x="90" y="190" width="250" height="85" rx="6"/><rect class="cmp" x="104" y="205" width="100" height="42" rx="18"/>'+tx(154,231,'Compressore')+'<rect class="cmp" x="214" y="200" width="116" height="30" rx="14"/>'+tx(272,220,'Evaporatore')+'<rect class="cmp" x="214" y="238" width="116" height="30" rx="14"/>'+tx(272,258,'Condensatore')+sp(110,275,300)+sp(320,275,300)+'<path class="pipe" d="M340 216H390M406 216H420V120H610M340 256H432"/><path class="spr" d="M390 209L394 223L398 209L402 223L406 209"/><circle class="cmp" cx="450" cy="272" r="18"/><path class="pipe" style="stroke-width:3" d="M500 82V118"/>',
+air:ar('M636 152H568','in')+ar('M566 188H634','out'),
+noise:no(130,205,'Compressore a vite – tonale',120,130)+no(450,272,'Pompa',500,325)+no(500,100,'sospensione rigida → solaio',330,110),
+hood:'<rect class="hood" x="98" y="196" width="112" height="58" rx="22"/>'+sp(520,84,118,'hood')+ku(588,140,22,60)+tx(555,150,'sospensione elastica','hl','end')}}
+];
+
+window.TT=T;window.selType=i=>sel(i,true);
+const B=[63,125,250,500,1000,2000,4000,8000],BL=['63','125','250','500','1k','2k','4k','8k'];
+let cur=0;
+const tabs=$('#tabs'),sch=$('#sch');
+tabs.innerHTML=T.map((t,i)=>`<button role="tab" id="tb-${t.id}" aria-selected="${i===0}">${t.tab}</button>`).join('');
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+function sel(i,push){
+ cur=i;const t=T[i],d=t.draw;
+ [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+ sch.innerHTML=DEFS+d.base+`<g class="H">${d.hood}</g><g class="A">${d.air}</g><g class="N">${d.noise}</g>`;
+ $('#info').innerHTML=`<h3>${t.name}</h3><div class="ex">${t.ex}</div><p>${t.air}</p><ul class="src">${t.src.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ul>`;
+ $('#dT').textContent=t.name;
+ $('#dL').textContent='Dettagli del tipo selezionato – cambiare in alto per confrontare.';
+ const mx=Math.max(...t.spec);
+ $('#spec').innerHTML=t.spec.map(v=>`<div><i class="${v>=mx-4?'hot':''}" style="height:${Math.max(4,(v-40)/52*100)}%"></i></div>`).join('');
+ $('#dM').innerHTML=li(t.meas);$('#dI').innerHTML=li(t.ice);$('#dK').innerHTML=li(t.kor);$('#dH').innerHTML=li(t.hood);
+ if(push)history.replaceState(null,'','#'+t.id);
+ wallCalc();
+ window.curIndex=i;const vs=document.getElementById('v3t');if(vs)vs.value=t.id;
+ if(window.V3)window.V3(i);
+}
+$('#sx').innerHTML=BL.map(b=>`<span>${b}</span>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel([...tabs.children].indexOf(b),true)});
+tabs.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const n=(cur+(e.key==='ArrowRight'?1:T.length-1))%T.length;sel(n,true);tabs.children[n].focus()});
+[['tA','sA'],['tN','sN'],['tH','sH']].forEach(([id,c])=>$('#'+id).addEventListener('change',e=>sch.classList.toggle(c,e.target.checked)));
+
+/* Frequenzen */
+const lp=f=>Math.log(f/20)/Math.log(500)*100;
+const fr=(rows,g)=>rows.map(r=>`<div class="fr"><div class="t">${r[0]}<small>${r[3]}</small></div><div class="fb ${g?'g':''}"><i style="left:${lp(r[1])}%;width:${lp(r[2])-lp(r[1])}%"></i></div></div>`).join('');
+$('#fq1').innerHTML=fr([
+['Frequenza di passaggio delle pale',30,300,'frequenza delle pale, più bassa per grandi giranti'],
+['Ventilatore a banda larga',125,2000,'turbolenza, cresce con la velocità'],
+['Compressori alternativi',25,250,'frequenza di rotazione, pulsazione'],
+['Compressori scroll/rotativi',100,2000,'tonale, variabile con l’inverter'],
+['Compressore a vite',300,3000,'fortemente tonale'],
+['Turbocompressore',800,5000,'toni puri acuti'],
+['Refrigerante / valvola di espansione elettronica',1000,8000,'sibilo, flusso'],
+['Valvola a quattro vie allo sbrinamento',500,8000,'impulsartig'],
+['Pompe',50,500,'frequenza delle pale + flusso'],
+['Rumore strutturale nell’edificio',20,250,'ronzio nei locali']
+]);
+$('#fq2').innerHTML=fr([
+['Massa: pareti della cabina, barriere',200,8000,'+6 dB per ottava secondo la legge della massa'],
+['Assorbitore poroso 100 mm',500,8000,'pienamente efficace da uno spessore di circa λ/4'],
+['Setto 200 mm, lungo 1–1,5 m',160,4000,'diminuisce verso le basse frequenze'],
+['Assorbitori a risonanza / microforati',63,1000,'accordabili su una frequenza'],
+['Barriera antirumore (schermatura)',250,8000,'le basse frequenze aggirano la barriera'],
+['Supporto elastico',10,250,'da √2 · frequenza propria']
+],true);
+$('#fax').innerHTML=B.map((f,i)=>`<span style="left:${lp(f)}%">${BL[i]} Hz<br>${(343/f).toLocaleString('it-IT',{maximumFractionDigits:f<300?1:2})} m</span>`).join('');
+
+/* Maßnahmen */
+const M=[
+['Alla sorgente'],
+['Modalità silenziosa/notturna (velocità)',3,10,'ventilatore ≈ 50·lg(n₁/n₂) dB'],
+['Opzione di fabbrica low noise',3,10,'cappottatura compressore, ventilatori più lenti'],
+['Ventilatori più silenziosi in retrofit',3,8,'grandi giranti EC, diffusori'],
+['Posizionamento'],
+['Raddoppiare la distanza',6,6,'sorgente puntiforme in campo libero'],
+['Spostare fuori da un angolo o una nicchia',3,6,'meno riflessione'],
+['Orientare la mandata lontano dal ricettore',3,8,'direttività'],
+['Componenti'],
+['Barriera antirumore',5,15,'solo se interrompe la linea di vista'],
+['Solo silenziatore di aspirazione o di mandata',5,15,'a seconda del lato dominante'],
+['Cabina acustica completa',10,25,'con grande impegno fino a circa 30'],
+['Cappottatura compressore in retrofit',3,10,'se domina il compressore']];
+$('#ms').innerHTML=M.map(m=>m.length===1?`<div class="mgrp">${m[0]}</div>`:`<div class="mr"><div class="t">${m[0]}<small>${m[3]}</small></div><div class="mb"><i style="left:${m[1]/30*100}%;width:${Math.max(1.5,(m[2]-m[1])/30*100)}%"></i></div><div class="v">${m[1]===m[2]?m[1]:m[1]+'–'+m[2]} dB</div></div>`).join('');
+
+/* Enteisung */
+const pts=a=>a.map(p=>`<div class="pt"><b>${p[0]}</b>${p[1]}</div>`).join('');
+$('#ice').innerHTML=pts([
+['Scaricare l’acqua di sbrinamento','I grandi impianti producono molti litri per ciclo di sbrinamento. Nessun fondo chiuso della cabina sotto la batteria; letto di ghiaia, canaletta o scarico con cavo scaldante. Lo scarico spetta di norma all’installatore – indicare chiaramente l’interfaccia nell’offerta.'],
+['Evitare il ghiaccio nei silenziatori','Mai posizionare silenziatori direttamente sotto batterie o bordi di gocciolamento. Usare assorbitori senza fibre e insensibili all’umidità (p. es. lamiere HSA3); lana minerale solo con velo e drenaggio.'],
+['Picchi di rumore alla commutazione','La valvola a quattro vie e l’equalizzazione della pressione producono brevi impulsi sibilanti – spesso di notte. Secondo la TA Lärm tedesca, ciò comporta il rischio di una penalità per impulsività e del criterio dei livelli di picco (limite + 20 dB di notte).'],
+['Vapore e pennacchi','Dopo lo sbrinamento sale vapore caldo dalla mandata. Silenziatori di mandata resistenti alla corrosione, aperti in alto, senza gocciolamento su percorsi pedonali o facciate.'],
+['Neve e ricircolo','Aspirazione sopra l’altezza della neve locale; l’aria fredda espulsa non deve tornare all’aspirazione – altrimenti la batteria ghiaccia più rapidamente e i cicli di sbrinamento aumentano.'],
+['Accesso in inverno','Posizionare le porte di servizio in modo che ghiaccio e neve non le blocchino; mantenere ispezionabili scarico e cavo scaldante.']]);
+
+/* Körperschall */
+$('#kor').innerHTML=pts([
+['Scegliere l’accordatura giusta','Frequenza di eccitazione divisa per la frequenza propria del supporto ≥ 3. I ventilatori girano spesso a soli 5–20 Hz – gli elastomeri non bastano, servono molle.'],
+['Disaccoppiare tutti i percorsi','Tubi con giunti antivibranti, linee frigorifere con assorbitori di vibrazioni, cavi ad ansa, linee di condensa flessibili. Un solo percorso rigido annulla il miglior supporto.'],
+['Cabina separata dall’apparecchio','Cabina su telaio o basamento proprio, passaggi con manicotti elastici. Nessuna parte della cabina tocca l’apparecchio.'],
+['Considerare il supporto','Una soletta in calcestruzzo massiccia perdona molto; coperture leggere e lamiere grecate vibrano insieme. In copertura appoggiare sulle travi principali e coordinare i carichi con lo strutturista.'],
+['Avviamento con inverter','Durante l’avviamento si attraversa la frequenza propria. Elementi smorzati o bande di velocità escluse nell’azionamento evitano il ronzio di risonanza.'],
+['Supporti delle tubazioni','Nei primi metri dopo l’apparecchio solo collari e sospensioni elastiche; passaggi in pareti e solai con manicotti.']]);
+function korCalc(){
+ const rpm=+$('#kR').value,mm=+$('#kD').value,o=$('#kOut');
+ if(!(rpm>0&&mm>0)){o.textContent='Inserire velocità e cedimento.';return}
+ const fe=rpm/60,f0=15.76/Math.sqrt(mm),r=fe/f0,Tr=1/Math.abs(1-r*r),iso=(1-Tr)*100;
+ const n=(v,d=1)=>v.toLocaleString('it-IT',{maximumFractionDigits:d});
+ let msg,cl;
+ if(r<Math.SQRT2){msg=`Amplificazione di un fattore ${n(Tr)} – supporto troppo rigido, la vibrazione aumenta.`;cl='bad'}
+ else if(r<3){msg=`Solo ${n(iso,0)} % di isolamento – al limite, scegliere un supporto più morbido.`;cl='bad'}
+ else{msg=`Circa ${n(iso,0)} % di isolamento – il supporto funziona.`;cl='ok'}
+ o.innerHTML=`<div class="big ${cl}">f / f₀ = ${n(r)}</div><div>Eccitazione ${n(fe)} Hz · frequenza propria ${n(f0)} Hz. ${msg}</div>`;
+}
+['kR','kD'].forEach(id=>$('#'+id).addEventListener('input',korCalc));korCalc();
+
+/* Hauben */
+$('#steps').innerHTML=[
+['Dati dell’apparecchio','Spettro per ottava della potenza sonora, portata d’aria, pressione disponibile, dimensioni, peso, refrigerante, lati di manutenzione.'],
+['Definire l’obiettivo','Ricettori, classificazione della zona, limiti diurni e notturni, rumore preesistente, penalità per tonalità e impulsività.'],
+['Calcolare la propagazione','Distanza, riflessioni, schermature esistenti – fornisce la riduzione richiesta per ottava, non solo in dB(A).'],
+['Scegliere il concetto','Ottimizzare la sorgente, barriera, cabina parziale o completa. Separare spazialmente i percorsi di aspirazione e mandata.'],
+['Progettare l’acustica','Pareti con potere fonoisolante ≥ riduzione richiesta + 10 dB, lunghezza e spessore dei silenziatori secondo l’ottava critica più bassa, rivestimento interno fonoassorbente.'],
+['Verificare l’aeraulica','Perdita di carico di tutti i silenziatori ≤ riserva dei ventilatori, ricircolo e temperatura di aspirazione con CFD.'],
+['Componenti & sicurezza','Statica con carichi di vento e neve, comportamento al fuoco, sicurezza del refrigerante, scarico, disaccoppiamento del rumore strutturale.'],
+['Esercizio & smontaggio','Porte e pannelli smontabili per l’assistenza, costruzione modulare per cambi di impianto e smontaggio per materiale.']
+].map(s=>`<li><b>${s[0]}</b>${s[1]}</li>`).join('');
+$('#rules').innerHTML=[
+['Il percorso più debole','Aperture, silenziatori, porte e giunti determinano il risultato. Una fessura dell’1 % della superficie limita l’attenuazione a circa 20 dB.'],
+['Flusso nei silenziatori','Puntare a 2–3 m/s nel passaggio libero; una velocità maggiore genera rumore proprio e perdita di carico.'],
+['Riserva di pressione','I ventilatori assiali standard hanno spesso solo 0–30 Pa di riserva. Di più solo con opzione EC o approvazione del produttore – altrimenti potenza ed efficienza calano e sono probabili guasti.'],
+['Ricircolo','Mandata più alta e lontana dall’aspirazione. Aria aspirata più calda di pochi kelvin in raffrescamento – o più fredda in riscaldamento – costa una potenza sensibile.'],
+['Refrigeranti R290 / A2L','Rispettare i requisiti del produttore sulle aree di sicurezza: nessun pozzetto, ventilazione trasversale vicino al pavimento (il propano è più pesante dell’aria), nessuna sorgente di innesco come luci o prese nella cabina.'],
+['Statica & protezione antincendio','Carichi di vento e neve secondo Eurocodice; in copertura preferibilmente senza forature (zavorra). Materiali incombustibili sull’edificio (A1/A2).'],
+['Manutenzione','Pulire le batterie, sostituire i compressori, raggiungere il quadro elettrico: porte dove lavora il tecnico. Una cabina parzialmente apribile senza attrezzi è un argomento di vendita.'],
+['Modulare & smontabile','La costruzione modulare in profili di alluminio e pannelli consente la trasformazione in caso di cambi di impianto, l’uso con apparecchi a noleggio e lo smontaggio per materiale a fine ciclo di vita.']
+].map(r=>`<div class="ru"><b>${r[0]}</b><div>${r[1]}</div></div>`).join('');
+
+/* Wände */
+$('#wall').innerHTML=pts([
+['Altezza e lunghezza','Far sporgere la barriera nettamente sopra la linea di vista sorgente–ricettore e lateralmente oltre l’apparecchio – altrimenti il suono aggira le estremità. Ricettori alti (piani superiori) sono difficilmente schermabili.'],
+['Vicino alla sorgente','Più la barriera è vicina alla sorgente o al ricettore, più lungo è il percorso aggiuntivo. Ma: rispettare la distanza del produttore dall’aspirazione, di norma almeno 1–1,5 m.'],
+['Fonoassorbente lato sorgente','Una barriera rigida riflette il suono verso l’apparecchio e verso la propria facciata, dove i livelli aumentano. Rivestire il lato sorgente con una finitura altamente fonoassorbente.'],
+['Abbastanza pesante e a tenuta','Potere fonoisolante della barriera almeno 10 dB sopra la schermatura desiderata, affinché il suono non attraversi la barriera. Nessuna fessura in basso.'],
+['Mandata verso l’alto','Per apparecchi con mandata verticale una barriera agisce solo sull’irraggiamento laterale di compressori e batterie – non sul ventilatore.'],
+['Vento e statica','Le barriere sono vele: chiarire per tempo con lo strutturista carico del vento, fondazione o zavorra e fissaggio.']]);
+function wallCalc(){
+ const hs=+$('#wS').value,hw=+$('#wH').value,a=+$('#wA').value,b=+$('#wB').value,hr=+$('#wR').value,o=$('#wOut');
+ if(!(a>0&&b>0)){o.textContent='Inserire distanze maggiori di zero.';$('#wDz').innerHTML='';return}
+ const los=hs+(hr-hs)*a/(a+b);
+ const z=Math.hypot(a,hw-hs)+Math.hypot(b,hw-hr)-Math.hypot(a+b,hr-hs);
+ const blocked=hw>los;
+ const D=B.map(f=>blocked?Math.min(20,10*Math.log10(3+20*z*f/343)):0);
+ const sp=T[cur].spec;
+ const sum=s=>10*Math.log10(s.reduce((x,v)=>x+10**(v/10),0));
+ const tot=sum(sp)-sum(sp.map((v,i)=>v-D[i]));
+ const n=(v,d=1)=>v.toLocaleString('it-IT',{maximumFractionDigits:d});
+ o.innerHTML=blocked?`<div class="big ok">≈ ${n(tot)} dB</div><div>Effetto complessivo per «${T[cur].name}» · percorso aggiuntivo z = ${n(z,2)} m. Per ottava:</div>`:`<div class="big bad">0 dB</div><div>La barriera non interrompe la linea di vista – in corrispondenza della barriera la linea di vista si trova a ${n(los,2)} m di altezza. Alzare la barriera o avvicinarla alla sorgente o al ricettore.</div>`;
+ $('#wDz').innerHTML=D.map((d,i)=>`<div><span>${n(d,0)}</span><i style="height:${d/20*80}%"></i><span class="mini">${BL[i]}</span></div>`).join('');
+}
+['wS','wH','wA','wB','wR'].forEach(id=>$('#'+id).addEventListener('input',wallCalc));
+
+/* Abschätzung */
+const GB=[['Zona industriale',70,70],['Zona artigianale-commerciale',65,50],['Zona urbana',63,45],['Zona centrale, rurale o mista',60,45],['Zona residenziale generale',55,40],['Zona esclusivamente residenziale',50,35],['Zona di cura, ospedale, casa di cura',45,35]];
+$('#eG').innerHTML=GB.map((g,i)=>`<option value="${i}" ${i===4?'selected':''}>${g[0]} (${g[1]}/${g[2]})</option>`).join('');
+function estCalc(){
+ const L=+$('#eL').value,r=Math.max(1,+$('#eR').value),q=+$('#eQ').value,d=+$('#eD').value||0,k=+$('#eK').value,g=GB[+$('#eG').value];
+ const lp=L-20*Math.log10(r)-11+q-d+k;
+ const n=v=>v.toLocaleString('it-IT',{maximumFractionDigits:1});
+ const m=lp-g[2],okN=m<=0,okT=lp<=g[1];
+ o2.innerHTML=`<div class="big ${okN?'ok':'bad'}">${n(lp)} dB(A)</div><div>Di notte ${g[2]} dB(A): ${okN?'rispettato, riserva '+n(-m)+' dB':'superato di '+n(m)+' dB – riduzione aggiuntiva necessaria'} · di giorno ${g[1]} dB(A): ${okT?'eingehalten':'superato'}. Per essere irrilevante accanto ad altri impianti, il contributo dovrebbe essere 6 dB sotto il limite.</div>`;
+}
+const o2=$('#eOut');
+['eL','eR','eQ','eD','eK','eG'].forEach(id=>$('#'+id).addEventListener('input',estCalc));estCalc();
+
+/* Checkliste */
+const CK=[
+['Produttore, tipo, numero di apparecchi','designazione esatta del modello incl. opzioni acustiche'],
+['Potenza sonora come spettro per ottava','non solo un valore in dB(A); punto di funzionamento diurno e notturno'],
+['Portata d’aria e pressione disponibile','riserva dei ventilatori, opzioni EC, impostazione della pressione esterna'],
+['Dimensioni, peso, lati di collegamento','distanze minime e aree di servizio secondo il produttore'],
+['Posizione','copertura o terra, supporto, statica, posizione rispetto a facciate e angoli'],
+['Ricettori e zona','distanza, altezza delle finestre, limiti, rumore preesistente, perizia disponibile?'],
+['Valore obiettivo','riduzione richiesta o livello al ricettore, di giorno e di notte'],
+['Refrigeranti','R290, A2L, CO₂ – aree di sicurezza e ventilazione'],
+['Modalità di funzionamento','riscaldamento, raffrescamento o entrambi; sbrinamento; funzionamento notturno'],
+['Scarico','acqua di sbrinamento, condensa, scarico, cavo scaldante – chi lo fornisce?'],
+['Tubazioni ≥ 150 mm sopra il pavimento','in tutti i passaggi attraverso la parete della cabina, nel campo del pannello, non sui montanti'],
+['Canaline fuori dai profili','non a pavimento sotto il profilo di base, non sui montanti – ≥ 150 mm sopra il pavimento o dall’alto'],
+['Piano di appoggio','piano, calcestruzzo ≥ 100 mm, almeno sotto l’intero ingombro dei profili, per tasselli M8'],
+['Rumore strutturale','supporti esistenti, attacchi delle tubazioni, locali sensibili sottostanti'],
+['Vento, neve, protezione antincendio','posizione, altezza, requisiti dei materiali sull’edificio'],
+['Montaggio','accesso, gru, finestra temporale, funzionamento durante il montaggio'],
+['Contatti e scadenze','progettista, installatore, data di consegna desiderata']];
+const KEY='absora-schall-ck-v1';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const ck=$('#ck');
+ck.innerHTML=CK.map((c,i)=>`<li><label><input type="checkbox" id="ck${i}" ${st[i]?'checked':''}><span>${c[0]}<small>${c[1]}</small></span></label></li>`).join('');
+ck.addEventListener('change',e=>{const i=e.target.id.slice(2);st[i]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(x){}});
+$('#cr').addEventListener('click',()=>{st={};try{localStorage.removeItem(KEY)}catch(x){}ck.querySelectorAll('input').forEach(c=>c.checked=false);$('#cm').textContent='Azzera'});
+$('#cp').addEventListener('click',async()=>{const t='Checklist richiesta protezione acustica\n'+CK.map((c,i)=>`${st[i]?'[x]':'[ ]'} ${c[0]} – ${c[1]}`).join('\n');try{await navigator.clipboard.writeText(t);$('#cm').textContent='Copiato'}catch(e){$('#cm').textContent='Copia non possibile – selezionare e copiare manualmente'}});
+
+/* Praxisbeispiel */
+const OB=['125','250','500','1k','2k','4k','8k'];
+const EX=[
+{id:'ex-a',t:'A · Trane RTSF 110 HSE – seminterrato',kv:[['Tipo','Pompa di calore a vite, scambiatore a piastre, R515B (A1)'],['Apparecchio','2.241 × 901 × 2.050 mm · L<sub>WA</sub> 87 dB(A)'],['Posizionamento','interno, superficie circa 2.800 × 1.500 mm, altezza del locale circa 2.400 mm'],['Cabina','2.750 × 1.450 × 2.300 mm, circa 200–225 mm di distanza'],['Ventilazione','800 m³/h, aria di rinnovo tramite 3 tubi HSA3 Ø 200 × 1,5 m (≈ 2,4 m/s), bocchetta di estrazione circa 500 × 200 mm per un ventilatore a cura di terzi'],['Extra','Pacchetto basse frequenze (strato pesante nell’intercapedine del pannello) per 125/250 Hz']],dev:[62.9,85.4,77.8,76.0,75.2,66.0,58.9],hood:[42.6,56.5,44.0,38.1,36.7,31.8,30.2],D:[20.3,28.9,33.8,37.9,38.5,34.2,28.7],tot:['86,9','57,1','29,8']},
+{id:'ex-b',t:'B · Trane RTWF 135 HSE – esterno',kv:[['Tipo','Pompa di calore a vite, scambiatore a fascio tubiero, R515B (A1)'],['Apparecchio','3.160 × 1.350 × 1.935 mm · L<sub>WA</sub> 91 dB(A)'],['Posizionamento','esterno, protezione dalle intemperie su tetto e griglie, verifica del carico del vento'],['Cabina','4.760 × 2.950 × 2.550 mm, 800 mm di distanza di progetto su tutto il perimetro'],['Ventilazione','1.000 m³/h, aria di rinnovo tramite 4 tubi HSA3 Ø 200 × 1,0 m, bocchetta di estrazione per un ventilatore a cura di terzi'],['Assistenza','Pannelli di testa smontabili per l’estrazione dei fasci tubieri']],dev:[68.9,76.4,83.8,86.0,86.2,82.0,71.9],hood:[53.7,53.1,54.1,51.7,51.5,50.8,45.1],D:[15.2,23.3,29.7,34.3,34.7,31.2,26.8],tot:['91,1','60,6','30,5']}];
+const pc=v=>Math.max(0,(v-20)/75*100);
+const n1=v=>v.toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1});
+$('#bx').innerHTML=EX.map(e=>{const mx=Math.max(...e.hood);return `<div><div class="bxh"><h3>${e.t}</h3><button class="go3" data-ex="${e.id}">In 3D ansehen</button></div><dl class="kv">${e.kv.map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join('')}</dl><div class="tot"><b>${e.tot[2]} dB</b><span>Perdita di inserzione (previsione) · ${e.tot[0]} → ${e.tot[1]} dB(A)</span></div>${e.dev.map((v,i)=>`<div class="oc ${e.hood[i]===mx?'hot':''}"><span style="white-space:nowrap">${OB[i]} Hz</span><div class="ob"><i class="g" style="width:${pc(v)}%"></i><i class="h" style="width:${pc(e.hood[i])}%"></i></div><span class="d">−${n1(e.D[i])}</span></div>`).join('')}<div class="leg"><span style="--c:light-dark(#b9c6c8,#3a5154)">L<sub>WA</sub> Apparecchio</span><span style="--c:var(--acc)">con cabina</span><span style="--c:var(--red)">domina poi il livello complessivo</span></div></div>`}).join('');
+$('#learn').innerHTML=[
+['Alla fine decide l’ottava forte più bassa','Per A, dopo la cabina restano 56,5 dB(A) a 250 Hz – tutte le altre ottave sono 12 dB o più sotto. Da qui il pacchetto basse frequenze: la massa nell’intercapedine del pannello aumenta l’attenuazione a 125/250 Hz.'],
+['Le cabine attenuano facilmente le alte frequenze, con difficoltà le basse','1–2 kHz: 34–39 dB. 125 Hz: solo 15–20 dB. Il rivestimento interno HSA3 con intercapedine di 44 mm è accordato su 200 Hz (α ≈ 0,99).'],
+['Flusso d’aria diagonale','Aria di rinnovo in basso sul lato lungo accanto al quadro elettrico, estrazione in alto sul lato opposto: l’aria fresca raffredda prima l’inverter e lava l’intera cabina.'],
+['Nessuna apertura sopra il compressore','Il tetto sopra il compressore resta chiuso. Passaggi delle tubazioni e bocchetta di estrazione raggruppati su un lato di testa.'],
+['Compatto si può – con compromessi','Nel seminterrato solo circa 200–225 mm di distanza invece dei 800/600 mm standard. Gli effetti di campo vicino alle basse frequenze non sono inclusi nella previsione; la riserva rispetto all’obiettivo (25 dB) deve coprirli.'],
+['Chiarire per tempo il calore','800 e 1.000 m³/h smaltiscono solo circa 2,7 e 3,4 kW con un aumento di temperatura di 10 K. Il produttore deve confermare il calore disperso di inverter, quadro elettrico e involucro.'],
+['Assistenza invece di porte','Tutti i pannelli smontabili singolarmente; nel seminterrato i pannelli del tetto si rimuovono dall’interno (circa 100 mm fino al solaio), all’esterno i pannelli di testa per estrarre i fasci tubieri.'],
+['Previsione senza trasmissione laterale','I valori valgono senza trasmissione tramite pavimento e tubazioni. Quindi: cabina senza fondo, senza contatto, tubazioni con manicotti elastici.']
+].map(l=>`<div><b>${l[0]}</b>${l[1]}</div>`).join('');
+$('#bx').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;if(window.V3id)window.V3id(b.dataset.ex);document.getElementById('iso3d').scrollIntoView()});
+
+
+/* Kältemittel */
+const KM=[
+['R290 (propano)','A3',3,'1,5×','0,038 kg/m³','Pompe di calore monoblocco, refrigeratori, refrigerazione commerciale','Approvazione del produttore, nessun fondo, nessun pozzetto, nessuna sorgente di innesco, aperture non chiudibili; una perdita defluisce a livello del pavimento.'],
+['R32','A2L',675,'1,8×','0,307 kg/m³','Pompe di calore split e monoblocco, climatizzatori','Leggermente infiammabile, brucia lentamente; comunque nessun pozzetto e nessuna sorgente di innesco nella cabina, rispettare le distanze richieste dal produttore.'],
+['R454B','A2L',466,'2,2×','0,296 kg/m³','Refrigeratori, rooftop (successore di R410A)','Come R32; si accumula particolarmente a pavimento per l’alta densità – le aperture a pavimento sono importanti.'],
+['R1234ze(E)','A2L',7,'3,9×','0,303 kg/m³','Refrigeratori con compressori a vite e turbo','Molto pesante, GWP molto basso; per installazioni interne rilevamento gas e ventilazione di emergenza secondo EN 378.'],
+['R1234yf','A2L',4,'3,9×','0,289 kg/m³','Refrigeratori più piccoli, veicoli','Come R1234ze.'],
+['R410A','A1',2088,'2,5×','non infiammabile','Impianti esistenti (VRF, split, acqua refrigerata)','Non infiammabile; in fase di eliminazione con il regolamento sui gas fluorurati. Non critico per la cabina, rischio di asfissia in locali con grandi quantità.'],
+['R134a / R513A / R515B','A1','1430 / 631 / 293','3,5×','non infiammabile','Refrigeratori a vite e turbo','Non infiammabile, pesante; installazione interna: rilevamento del refrigerante e ventilazione di emergenza secondo EN 378, una cappottatura nel locale non deve ostacolarli.'],
+['R744 (CO₂)','A1',1,'1,5×','non infiammabile','Booster CO₂, pompe di calore ad alta temperatura','Pressioni molto elevate (oltre 100 bar): mai convogliare le linee di scarico delle valvole di sicurezza nella cabina; rischio di asfissia a livello del pavimento.'],
+['R717 (ammoniaca)','B2L',0,'0,6×','0,116 kg/m³','Refrigerazione industriale, grandi pompe di calore','Tossica, odore pungente, più leggera dell’aria – sale. Estrazione libera in alto, rilevamento gas, di norma sala macchine invece di cabina.']];
+document.querySelector('#rtab tbody').innerHTML=KM.map(k=>`<tr><td><b>${k[0]}</b></td><td><span class="cls c-${k[1]}">${k[1]}</span></td><td>${typeof k[2]==='number'?k[2].toLocaleString('it-IT'):k[2]}</td><td>${k[3]}</td><td>${k[4]}</td><td>${k[5]}</td><td>${k[6]}</td></tr>`).join('');
+$('#r290').innerHTML=pts([
+['1 · Nessun fondo, nessun pozzetto','La cabina resta aperta in basso – senza zoccoli, soglie, vasche o incassi, con pendenza verso l’esterno. Nessuna bocca di lupo, pozzetto o scarico del tetto sul percorso di deflusso.'],
+['2 · Nessuna sorgente di innesco','Niente luci, prese, interruttori o azionamenti nella cabina – salvo in esecuzione Ex per la zona definita. Telaio della cabina collegato all’equipotenziale; tutto in metallo senza rivestimenti isolanti (elettrostatica secondo TRGS 727).'],
+['3 · Aperture non chiudibili','Fessura a pavimento perimetrale su almeno due lati, sezione concordata con il produttore. Nessuna serranda – oppure solo normalmente aperta senza corrente e resistente alla pressione del vento. Funziona anche con tempesta, neve e ventilatori fermi.'],
+['4 · Approvazione del produttore','Approvazione scritta della cabina concreta da parte del produttore dell’apparecchio; istruzioni di installazione e concetto di sicurezza vengono aggiornati. Un lavaggio con i ventilatori previsto dal produttore non deve essere ostacolato dalla cabina.'],
+['5 · Zone e scarico della pressione','La valutazione dei rischi definisce le zone. Se nella cabina c’è una zona Ex, servono superfici di sfogo secondo EN 14994 – l’uscita d’aria aperta nel tetto è la superficie di sfogo naturale.'],
+['6 · Conflitto di obiettivi con l’acustica','Ogni apertura a pavimento è un ponte acustico. Soluzione: una gonna acustica perimetrale distanziata o un labirinto piatto con rivestimento HSA3, sempre in pendenza verso l’esterno; verificare con CFD deflusso del gas e aeraulica.'],
+['7 · Chi fa cosa','La cabina crea i presupposti costruttivi. Concetto ATEX, zonizzazione, rilevamento gas ed esercizio dell’impianto spettano a produttore dell’apparecchio, progettista e gestore – questo va esplicitamente nella delimitazione delle prestazioni dell’offerta.'],
+['Segnaletica','All’accesso: indicazione del refrigerante infiammabile, comportamento in caso di perdita, referente. Rivestimento interno A1 (HSA3), altri assorbitori almeno B1.']]);
+$('#km4').innerHTML=[
+['A2L','R32, R454B, R1234ze, R1234yf','Leggermente infiammabile con velocità di combustione molto bassa, ma anche qui esiste un LIE. Stessi principi del R290 – aperto in basso, nessun pozzetto, nessuna sorgente di innesco – solo con molta più riserva, perché il LIE è circa otto volte più alto.'],
+['A1','R410A, R134a, R513A, R515B','Non infiammabile. Non critico per la cabina all’esterno. In sala macchine valgono il limite pratico e i requisiti della EN 378 per rilevamento del refrigerante e ventilazione di emergenza – una cappottatura nel locale non deve schermare sensori e ventilazione.'],
+['A1','R744 (CO₂)','Non infiammabile, ma pressioni oltre 100 bar. Linee di scarico all’aperto, mai nella cabina; la CO₂ è più pesante dell’aria – in cabine accessibili e locali interni rischio di asfissia a livello del pavimento, prevedere rilevamento gas.'],
+['B2L','R717 (ammoniaca)','Tossica e leggermente infiammabile, ma più leggera dell’aria: sale. Con le cabine l’aria espulsa deve poter uscire liberamente in alto; rilevamento gas e ventilazione di emergenza obbligatori, di norma in sala macchine invece che in cabina.']
+].map(k=>`<div><b><span class="cls c-${k[0]}">${k[0]}</span>${k[1]}</b>${k[2]}</div>`).join('');
+const UK=[['R290 (propano)',.038,0],['R32',.307,0],['R454B',.296,0],['R1234ze(E)',.303,0],['R1234yf',.289,0],['R717 (ammoniaca)',.116,1]];
+$('#uK').innerHTML=UK.map((u,i)=>`<option value="${i}">${u[0]} – LIE ${u[1].toLocaleString('it-IT')} kg/m³</option>`).join('');
+function uegCalc(){
+ const u=UK[+$('#uK').value],m=+$('#uM').value,L=+$('#uL').value,Bw=+$('#uB').value,Hh=+$('#uH').value,o=$('#uOut');
+ if(!(m>=0&&L>0&&Bw>0&&Hh>0)){o.textContent='Inserire tutti i valori.';return}
+ const V=L*Bw*Hh,mU=V*u[1],pM=m/mU*100,Vs=L*Bw*Math.min(.3,Hh),pS=m/(Vs*u[1])*100;
+ const n=(v,d=1)=>v.toLocaleString('it-IT',{maximumFractionDigits:d});
+ const col=p=>p>=100?'var(--red)':p>=25?'#c77700':'var(--acc)';
+ const bar=(p,t)=>`<div style="margin-top:10px">${t}: <b style="color:${col(p)}">${n(p,0)} % del LIE</b><div class="gauge"><i style="width:${Math.min(100,p)}%;background:${col(p)}"></i></div></div>`;
+ const v=pS>=100?'Una perdita completa può formare un’atmosfera infiammabile nella cabina. Una cabina è giustificabile solo con approvazione del produttore, costruzione aperta e deflusso del gas verso l’esterno – prevedere un piano di emergenza.':pS>=25?'Zona critica: costruzione aperta, aperture a pavimento e approvazione del produttore obbligatorie.':'Matematicamente ampia riserva – i principi (nessun fondo, nessuna sorgente di innesco) valgono comunque.';
+ o.innerHTML=`<div class="big" style="color:${col(pS)}">${n(m)} kg ↔ LIE con ${n(mU)} kg</div><div>Volume della cabina ${n(V)} m³. ${u[2]?'L’ammoniaca sale – lo strato si forma sotto il tetto.':'Il gas scende a pavimento.'}</div>${bar(pM,'distribuito uniformemente')}${bar(pS,u[2]?'Strato di 0,3 m sotto il tetto':'Strato di 0,3 m a pavimento')}<p style="margin-top:10px">${v}</p>`;
+}
+['uK','uM','uL','uB','uH'].forEach(id=>$('#'+id).addEventListener('input',uegCalc));uegCalc();
+
+/* RK-200 */
+{
+const g=[],T2=(x,y,t,c='',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${t}</text>`;
+g.push('<defs><marker id="ma" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#e8833a"/></marker></defs>');
+// Schnitt
+g.push('<rect x="30" y="330" width="250" height="60" rx="4" style="fill:var(--dev);stroke:var(--dst)"/>'+T2(155,365,'Apparecchio con ventilatore assiale'));
+g.push('<ellipse cx="155" cy="328" rx="80" ry="7" style="fill:var(--dst)"/>');
+g.push('<path class="ln" style="stroke-dasharray:6 4" d="M40 325V270M270 325V270"/>'+T2(155,300,'Telaio di raccordo ≈ 500 mm'));
+for(let i=0;i<5;i++){const x=52+i*46;g.push(`<rect class="tb" x="${x}" y="110" width="34" height="160" rx="3"/>`);for(let y=118;y<266;y+=10)g.push(`<circle class="pf" cx="${x+3}" cy="${y}" r="1.6"/><circle class="pf" cx="${x+31}" cy="${y}" r="1.6"/>`);g.push(`<path d="M${x+17} 262V100" style="stroke:#e8833a;stroke-width:3;fill:none" marker-end="url(#ma)"/>`)}
+g.push(`<path d="M290 270V110" class="ln"/><path d="M285 270H295M285 110H295" class="ln"/>`+T2(300,195,'1.000 mm','','start'));
+g.push(T2(155,92,'Tubi HSA3 Ø 200 · foratura 8 %','t2'));
+// Wellen kleiner werdend
+[[250,10],[205,7],[160,4.5],[125,2.5]].forEach(([y,a])=>g.push(`<path d="M${52+17-12} ${y} q6 -${a} 12 0 t12 0" style="stroke:var(--red);stroke-width:2;fill:none"/>`));
+g.push(T2(30,60,'Sezione','','start'));
+// Draufsicht Modul
+g.push(T2(372,60,'Pianta del modulo','','start'));
+const mx0=372,my0=80,mw=250,mh=130;g.push(`<rect x="${mx0}" y="${my0}" width="${mw}" height="${mh}" rx="4" style="fill:none;stroke:var(--dst);stroke-width:2"/>`);
+for(let r=0;r<4;r++){const n=r%2?7:8,off=r%2?15.2:0;for(let i=0;i<n;i++)g.push(`<circle class="tb" cx="${mx0+16+off+i*30.4}" cy="${my0+19+r*30.5}" r="11.5"/>`)}
+g.push(T2(mx0+mw/2,my0+mh+22,'2.135 × 1.067,5 mm · 30 tubi (8/7/8/7)')+T2(mx0+mw/2,my0+mh+42,'Passo a nido d’ape 260 mm','t2'));
+// Detail Wand
+const dx=340,dy=290;g.push(T2(340,278,'Dettaglio della parete del tubo','','start'));
+g.push(`<rect x="${dx}" y="${dy}" width="70" height="110" style="fill:var(--kf);opacity:.6"/>`);
+g.push(`<path d="M${dx+70} ${dy}V${dy+110}" style="stroke:var(--acc);stroke-width:4;stroke-dasharray:8 5"/>`);
+g.push(`<path d="M${dx+80} ${dy+100}V${dy+10}" style="stroke:#e8833a;stroke-width:3;fill:none" marker-end="url(#ma)"/>`);
+g.push(`<path d="M${dx+110} ${dy+60} q-8 -6 -16 0 t-16 0" style="stroke:var(--red);stroke-width:2;fill:none"/>`);
+g.push(T2(dx+122,dy+22,'L’aria attraversa','','start')+T2(dx+122,dy+46,'Il suono passa attraverso','t3','start')+T2(dx+122,dy+64,'i fori nello','t3','start')+T2(dx+122,dy+82,'spazio e viene trasformato','t3','start')+T2(dx+122,dy+100,'in calore','t3','start'));
+g.push(T2(dx+35,dy+60,'Spazio','t2')+T2(dx+35,dy+78,'raum','t2'));
+document.getElementById('rkSvg').innerHTML=g.join('');
+}
+$('#rkHow').innerHTML=pts([
+['Assorbimento invece di deviazione','L’aria scorre in linea retta attraverso i tubi. Il suono passa attraverso la foratura (8 % di superficie aperta) negli spazi tra i tubi. La lamiera forata e il volume d’aria retrostante agiscono come assorbitore a risonanza – l’energia sonora viene trasformata in calore. Secondo EN ISO 354, HSA3 raggiunge un coefficiente di assorbimento fino a 0,99 a 200 Hz.'],
+['Più superficie per sezione','Un silenziatore attenua tanto più quanta più superficie assorbente c’è per sezione libera. Secondo Piening, D ≈ 1,5 · α · U/A · L. Per un tubo U/A = 4/d – con Ø 200 mm e 1 m di lunghezza teoricamente fino a circa 30 · α dB. In pratica ingresso e uscita, percorsi laterali e trasmissione diretta limitano il valore.'],
+['Trasmissione diretta alle alte frequenze','Sopra circa 1,7 kHz la lunghezza d’onda è più piccola del diametro del tubo: il suono «sfreccia» dritto senza toccare spesso la parete. Per questo l’attenuazione cala sopra i 2 kHz – non critico per i ventilatori, perché lì c’è comunque poca energia.'],
+['Bassa perdita di carico','Tubi lisci, ingresso arrotondato e grande superficie libera: ingresso ζ 0,05, attrito λ 0,03, più la perdita di uscita. Circa 8 Pa nel caso di riferimento – i ventilatori assiali dei refrigeratori tollerano tipicamente al massimo circa 60 Pa per aspirazione e mandata insieme.'],
+['Tutto metallo','Senza fibre, incombustibile (A1), non assorbe acqua, resistente a UV e gelo, lavabile e riciclabile per materiale. Non serve protezione dalle intemperie, l’efficacia non diminuisce.'],
+['Vantaggio con R290','Senza rivestimenti isolanti è conduttivo ovunque e messo a terra tramite la struttura portante – ciò semplifica la valutazione delle sorgenti di innesco (TRGS 727). Se all’uscita esista una zona Ex lo stabilisce la valutazione dei rischi del produttore.']]);
+const IL_LO=[4,10,18,18,17,12,8,5],IL_HI=[7,14,22,22,21,16,12,8],FAN_A=[-14,-8,-4,-3,-5,-8,-12,-18],OB8=['63','125','250','500','1k','2k','4k','8k'];
+$('#rkIl').innerHTML=IL_HI.map((h,i)=>`<div class="ilr"><span style="white-space:nowrap">${OB8[i]} Hz</span><div class="ilb"><i style="width:${h/25*100}%"></i><b style="width:${IL_LO[i]/25*100}%"></b></div><span class="d">${IL_LO[i]}–${h} dB</span></div>`).join('');
+{const S=a=>10*Math.log10(a.reduce((x,v)=>x+10**(v/10),0));const t=S(FAN_A);const lo=t-S(FAN_A.map((v,i)=>v-IL_LO[i])),hi=t-S(FAN_A.map((v,i)=>v-IL_HI[i]));$('#rkA').textContent=`≈ ${Math.round(lo)}–${Math.round(hi)} dB(A)`}
+function rkCalc(){
+ const Q=+$('#rQ').value,P=+$('#rP').value,o=$('#rOut');
+ if(!(Q>0)){o.textContent='Inserire la portata d’aria.';return}
+ const At=30*Math.PI*.01,phi=At/(2.135*1.0675),q=Q/3600,nM=Math.max(1,Math.ceil(q/(5*At))),v=q/(nM*At),dyn=.6*v*v,dp=(.05+.15+(1-phi)**2)*dyn;
+ const n=(x,d=1)=>x.toLocaleString('it-IT',{maximumFractionDigits:d});
+ let pr='';if(P>0){const s=dp/P*100;pr=s<=50?`<span class="ok">${n(s,0)} % della pressione disponibile – non critico.</span>`:s<=100?`<span style="color:#c77700">${n(s,0)} % della pressione disponibile – far confermare il punto di funzionamento dal produttore.</span>`:`<span class="bad">Più della pressione disponibile – la portata d’aria cala. Chiarire con il produttore (ventilatori EC a pressione maggiorata).</span>`}
+ o.innerHTML=`<div class="big ok">≈ ${n(dp)} Pa</div><div>${nM} moduli · ${nM*30} tubi · ${n(v,2)} m/s nei tubi · superficie dei moduli ${n(nM*2.135*1.0675)} m²</div><div class="mini" style="margin-top:4px">Ingresso ${n(.05*dyn)} Pa · attrito ${n(.15*dyn)} Pa · uscita ${n((1-phi)**2*dyn)} Pa (pressione dinamica ${n(dyn)} Pa)</div>${pr?`<div style="margin-top:6px">${pr}</div>`:''}`;
+}
+['rQ','rP'].forEach(id=>$('#'+id).addEventListener('input',rkCalc));rkCalc();
+$('#rkWhen').innerHTML=[
+['Adatto','Apparecchi con mandata verso l’alto in cui domina il rumore dei ventilatori: refrigeratori, pompe di calore, dry cooler. Tipicamente 10–15 dB(A) di riduzione sulla mandata senza cabina completa.'],
+['Combinare','Se involucro e compressore irradiano sensibilmente ai lati, combinare il silenziatore con una barriera antirumore – la barriera tratta l’irraggiamento laterale, RK-200 la mandata.'],
+['Cabina invece di silenziatore posato','Per riduzioni elevate (oltre circa 15 dB(A)), un compressore rumoroso o mandata laterale, una cabina completa è la soluzione migliore; lì i tubi sono integrati come silenziatore di mandata nel tetto o sul lato di testa.'],
+['Da chiarire prima','Pressione disponibile dei ventilatori, portata dell’apparecchio o supporto proprio, carichi di vento e neve, accesso di servizio ai ventilatori.']
+].map(k=>`<div><b>${k[0]}</b>${k[1]}</div>`).join('');
+
+$('#tiPts').innerHTML=pts([
+['Attenuazione uniforme su tutti i lati','Senza silenziatori nelle pareti laterali non ci sono punti deboli acustici: tutte le pareti attenuano allo stesso modo, la cabina non irradia preferenzialmente in nessuna direzione – favorevole quando i ricettori si trovano su più lati.'],
+['Sfruttare l’effetto Bernoulli','L’aria espulsa lascia la cabina al centro, più in alto e veloce. Il getto trascina l’aria circostante e crea intorno a sé una leggera depressione – l’aria sopra la cabina resta in movimento, l’aria espulsa viene portata verso l’alto invece di tornare all’aspirazione.'],
+['Sfalsato e scalato in altezza','Aria di rinnovo sul bordo del tetto, più in basso e a bassa velocità; mandata al centro e più in alto. Così nessuna aria espulsa viene riaspirata – anche con vento laterale, perché le pareti chiuse tengono il vento lontano dall’aspirazione.'],
+['Assistenza tramite pannelli','Le pareti laterali sono composte solo da pannelli smontabili. Per manutenzione, pulizia delle batterie o sostituzione del compressore si rimuove il campo interessato – non servono porte.'],
+['Ideale per impianti in fila','Poiché nessuna parete laterale aspira aria, più cabine possono stare vicine senza scambiarsi aria calda o fredda.'],
+['Verifica con CFD','Posizione e altezza di aspirazione e mandata, perdita di carico (velocità dell’aria ≤ 7 m/s ovunque) e ricircolo con vento vengono verificati con CFD specifica del progetto. Con R290 le aperture a pavimento restano necessarie.']]);
+
+/* Hörprobe */
+{
+let ac=null,bus,lp,hg,master,an,nb,live={},raf=0,hood=false;
+const btns=[...document.querySelectorAll('#snd [data-s]')],cv=document.getElementById('sndSpec');
+function init(){if(ac)return true;const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;
+ ac=new C();bus=ac.createGain();lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=18000;lp.Q.value=.5;
+ const lp2=ac.createBiquadFilter();lp2.type='lowpass';lp2.frequency.value=18000;lp2.Q.value=.5;lp.lp2=lp2;
+ hg=ac.createGain();master=ac.createGain();master.gain.value=+document.getElementById('sVol').value;
+ an=ac.createAnalyser();an.fftSize=4096;an.smoothingTimeConstant=.8;
+ bus.connect(lp);lp.connect(lp2);lp2.connect(hg);hg.connect(master);master.connect(an);an.connect(ac.destination);
+ nb=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ setHood(hood,true);return true}
+const noise=()=>{const n=ac.createBufferSource();n.buffer=nb;n.loop=true;n.start();return n};
+const filt=(type,f,q)=>{const b=ac.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=q||.7;return b};
+const g=v=>{const x=ac.createGain();x.gain.value=v;return x};
+function chain(...n){for(let i=0;i<n.length-1;i++)n[i].connect(n[i+1]);return n[n.length-1]}
+function make(k){const out=g(0),nodes=[];out.connect(bus);
+ if(k==='fan'){const a=noise(),b=noise();nodes.push(a,b);chain(a,filt('bandpass',700,.6),g(.5),out);chain(b,filt('lowpass',180,.8),g(.9),out);
+  const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=92;o.start();nodes.push(o);const am=g(.05);chain(o,filt('lowpass',380),am,out);
+  const l=ac.createOscillator();l.frequency.value=.6;const lg=g(.02);l.connect(lg);lg.connect(am.gain);l.start();nodes.push(l)}
+ if(k==='cmp'){[[100,.16,'sine'],[200,.1,'sine'],[300,.06,'triangle'],[450,.04,'triangle'],[1150,.012,'sine']].forEach(([f,v,t])=>{const o=ac.createOscillator();o.type=t;o.frequency.value=f;const vib=ac.createOscillator();vib.frequency.value=2.7;const vg=g(f*.006);vib.connect(vg);vg.connect(o.frequency);vib.start();o.start();nodes.push(o,vib);chain(o,g(v),out)});
+  const n=noise();nodes.push(n);chain(n,filt('bandpass',1300,2),g(.12),out)}
+ if(k==='dft'){const tick=()=>{if(!live.dft)return;const t=ac.currentTime;
+   const c=noise();const cg=g(0);chain(c,filt('highpass',1500),cg,out);cg.gain.setValueAtTime(.9,t);cg.gain.exponentialRampToValueAtTime(.001,t+.06);c.stop(t+.1);
+   const h=noise();const hg2=g(0);chain(h,filt('highpass',2600,.5),hg2,out);hg2.gain.setValueAtTime(0,t+.05);hg2.gain.linearRampToValueAtTime(.55,t+.2);hg2.gain.setValueAtTime(.55,t+1.4);hg2.gain.exponentialRampToValueAtTime(.001,t+3.6);h.stop(t+3.8);
+   const w=ac.createOscillator();w.frequency.setValueAtTime(70,t);w.frequency.exponentialRampToValueAtTime(40,t+.8);const wg=g(0);chain(w,wg,out);wg.gain.setValueAtTime(.5,t+.02);wg.gain.exponentialRampToValueAtTime(.001,t+.9);w.start(t);w.stop(t+1)};
+  setTimeout(tick,30);live._dt=setInterval(tick,6000)}
+ out.gain.setTargetAtTime(1,ac.currentTime,.15);return{out,nodes}}
+function stop(k){const v=live[k];if(!v)return;delete live[k];if(k==='dft')clearInterval(live._dt);v.out.gain.setTargetAtTime(0,ac.currentTime,.1);setTimeout(()=>{v.nodes.forEach(n=>{try{n.stop()}catch(e){}});v.out.disconnect()},600)}
+function setHood(on,quiet){hood=on;document.getElementById('sOn').setAttribute('aria-pressed',on);document.getElementById('sOff').setAttribute('aria-pressed',!on);
+ const cb=document.getElementById('v3H');if(cb&&cb.checked!==on&&!quiet){cb.checked=on;cb.dispatchEvent(new Event('change'))}
+ if(!ac)return;const t=ac.currentTime;lp.frequency.setTargetAtTime(on?520:18000,t,.12);lp.lp2.frequency.setTargetAtTime(on?900:18000,t,.12);hg.gain.setTargetAtTime(on?.2:1,t,.12)}
+function draw(){raf=requestAnimationFrame(draw);const w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==w*2){cv.width=w*2;cv.height=h*2}const x=cv.getContext('2d'),W=cv.width,H=cv.height;x.clearRect(0,0,W,H);
+ const a=new Uint8Array(an.frequencyBinCount);an.getByteFrequencyData(a);const ny=ac.sampleRate/2,n=60,st=getComputedStyle(document.documentElement);
+ x.fillStyle=hood?'#13a39a':'#e03a3e';for(let i=0;i<n;i++){const f0=30*Math.pow(10000/30,i/n),f1=30*Math.pow(10000/30,(i+1)/n);let m=0;for(let b=Math.floor(f0/ny*a.length);b<=Math.ceil(f1/ny*a.length)&&b<a.length;b++)m=Math.max(m,a[b]);const bh=m/255*(H-24);x.fillRect(i*W/n+1,H-20-bh,W/n-2,bh)}
+ x.fillStyle='#7a8a8c';x.font=(20)+'px Inter,sans-serif';[[63,'63'],[250,'250'],[1000,'1k'],[4000,'4k']].forEach(([f,l])=>x.fillText(l+' Hz',Math.log(f/30)/Math.log(10000/30)*W,H-2))}
+function upd(){btns.forEach(b=>b.setAttribute('aria-pressed',!!live[b.dataset.s]));const any=['fan','cmp','dft'].some(k=>live[k]);if(any&&!raf)draw();if(!any&&raf){cancelAnimationFrame(raf);raf=0}}
+btns.forEach(b=>b.addEventListener('click',async()=>{if(!init())return;try{await ac.resume()}catch(e){}const k=b.dataset.s;if(live[k])stop(k);else live[k]=make(k);upd()}));
+document.getElementById('sStop').addEventListener('click',()=>{['fan','cmp','dft'].forEach(stop);upd()});
+document.getElementById('sOn').addEventListener('click',()=>setHood(true));document.getElementById('sOff').addEventListener('click',()=>setHood(false));
+document.getElementById('v3H').addEventListener('change',e=>{if(e.target.checked!==hood)setHood(e.target.checked,true)});
+document.getElementById('sVol').addEventListener('input',e=>{if(master)master.gain.setTargetAtTime(+e.target.value,ac.currentTime,.05)});
+setHood(false,true);
+}
+/* Start */
+const fromHash=()=>{const i=T.findIndex(t=>'#'+t.id===location.hash);if(i>=0)sel(i,false)};
+sel(0,false);fromHash();
+addEventListener('hashchange',fromHash);
+}
+</script>
+<script src="/schallschutz/three.min.js"></script>
+<script>
+{
+const host=document.getElementById('v3w'),cv=document.getElementById('v3c'),msg=document.getElementById('v3m'),q=s=>document.querySelector(s);
+const sel3=q('#v3t');
+const TT3=window.TT||[];
+sel3.innerHTML=`<optgroup label="Tipi di impianto">${TT3.map(t=>`<option value="${t.id}">${t.name}</option>`).join('')}</optgroup><optgroup label="Esempi (in scala)"><option value="ex-a">Esempio A: Trane RTSF 110 – cabina nel seminterrato</option><option value="ex-b">Esempio B: Trane RTWF 135 – cabina all’esterno</option><option value="rk200">Silenziatore di mandata RK-200 su un refrigeratore</option><option value="topin">Variante: aspirazione dall’alto, sfalsata rispetto alla mandata</option></optgroup>`;
+sel3.value=(TT3[window.curIndex||0]||{}).id||'wp-h';
+sel3.addEventListener('change',()=>{const id=sel3.value,ix=TT3.findIndex(t=>t.id===id);if(ix>=0&&window.selType)window.selType(ix);else if(window.V3id)window.V3id(id)});
+if(!window.THREE){msg.textContent='Impossibile caricare la libreria 3D – ricaricare la pagina.'}
+else{
+const X=THREE,PI=Math.PI;
+const R=new X.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));R.shadowMap.enabled=true;R.shadowMap.type=X.PCFSoftShadowMap;R.outputEncoding=X.sRGBEncoding;
+const S=new X.Scene();
+const pc=new X.PerspectiveCamera(32,1,0.05,1000),oc=new X.OrthographicCamera(-1,1,1,-1,0.01,1000);
+S.add(new X.HemisphereLight(0xffffff,0x7d8f91,0.8));S.add(new X.AmbientLight(0xffffff,0.18));
+const sun=new X.DirectionalLight(0xffffff,0.85);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0006;S.add(sun);S.add(sun.target);
+const ground=new X.Mesh(new X.PlaneGeometry(400,400),new X.ShadowMaterial({opacity:.25}));ground.rotation.x=-PI/2;ground.receiveShadow=true;S.add(ground);
+let grid=null;
+const M=(c,o)=>new X.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.1},o||{}));
+const fin=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');g.fillStyle='#aebdbf';g.fillRect(0,0,32,32);g.fillStyle='#667a7d';for(let i=0;i<32;i+=4)g.fillRect(i,0,1.6,32);const t=new X.CanvasTexture(c);t.wrapS=t.wrapT=X.RepeatWrapping;return t})();
+const mat={shell:M(0xe2e8e9,{metalness:.2,roughness:.45}),dark:M(0x36423f,{roughness:.5,side:X.DoubleSide}),blade:M(0x232b2a),cmp:M(0x6d8184,{metalness:.35,roughness:.35}),alu:M(0xc8d1d3,{metalness:.35,roughness:.35}),panel:M(0x13a39a,{transparent:true,opacity:.2,depthWrite:false,side:X.DoubleSide}),baffle:M(0x8fdcd5,{roughness:.85,side:X.DoubleSide}),bld:M(0xd6dcdd,{transparent:true,opacity:.3,depthWrite:false,side:X.DoubleSide}),slab:M(0xb9c3c4,{roughness:.9}),pipe:M(0xb07a4f,{metalness:.4,roughness:.4}),rub:M(0x1d2324,{roughness:.9}),spring:M(0x5d7a3f,{metalness:.4}),acc:M(0x13a39a),red:M(0xc62828,{roughness:.4})};
+const mRed=new X.MeshBasicMaterial({color:0xe03a3e}),mIn=new X.MeshBasicMaterial({color:0x2f8fd8}),mOut=new X.MeshBasicMaterial({color:0xe8833a});
+const mGas=new X.MeshBasicMaterial({color:0x8e44ad}),lGas=new X.LineBasicMaterial({color:0x8e44ad,transparent:true,opacity:.45});
+const lIn=new X.LineBasicMaterial({color:0x2f8fd8,transparent:true,opacity:.4}),lOut=new X.LineBasicMaterial({color:0xe8833a,transparent:true,opacity:.4});
+const lineM=new X.LineBasicMaterial({color:0x22302f,transparent:true,opacity:.55});
+const UPV=new X.Vector3(0,1,0);
+let LK,lastHood=null,root=null,D,H,A,N,U=.3,edges=[],labels=[],spin=[],flows=[],pulses=[],tmpM=[],coneG=null;
+let zInit=1,mode='iso',az=PI/4,el=Math.atan(1/Math.SQRT2),zf=1,base=4,tgt=new X.Vector3(),auto=false;
+
+const edge=(o,a)=>{const l=new X.LineSegments(new X.EdgesGeometry(o.geometry,a||20),lineM);o.add(l);edges.push(l)};
+function bx(w,h,d,x,y,z,m,par,ed){const o=new X.Mesh(new X.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=!m.transparent;o.receiveShadow=true;(par||D).add(o);if(ed!==false)edge(o);return o}
+function cy(r,h,x,y,z,m,ax,par){const o=new X.Mesh(new X.CylinderGeometry(r,r,h,28),m);o.position.set(x,y,z);if(ax==='x')o.rotation.z=PI/2;if(ax==='z')o.rotation.x=PI/2;o.castShadow=o.receiveShadow=true;(par||D).add(o);edge(o,40);return o}
+function coil(n){const t=fin.clone();t.needsUpdate=true;t.repeat.set(Math.max(1,n*14),1);const m=new X.MeshStandardMaterial({map:t,roughness:.5,metalness:.25});tmpM.push(m);return m}
+function fan(x,y,z,r,ax,par){const g=new X.Group();const sh=new X.Mesh(new X.CylinderGeometry(r*1.06,r*1.06,r*.3,40,1,true),mat.dark);g.add(sh);edge(sh,40);const rot=new X.Group();rot.add(new X.Mesh(new X.CylinderGeometry(r*.16,r*.16,r*.25,20),mat.cmp));for(let i=0;i<5;i++){const b=new X.Mesh(new X.BoxGeometry(r*.9,r*.03,r*.3),mat.blade);b.position.x=r*.5;b.rotation.x=.45;const p=new X.Group();p.rotation.y=i*2*PI/5;p.add(b);rot.add(p)}g.add(rot);spin.push(rot);g.position.set(x,y,z);if(ax==='z')g.rotation.x=PI/2;g.traverse(o=>{if(o.isMesh)o.castShadow=true});(par||D).add(g)}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function lab(t,x,y,z,k,par){const c=document.createElement('canvas'),g=c.getContext('2d'),fs=46,f=`600 ${fs}px Inter, system-ui, sans-serif`;g.font=f;const w=Math.ceil(g.measureText(t).width)+40;c.width=w;c.height=fs+28;g.font=f;const col={n:['#ffffff','#c62828'],c:['#ffffff','#30474a'],s:['#0f9a93','#ffffff']}[k];g.fillStyle=col[0];rr(g,3,3,w-6,c.height-6,18);g.fill();if(k!=='s'){g.strokeStyle=col[1];g.lineWidth=4;g.stroke()}g.fillStyle=col[1];g.textBaseline='middle';g.fillText(t,20,c.height/2+2);const tex=new X.CanvasTexture(c);tex.encoding=X.sRGBEncoding;const s=new X.Sprite(new X.SpriteMaterial({map:tex,depthTest:false,transparent:true}));const h=U*.62;s.scale.set(h*w/c.height,h,1);s.center.set(.5,0);s.position.set(x,y,z);s.renderOrder=10;(par||D).add(s);labels.push(s)}
+function src(x,y,z,t){const s=new X.Mesh(new X.SphereGeometry(U*.16,16,12),mRed);s.position.set(x,y,z);s.renderOrder=5;N.add(s);const pm=new X.MeshBasicMaterial({color:0xe03a3e,transparent:true,opacity:.4,depthWrite:false});tmpM.push(pm);const p=new X.Mesh(new X.SphereGeometry(U*.16,16,12),pm);p.position.copy(s.position);N.add(p);pulses.push({p,ph:Math.random()});lab(t,x,y+U*.3,z,'n',N)}
+function upd(f,dt){f.off=(f.off+dt*U*5/f.len)%1;const n=f.os.length;f.os.forEach((o,i)=>{const t=(f.off+i/n)%1;o.position.copy(f.c.getPointAt(t));o.quaternion.setFromUnitVectors(UPV,f.c.getTangentAt(t).normalize())})}
+function flow(pts,k,grp){grp=grp||A;const c=new X.CatmullRomCurve3(pts.map(p=>new X.Vector3(p[0],p[1],p[2])));grp.add(new X.Line(new X.BufferGeometry().setFromPoints(c.getPoints(48)),k==='in'?lIn:k==='gas'?lGas:lOut));const len=c.getLength(),n=Math.max(2,Math.round(len/(U*2.2))),os=[];for(let i=0;i<n;i++){const o=new X.Mesh(coneG,k==='in'?mIn:k==='gas'?mGas:mOut);grp.add(o);os.push(o)}const f={c,len,os,off:Math.random()};flows.push(f);upd(f,0)}
+function sub(r,h){if(h[0]>=r[1]||h[1]<=r[0]||h[2]>=r[3]||h[3]<=r[2])return[r];const o=[],a0=Math.max(r[0],h[0]),a1=Math.min(r[1],h[1]);if(h[0]>r[0])o.push([r[0],h[0],r[2],r[3]]);if(h[1]<r[1])o.push([h[1],r[1],r[2],r[3]]);if(h[2]>r[2])o.push([a0,a1,r[2],h[2]]);if(h[3]<r[3])o.push([a0,a1,h[3],r[3]]);return o.filter(v=>v[1]-v[0]>1e-3&&v[3]-v[2]>1e-3)}
+function put(f,b,a,c,wa,wb,m,t,par,ed){const[x0,x1,y0,y1,z0,z1]=b;if(f==='f'||f==='k')return bx(wa,wb,t,a,c,f==='f'?z1-t/2:z0+t/2,m,par,ed);if(f==='l'||f==='r')return bx(t,wb,wa,f==='r'?x1-t/2:x0+t/2,c,a,m,par,ed);return bx(wa,t,wb,a,y1-t/2,c,m,par,ed)}
+function walls(b,faces,holes,m,th,par){const[x0,x1,y0,y1,z0,z1]=b;faces.forEach(f=>{const F=f==='f'||f==='k'?[x0,x1,y0,y1]:f==='t'?[x0,x1,z0,z1]:[z0,z1,y0,y1];let rs=[F];(holes[f]||[]).forEach(h=>{rs=rs.flatMap(r=>sub(r,h))});rs.forEach(r=>{const a=(r[0]+r[1])/2,c=(r[2]+r[3])/2,wa=r[1]-r[0],wb=r[3]-r[2];put(f,b,a,c,wa,wb,m,th,par);if(m!==mat.panel)return;const tb=th*.9,tt=th*1.15,na=Math.max(1,Math.round(wa/1.15)),nb=Math.max(1,Math.round(wb/1.2));for(let i=1;i<na;i++)put(f,b,r[0]+wa*i/na,c,tb,wb,mat.alu,tt,par,false);for(let j=1;j<nb;j++)put(f,b,a,r[2]+wb*j/nb,wa,tb,mat.alu,tt,par,false);if(r[0]>F[0]+1e-3)put(f,b,r[0]+tb/2,c,tb,wb,mat.alu,tt,par,false);if(r[1]<F[1]-1e-3)put(f,b,r[1]-tb/2,c,tb,wb,mat.alu,tt,par,false);if(r[2]>F[2]+1e-3)put(f,b,a,r[2]+tb/2,wa,tb,mat.alu,tt,par,false);if(r[3]<F[3]-1e-3)put(f,b,a,r[3]-tb/2,wa,tb,mat.alu,tt,par,false)})})}
+function frame(b,t,par){const[x0,x1,y0,y1,z0,z1]=b,cx=(x0+x1)/2,cyy=(y0+y1)/2,cz=(z0+z1)/2;const Y=[y0+t/2,y1-t/2],Z=[z0+t/2,z1-t/2],XX=[x0+t/2,x1-t/2];Y.forEach(y=>Z.forEach(z=>bx(x1-x0,t,t,cx,y,z,mat.alu,par,false)));XX.forEach(x=>Z.forEach(z=>bx(t,y1-y0,t,x,cyy,z,mat.alu,par,false)));XX.forEach(x=>Y.forEach(y=>bx(t,t,z1-z0,x,y,cz,mat.alu,par,false)))}
+function kulBox(x0,x1,y0,y1,z0,z1,sp,par){par=par||H;const L=sp==='x'?x1-x0:z1-z0,n=Math.max(2,Math.round(L/(U*1.5))),p=L/n,t=p*.45;for(let i=0;i<n;i++){const c=(sp==='x'?x0:z0)+p*(i+.5);if(sp==='x')bx(t,y1-y0,z1-z0,c,(y0+y1)/2,(z0+z1)/2,mat.baffle,par);else bx(x1-x0,y1-y0,t,(x0+x1)/2,(y0+y1)/2,c,mat.baffle,par)}frame([x0,x1,y0,y1,z0,z1],Math.max(.02,U*.07),par)}
+function hood(s){if(!lastHood&&s.b[3]-s.b[2]>.5)lastHood=s.b;const[x0,x1,y0,y1,z0,z1]=s.b,th=Math.max(.035,U*.2),holes={f:[],k:[],l:[],r:[],t:[]};(s.kul||[]).forEach(k=>holes[k[0]].push(k.slice(1,5)));if(s.holes)for(const f in s.holes)holes[f].push(...s.holes[f]);(s.hut||[]).forEach(h=>{if(h[6]!==0)holes.t.push([h[0],h[1],h[2],h[3]])});
+ walls(s.b,s.faces||['f','k','l','r','t'],holes,mat.panel,th,H);if(!s.noFrame)frame(s.b,th*.9,H);
+ (s.kul||[]).forEach(k=>{const[f,a0,a1,b0,b1,dp]=k;if(f==='f')kulBox(a0,a1,b0,b1,z1-dp,z1,'x');else if(f==='k')kulBox(a0,a1,b0,b1,z0,z0+dp,'x');else if(f==='l')kulBox(x0,x0+dp,b0,b1,a0,a1,'z');else if(f==='r')kulBox(x1-dp,x1,b0,b1,a0,a1,'z');else kulBox(a0,a1,y1-dp,y1,b0,b1,'x')});
+ (s.hut||[]).forEach(h=>{const b=[h[0],h[1],h[4],h[5],h[2],h[3]];walls(b,['f','k','l','r'],{},mat.panel,th,H);frame(b,th*.9,H);kulBox(h[0]+th,h[1]-th,h[4]+(h[5]-h[4])*.25,h[5],h[2]+th,h[3]-th,'x')})}
+
+const MOD={
+'wp-h':{U:.13,f(){
+ bx(1.24,.05,.46,0,.025,0,mat.dark);bx(1.3,.95,.5,0,.525,0,mat.shell);
+ bx(1.2,.8,.02,0,.54,-.26,coil(1.2));bx(.02,.8,.42,-.66,.54,-.02,coil(.42));
+ fan(.22,.55,.28,.34,'z');cy(.12,.4,-.42,.3,.02,mat.cmp);bx(.14,.28,.09,-.45,.68,.08,mat.cmp);
+ lab('Batteria',0,1.0,-.3,'c');
+ for(const x of[-.35,.3])for(const y of[.3,.75])flow([[x,y,-1.7],[x,y,-.55],[x*.5,(y+.55)/2,-.15],[.22,.55,.18]],'in');
+ for(const d of[[-.25,.15],[.25,.15],[0,-.18],[.05,.3]])flow([[.22,.55,.34],[.22+d[0]*.6,.55+d[1]*.6,1.1],[.22+d[0],.55+d[1],2.3]],'out');
+ src(.22,.55,.36,'Ventilatore');src(-.42,.52,.02,'Compressore');src(-.3,.85,.1,'Valvola a quattro vie');
+ hood({b:[-1.05,1.05,0,1.45,-.95,1.05],kul:[['k',-.85,.85,.12,1.12,.22],['f',-.26,.7,.08,1.02,.22]]});
+ lab('Silenziatore di aspirazione',0,1.2,-1.05,'s',H);lab('Silenziatore di mandata',.22,1.12,1.15,'s',H);lab('Profili di alluminio + pannelli',-1.05,1.5,1.05,'s',H)}},
+'wp-v':{U:.32,f(){
+ bx(4,.15,2.2,0,.075,0,mat.dark);for(const x of[-1.96,1.96])for(const z of[-1.06,1.06])bx(.08,2.2,.08,x,1.25,z,mat.dark);
+ bx(4,.08,2.2,0,2.36,0,mat.shell);for(const x of[-1.98,1.98])bx(.04,2.2,2.2,x,1.25,0,mat.shell);
+ for(const s of[1,-1]){const c=bx(3.84,1.75,.05,0,1.5,s*.6,coil(3.84));c.rotation.x=s*.54}
+ for(const x of[-1.4,-.8])for(const z of[-.3,.3])cy(.16,.45,x,.38,z,mat.cmp);bx(.7,.5,.9,1.3,.4,0,mat.cmp);
+ for(const x of[-1.3,0,1.3])fan(x,2.5,0,.55,'y');
+ for(const x of[-1.3,0,1.3]){for(const s of[1,-1])for(const y of[1.25,1.95])flow([[x,y,s*3.2],[x,y,s*1.3],[x,1.9,s*.25],[x,2.45,0]],'in');flow([[x,2.6,0],[x,3.7,0],[x,5.3,0]],'out')}
+ src(0,2.65,0,'Ventilatori');src(-1.1,.5,.3,'Compressore');src(1.3,.7,.45,'Modulo idronico');src(-1.96,1.7,.4,'Refrigerante / valvola di espansione elettronica');
+ hood({b:[-2.7,2.7,0,2.8,-2,2],kul:[['f',-2.5,2.5,.45,2.45,.35],['k',-2.5,2.5,.45,2.45,.35]],hut:[[-2.1,2.1,-.85,.85,2.8,3.8]]});
+ lab('Silenziatori di aspirazione su entrambi i lati',1.4,2.5,2.05,'s',H);lab('Cuffia di mandata con silenziatore',0,3.9,0,'s',H);lab('Porte di servizio sul lato di testa',2.7,1.5,0,'s',H)}},
+'vrf':{U:.17,f(){
+ for(const cx of[-.62,.62]){bx(.9,.06,.74,cx,.03,0,mat.dark);bx(.93,1.65,.77,cx,.885,0,mat.shell);bx(.88,1.35,.02,cx,.85,-.395,coil(.88));for(const s of[-1,1])bx(.02,1.35,.65,cx+s*.475,.85,-.04,coil(.65));fan(cx,1.78,0,.33,'y');cy(.12,.42,cx-.2,.33,.05,mat.cmp);bx(.3,.4,.08,cx+.2,1.1,.3,mat.cmp);
+  for(const dx of[-.25,.25])flow([[cx+dx,.9,-1.9],[cx+dx,.9,-.6],[cx,1.3,-.1],[cx,1.72,0]],'in');flow([[cx,1.88,0],[cx,2.8,0],[cx,4,0]],'out')}
+ for(const s of[-1,1])flow([[s*2.3,.8,-.1],[s*1.25,.8,-.1],[s*.75,1.3,0],[s*.62,1.72,0]],'in');
+ lab('Quadro elettrico sul fronte',.62,1.75,.45,'c');
+ src(-.62,1.95,0,'Ventilatore');src(-.82,.45,.05,'Compressore inverter');src(.82,1.1,.36,'Valvola di espansione elettronica / refrigerante');
+ hood({b:[-1.65,1.65,0,2.15,-1.3,1.0],kul:[['k',-1.45,1.45,.2,1.85,.28],['l',-1.1,.8,.2,1.85,.28],['r',-1.1,.8,.2,1.85,.28]],hut:[[-1.05,-.19,-.42,.42,2.15,2.85],[.19,1.05,-.42,.42,2.15,2.85]]});
+ lab('Cuffie di mandata per modulo',0,2.95,0,'s',H);lab('Silenziatori di aspirazione su 3 lati',-1.65,1.9,-1.3,'s',H);lab('Porta sul lato di servizio',0,1.1,1.05,'s',H)}},
+'rk':{U:.38,f(){
+ for(const x of[-2.85,2.85])for(const z of[-.95,.95])bx(.1,1.22,.1,x,.61,z,mat.dark);
+ for(const s of[-1,1]){bx(6,.7,.04,0,1.55,s*1.1,mat.shell);bx(.04,.7,2.2,s*3,1.55,0,mat.shell)}
+ bx(6,.05,2.2,0,1.9,0,mat.shell);bx(5.9,.12,2.12,0,1.3,0,coil(5.9));
+ const fx=[-2.25,-.75,.75,2.25];fx.forEach(x=>fan(x,2.0,0,.6,'y'));
+ fx.forEach(x=>{for(const s of[-1,1])flow([[x,.5,s*3.4],[x,.55,s*1.5],[x,1.1,s*.35],[x,1.95,0]],'in');flow([[x,2.1,0],[x,3.5,0],[x,5.4,0]],'out')});
+ lab('Scambiatore, aspirazione dal basso',-3,1.0,1.2,'c');
+ src(.75,2.2,0,'Ventilatori');src(-1.5,1.3,1.06,'Flusso sulla batteria');
+ hood({b:[-3.35,3.35,0,1.22,-1.55,1.55],kul:[['f',-3.15,3.15,.15,1.05,.32],['k',-3.15,3.15,.15,1.05,.32],['l',-1.35,1.35,.15,1.05,.32],['r',-1.35,1.35,.15,1.05,.32]],holes:{t:[[-3,3,-1.1,1.1]]},hut:[[-2.98,2.98,-.95,.95,1.93,2.9,0]]});
+ lab('Gonna della sottostruttura con silenziatori',2.4,1.3,1.6,'s',H);lab('Silenziatore di mandata – perdita di carico critica',0,3.0,0,'s',H)}},
+'verbund':{U:.32,f(){
+ walls([-3,3,0,3.2,-2,2],['k','l','r'],{r:[[-.6,.6,1.6,2.6]]},mat.bld,.12,D);bx(6.1,.2,4.1,0,3.3,0,mat.bld);
+ bx(3.4,.12,1.0,-.5,.36,0,mat.dark);for(const x of[-2,1])for(const z of[-.38,.38])cy(.07,.3,x,.15,z,mat.spring);
+ for(const x of[-1.7,-.9,-.1])cy(.24,.7,x,.77,0,mat.cmp);cy(.17,1.0,.75,.92,0,mat.cmp);
+ cy(.05,2.4,-.5,1.3,0,mat.pipe,'x');for(const x of[-1.7,-.9,-.1])cy(.04,.2,x,1.2,0,mat.pipe);cy(.06,2.3,.75,2.55,0,mat.pipe);
+ for(const x of[-1.4,1.4])for(const z of[-.7,.7])bx(.08,.3,.08,x,3.55,z,mat.dark);
+ bx(3,.55,1.6,0,3.98,0,mat.shell);bx(2.9,.08,1.5,0,3.74,0,coil(2.9));for(const x of[-.75,.75])fan(x,4.33,0,.5,'y');
+ for(const x of[-.75,.75]){for(const s of[-1,1])flow([[x,3.6,s*2.6],[x,3.6,s*1.0],[x,3.8,s*.3],[x,4.3,0]],'in');flow([[x,4.45,0],[x,5.5,0],[x,6.8,0]],'out')}
+ flow([[1.3,1.25,0],[2.2,1.9,0],[3,2.1,0],[4.6,2.1,0]],'out');
+ lab('Sala macchine (sezione)',-2.2,2.6,1.6,'c');lab('Elementi a molla',-2,.45,.7,'c');
+ src(-.9,1.15,.3,'Compressori – bassa frequenza');src(.75,2.5,.1,'Tubazione: rumore strutturale');src(.75,4.55,0,'Gas cooler');src(3.05,2.1,0,'Apertura di ventilazione');
+ hood({b:[-2.45,1.25,0,1.8,-.75,.75],kul:[['r',-.5,.5,.9,1.6,.3]],holes:{t:[[.6,.9,-.12,.12]]}});
+ kulBox(2.6,3.0,1.6,2.6,-.6,.6,'z');hood({b:[-1.5,1.5,4.25,4.25,-.8,.8],faces:[],noFrame:true,hut:[[-1.45,1.45,-.75,.75,4.25,5.0,0]]});
+ lab('Cappottatura compressori con silenziatore di ventilazione',-.6,1.95,.75,'s',H);lab('Silenziatore nell’apertura di ventilazione',3.0,2.75,0,'s',H);lab('Cuffia di mandata del gas cooler',0,5.1,0,'s',H)}},
+'ex-a':{U:.24,Z:1.05,f(){
+ bx(2.8,.04,1.5,0,-.02,0,mat.slab);bx(3.4,2.4,.1,0,1.2,-.8,mat.bld);bx(3.4,.15,2.2,0,2.475,0,mat.bld);
+ bx(2.2,.1,.86,0,.05,0,mat.dark);bx(1.72,1.6,.9,.24,.9,0,mat.shell);bx(.5,1.65,.9,-.87,.925,0,mat.dark);bx(.24,.15,.02,-.87,1.35,.46,mat.red);
+ cy(.17,.3,.02,1.85,0,mat.cmp);cy(.17,.3,.42,1.85,0,mat.cmp);
+ const P=[[-.2,.55],[.2,.55],[-.2,1.0],[.2,1.15]];P.forEach(p=>{cy(.057,1.0,1.6,p[1],p[0],mat.rub,'x');cy(.1,.05,1.39,p[1],p[0],mat.dark,'x',H)});
+ lab('Trane RTSF 110 HSE · 2.241 × 901 × 2.050',.2,2.05,.2,'c');lab('Superficie di installazione circa 2.800 × 1.500 · altezza del locale 2.400',-.6,.05,.95,'c');
+ for(const y of[.3,.55,.8])flow([[-1.05,y,1.7],[-1.05,y,.95],[-.95,y,.6],[.2,y,.6],[.6,1.3,.5],[1.2,2.05,0],[1.4,2.1,0]],'in');
+ flow([[1.4,2.1,0],[1.9,2.1,0],[2.5,2.1,0]],'out');
+ src(.22,2.02,0,'Compressori in alto al centro');src(-.87,1.1,.46,'Inverter');
+ hood({b:[-1.375,1.375,0,2.3,-.725,.725],holes:{f:[[-1.3,-.75,.1,1.0]],r:[[-.25,.25,2.0,2.2]]}});
+ for(let y=.14;y<1.0;y+=.07){const s=bx(.55,.012,.07,-1.025,y,.69,mat.dark,H,false);s.rotation.x=-.6}
+ for(const y of[.3,.55,.8])cy(.1,1.5,-.55,y,.58,mat.baffle,'x',H);
+ bx(.25,.2,.5,1.5,2.1,0,mat.red,H);
+ lab('Tetto chiuso, pacchetto basse frequenze sopra il compressore',0,2.45,0,'s',H);lab('Griglia aria di rinnovo + 3 tubi HSA3 Ø 200 × 1,5 m',-1.0,1.1,.85,'s',H);lab('Bocchetta di estrazione → ventilatore a cura di terzi',1.7,2.3,0,'s',H);lab('Passaggi delle tubazioni con manicotti',1.9,1.35,.2,'s',H);lab('Pannello di comando con chiusura rapida',-1.4,1.6,0,'s',H)}},
+'ex-b':{U:.34,Z:1,f(){
+ bx(5.6,.12,3.8,0,-.05,0,mat.slab);
+ bx(3.1,.12,1.3,0,.06,0,mat.dark);cy(.33,2.7,.15,.5,-.3,mat.cmp,'x');cy(.3,2.7,.15,.5,.33,mat.cmp,'x');
+ cy(.32,1.3,.25,1.3,0,mat.shell,'x');cy(.3,.6,-.7,1.3,0,mat.cmp,'x');bx(.45,1.9,1.3,-1.355,.985,0,mat.dark);bx(.02,.15,.3,-1.12,1.4,.3,mat.red);
+ const P=[[-.3,.5],[.33,.5],[-.3,.95],[.3,.95]];P.forEach(p=>{cy(.057,1.5,2.25,p[1],p[0],mat.rub,'x');cy(.1,.05,2.39,p[1],p[0],mat.dark,'x',H)});
+ lab('Trane RTWF 135 HSE · 3.160 × 1.350 × 1.935',.2,2.0,0,'c');lab('Distanza di progetto 800 mm su tutto il perimetro',0,.1,1.5,'c');
+ for(const y of[.35,.6,.85])flow([[-1.85,y,2.6],[-1.85,y,1.7],[-1.9,y,1.3],[-1.2,y,1.3],[0,1.6,1.0],[1.8,2.25,.2],[2.4,2.31,0]],'in');
+ flow([[2.4,2.31,0],[2.9,2.31,0],[3.6,2.4,0]],'out');
+ src(.25,1.7,0,'Compressore a vite');src(-1.12,1.15,.4,'Quadro elettrico / inverter');
+ hood({b:[-2.38,2.38,0,2.55,-1.475,1.475],holes:{f:[[-2.2,-1.5,.15,1.0]],r:[[-.25,.25,2.2,2.42]]}});
+ for(let y=.19;y<1.0;y+=.07){const s=bx(.7,.012,.07,-1.85,y,1.435,mat.dark,H,false);s.rotation.x=-.6}
+ for(const y of[.3,.5,.7,.9])cy(.1,1.0,-1.7,y,1.3,mat.baffle,'x',H);
+ bx(.25,.22,.5,2.5,2.31,0,mat.red,H);
+ lab('Tetto chiuso – protezione dalle intemperie',0,2.75,0,'s',H);lab('Griglia aria di rinnovo + 4 tubi HSA3 Ø 200 × 1,0 m',-1.85,1.2,1.6,'s',H);lab('Bocchetta di estrazione → ventilatore a cura di terzi',2.6,2.6,0,'s',H);lab('Pannelli di testa smontabili (estrazione dei fasci tubieri)',2.4,1.5,-.9,'s',H)}},
+'rk200':{U:.42,Z:1.05,f(){
+ bx(6.4,.18,2.2,0,.09,0,mat.dark);
+ for(const s of[-1,1])bx(6.3,1.9,.04,0,1.2,s*1.08,coil(6.3));
+ for(const x of[-3.18,3.18])bx(.04,2.2,2.2,x,1.3,0,mat.shell);
+ bx(6.4,.08,2.2,0,2.4,0,mat.shell);bx(1.2,.9,1.6,-2.4,.65,0,mat.cmp);
+ const fx=[-2.135,0,2.135],fz=[-.55,.55];fx.forEach(x=>fz.forEach(z=>fan(x,2.5,z,.48,'y')));
+ for(const x of fx)for(const z of fz){for(const s of[-1,1])flow([[x,1.2,s*3.0],[x,1.2,s*1.3],[x,1.9,s*.4],[x,2.45,z]],'in')}
+ for(const x of fx)for(const z of fz)flow([[x,2.6,z],[x,3.4,z],[x,4.6,z],[x,5.6,z]],'out');
+ lab('Refrigeratore, 6 ventilatori assiali, circa 100.000 m³/h',0,.2,1.3,'c');
+ src(0,2.6,.55,'Ventilatori – percorso di mandata');src(-2.4,.9,.85,'Compressori – laterale, non ridotto');
+ const y0=2.44,yT=y0+.5,th=.04;
+ walls([-3.2,3.2,y0,yT,-1.1,1.1],['f','k','l','r'],{},mat.panel,th,H);frame([-3.2,3.2,y0,yT,-1.1,1.1],.045,H);
+ for(let mi=0;mi<3;mi++)for(let mj=0;mj<2;mj++){const ox=-3.2+mi*2.135,oz=-1.1+mj*1.0675;frame([ox,ox+2.135,yT,yT+1.0,oz,oz+1.0675],.04,H);
+  for(let r=0;r<4;r++){const n=r%2?7:8,off=r%2?.13:0;for(let i=0;i<n;i++){const t=new X.Mesh(new X.CylinderGeometry(.1,.1,1.0,20,1,true),mat.baffle);t.position.set(ox+.155+off+i*.26,yT+.5,oz+.196+r*.225);H.add(t);edge(t,40)}}}
+ lab('Telaio di raccordo 500 mm (tratto di calma)',3.2,2.7,1.1,'s',H);lab('RK-200: 6 moduli · 180 tubi HSA3 Ø 200 × 1.000 mm',0,4.15,0,'s',H);lab('100.000 m³/h · 4,9 m/s · ≈ 8 Pa',0,3.9,0,'s',H)}},
+'topin':{U:.32,f(){
+ bx(4,.15,2.2,0,.075,0,mat.dark);for(const x of[-1.96,1.96])for(const z of[-1.06,1.06])bx(.08,2.2,.08,x,1.25,z,mat.dark);
+ bx(4,.08,2.2,0,2.36,0,mat.shell);for(const x of[-1.98,1.98])bx(.04,2.2,2.2,x,1.25,0,mat.shell);
+ for(const s of[1,-1]){const c=bx(3.84,1.75,.05,0,1.5,s*.6,coil(3.84));c.rotation.x=s*.54}
+ for(const x of[-1.4,-.8])for(const z of[-.3,.3])cy(.16,.45,x,.38,z,mat.cmp);
+ for(const x of[-1.3,0,1.3])fan(x,2.5,0,.55,'y');
+ for(const x of[-1.3,0,1.3]){for(const s of[1,-1])flow([[x,4.6,s*1.5],[x,3.1,s*1.5],[x,2.3,s*1.65],[x,1.5,s*1.55],[x,1.4,s*.9],[x,1.9,s*.25],[x,2.45,0]],'in');flow([[x,2.6,0],[x,4.2,0],[x,6.2,0]],'out')}
+ src(0,2.65,0,'Ventilatori');src(-1.1,.5,.3,'Compressore');
+ hood({b:[-2.7,2.7,0,2.8,-2,2],hut:[[-2.1,2.1,-.85,.85,2.8,4.0],[-2.45,2.45,1.15,1.85,2.8,3.3],[-2.45,2.45,-1.85,-1.15,2.8,3.3]]});
+ lab('Mandata centrale e più alta – il getto trascina l’aria circostante',0,4.15,0,'s',H);lab('Aria di rinnovo dall’alto sul bordo del tetto, sfalsata',1.6,3.45,1.5,'s',H);lab('Pareti laterali: solo pannelli di servizio smontabili',2.7,1.4,2.0,'s',H)}},
+'wasser':{U:.42,Z:1.45,f(){
+ bx(8,.2,5.2,0,-.1,0,mat.slab);bx(8,.3,5.2,0,3.65,0,mat.bld);walls([-4,4,0,3.5,-2.6,2.6],['k','r'],{r:[[-.6,.6,2.0,2.8]]},mat.bld,.15,D);
+ bx(3.2,.12,1.3,-1.0,.32,0,mat.dark);for(const x of[-2.4,.4])for(const z of[-.5,.5])cy(.07,.26,x,.13,z,mat.spring);
+ for(const z of[-.32,.32])cy(.3,2.8,-1.0,.72,z,mat.cmp,'x');cy(.28,1.0,-1.3,1.38,0,mat.shell,'x');cy(.3,.6,-.5,1.38,0,mat.cmp,'x');
+ for(const z of[-.32,.32]){cy(.1,1.6,1.2,.72,z,mat.pipe,'x');cy(.15,.18,1.0,.72,z,mat.rub,'x');cy(.1,2.33,2.0,1.84,z,mat.pipe);cy(.1,2.0,3.0,3.0,z,mat.pipe,'x');cy(.015,.45,3.2,3.27,z,mat.dark)}
+ cy(.22,.3,2.8,.35,1.3,mat.cmp);cy(.16,.4,2.8,.7,1.3,mat.dark);
+ flow([[5.6,2.3,-.25],[4.2,2.3,-.25],[2.8,1.8,-.4],[1,1.5,-.7]],'in');flow([[1,1.9,.7],[2.6,2.5,.3],[4.2,2.5,.25],[5.6,2.5,.25]],'out');
+ lab('Solaio – uffici / abitazioni sopra',-2.4,3.85,1.8,'c');lab('Giunti in gomma',1.0,1.0,.9,'c');lab('Elementi a molla',-2.4,.4,.8,'c');
+ src(-1.3,1.72,.2,'Compressore a vite – tonale');src(2.8,.95,1.3,'Pompa');src(3.2,3.3,.32,'sospensione rigida → solaio');
+ hood({b:[-1.9,.05,1.05,1.8,-.42,.42]});
+ for(const z of[-.32,.32])cy(.06,.2,3.2,3.3,z,mat.acc,'y',H);
+ kulBox(3.55,4.05,2.0,2.8,-.6,.6,'z');
+ lab('Cappottatura acustica del compressore',-.9,1.95,.45,'s',H);lab('sospensione elastica',3.2,2.7,1.0,'s',H);lab('Silenziatore di ventilazione',3.8,2.95,-.9,'s',H)}}
+};
+
+function leak(){const b=lastHood;if(!b)return;const cx=(b[0]+b[1])/2,cz=(b[4]+b[5])/2,hx=(b[1]-b[0])/2,hz=(b[5]-b[4])/2,mg=Math.max(.6,U*3);
+ for(let i=0;i<8;i++){const a=i*PI/4,dx=Math.cos(a),dz=Math.sin(a),k=Math.min(hx/Math.max(Math.abs(dx),1e-6),hz/Math.max(Math.abs(dz),1e-6));flow([[cx,Math.min(.9,b[3]*.35),cz],[cx+dx*k*.35,.1,cz+dz*k*.35],[cx+dx*k*.85,.05,cz+dz*k*.85],[cx+dx*(k+mg),.04,cz+dz*(k+mg)]],'gas',LK)}
+ const pm=new X.MeshBasicMaterial({color:0x8e44ad,transparent:true,opacity:.16,depthWrite:false,side:X.DoubleSide});tmpM.push(pm);const pl=new X.Mesh(new X.PlaneGeometry(2*hx+2*mg,2*hz+2*mg),pm);pl.rotation.x=-PI/2;pl.position.set(cx,.012,cz);LK.add(pl);
+ lab('Perdita R290: il propano scende e defluisce sotto la cabina – nessun fondo, nessun pozzetto',cx,.15,b[5]+mg*.6,'n',LK)}
+function clear(){if(!root)return;S.remove(root);root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.isSprite){o.material.map.dispose();o.material.dispose()}});tmpM.forEach(m=>{if(m.map)m.map.dispose();m.dispose()})}
+function build(i){const t=(window.TT||[])[i];if(t)buildId(t.id)}
+function buildId(id){if(!MOD[id])return;clear();edges=[];labels=[];spin=[];flows=[];pulses=[];tmpM=[];const m=MOD[id];U=m.U;zInit=m.Z||1;coneG=new X.ConeGeometry(U*.13,U*.38,10);root=new X.Group();D=new X.Group();H=new X.Group();A=new X.Group();N=new X.Group();LK=new X.Group();root.add(D,H,A,N,LK);lastHood=null;m.f();leak();S.add(root);sel3.value=id;fit();apply()}
+function fit(){root.updateMatrixWorld(true);const bb=new X.Box3();[D,H,N].forEach(g=>g.traverse(o=>{if(o.isMesh){o.geometry.computeBoundingBox();bb.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld))}}));const sz=bb.getSize(new X.Vector3());base=Math.max(sz.x,sz.y,sz.z,.5);bb.getCenter(tgt);
+ sun.position.set(tgt.x+base*1.2,tgt.y+base*2.2,tgt.z+base*.9);sun.target.position.copy(tgt);const sc=sun.shadow.camera;sc.left=sc.bottom=-base*1.3;sc.right=sc.top=base*1.3;sc.near=.1;sc.far=base*8;sc.updateProjectionMatrix();
+ if(grid){S.remove(grid);grid.geometry.dispose()}const step=base<3?.25:.5,size=Math.ceil(base*2.6/step)*step;grid=new X.GridHelper(size,Math.round(size/step),0x8fa8aa,0xcbd8d9);grid.position.set(tgt.x,.002,tgt.z);grid.material.transparent=true;grid.material.opacity=.6;S.add(grid);zf=zInit;proj()}
+function place(){const d=new X.Vector3(Math.cos(el)*Math.sin(az),Math.sin(el),Math.cos(el)*Math.cos(az));pc.position.copy(tgt).addScaledVector(d,base*2.6/zf);pc.lookAt(tgt);oc.position.copy(tgt).addScaledVector(d,base*5);oc.lookAt(tgt);oc.near=.01;oc.far=base*12;oc.updateProjectionMatrix()}
+function proj(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;R.setSize(w,h,false);const as=w/h;pc.aspect=as;pc.updateProjectionMatrix();const hh=base*.74/zf;oc.left=-hh*as;oc.right=hh*as;oc.top=hh;oc.bottom=-hh;place()}
+function apply(){if(!root)return;H.visible=q('#v3H').checked;if(LK)LK.visible=q('#v3G').checked;A.visible=q('#v3A').checked;N.visible=q('#v3N').checked;const L=q('#v3L').checked;labels.forEach(s=>s.visible=L);const I=q('#v3I').checked;mat.shell.transparent=I;mat.shell.opacity=I?.18:1;mat.shell.depthWrite=!I;mat.shell.needsUpdate=true;const P=mat.panel,op=mode!=='iso'&&!I;P.color.setHex(op?0xd3d8d9:I&&mode!=='iso'?0xb9c4c6:0x13a39a);P.transparent=!op;P.opacity=op?1:(mode==='iso'?.2:.22);P.depthWrite=op;P.roughness=op?.5:.6;P.metalness=op?.25:.1;P.needsUpdate=true;edges.forEach(e=>e.visible=mode==='iso');ground.visible=mode!=='iso';if(grid)grid.visible=mode==='iso';auto=q('#v3R').checked}
+['#v3H','#v3A','#v3N','#v3I','#v3L','#v3R','#v3G'].forEach(s=>q(s).addEventListener('change',apply));
+function setMode(m){mode=m;q('#v3iso').setAttribute('aria-pressed',m==='iso');q('#v3ren').setAttribute('aria-pressed',m!=='iso');apply()}
+q('#v3iso').addEventListener('click',()=>setMode('iso'));q('#v3ren').addEventListener('click',()=>setMode('ren'));
+const V={iso:[PI/4,Math.atan(1/Math.SQRT2)],f:[0,.02],s:[PI/2,.02],t:[0,1.55]};
+document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{[az,el]=V[b.dataset.v];place()}));
+const zoom=k=>{zf=Math.max(.35,Math.min(6,zf*k));proj()};
+q('#v3zi').addEventListener('click',()=>zoom(1.25));q('#v3zo').addEventListener('click',()=>zoom(.8));
+const pts=new Map();let p0=0,z0=1;
+const stopAuto=()=>{if(auto){auto=false;q('#v3R').checked=false}};
+cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(x){}pts.set(e.pointerId,[e.clientX,e.clientY]);stopAuto();if(pts.size===2){const[a,b]=[...pts.values()];p0=Math.hypot(a[0]-b[0],a[1]-b[1]);z0=zf}});
+cv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;if(pts.size===1){az-=(e.clientX-p[0])*.008;el=Math.max(-.05,Math.min(1.55,el+(e.clientY-p[1])*.006));place()}pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2&&p0){const[a,b]=[...pts.values()];zf=Math.max(.35,Math.min(6,z0*Math.hypot(a[0]-b[0],a[1]-b[1])/p0));proj()}});
+const up=e=>{pts.delete(e.pointerId);if(pts.size<2)p0=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0012))},{passive:false});
+cv.addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowLeft')az+=.12;else if(k==='ArrowRight')az-=.12;else if(k==='ArrowUp')el=Math.min(1.55,el+.08);else if(k==='ArrowDown')el=Math.max(-.05,el-.08);else if(k==='+')return zoom(1.2);else if(k==='-')return zoom(.83);else return;e.preventDefault();place()});
+const ro=new ResizeObserver(proj);ro.observe(host);
+let vis=true;const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting});io.observe(host);
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=performance.now();
+function tick(now){requestAnimationFrame(tick);const dt=Math.min(.05,(now-last)/1000);last=now;if(!vis||!root)return;if(!red){spin.forEach(s=>s.rotation.y+=dt*9);flows.forEach(f=>upd(f,dt));pulses.forEach(p=>{p.ph=(p.ph+dt*.7)%1;p.p.scale.setScalar(1+p.ph*3);p.p.material.opacity=.45*(1-p.ph)});if(auto){az+=dt*.25;place()}}R.render(S,mode==='iso'?oc:pc)}
+window.V3=build;window.V3id=buildId;
+const go=()=>{build(window.curIndex||0);msg.textContent='Trascinare: ruotare · rotellina o due dita: zoom · tasti freccia nella vista';requestAnimationFrame(tick)};
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go,go);
+}
+}
+</script>
+<script>
+{
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+let dp=null;const b=document.getElementById('inst');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;b.hidden=false});
+b.addEventListener('click',async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;b.hidden=true});
+addEventListener('appinstalled',()=>{b.hidden=true});
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone;if(ios)document.getElementById('iosHint').hidden=false;
+}
+</script>
+</body>
+</html>

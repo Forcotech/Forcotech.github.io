@@ -1,5 +1,5 @@
 // Offline-Cache der Schallschutz-App. Bei jeder inhaltlichen Änderung VERSION erhöhen.
-const VERSION = 'schallschutz-v10';
+const VERSION = 'schallschutz-v11';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'three.min.js',
   'fonts/inter-latin-400-normal.woff2', 'fonts/inter-latin-600-normal.woff2',
   'fonts/inter-tight-latin-600-normal.woff2', 'fonts/inter-tight-latin-700-normal.woff2',

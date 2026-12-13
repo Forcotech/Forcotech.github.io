@@ -651,11 +651,11 @@ section[id],h3[id]{scroll-margin-top:72px}[id^="calc-"]{scroll-margin-top:190px}
  <p class="lead">¿Es suficiente? Una comprobación en segundos – para la consulta, no para el informe pericial.</p>
  <div class="calc" id="calc-ta">
   <a class="cfgx" hidden href="/konfigurator/es/">Pasar al configurador</a>
-  <label>Potencia acústica L<sub>WA</sub> equipo(s) dB(A)<input id="eL" type="number" inputmode="decimal" value="82"></label>
+  <label><span>Potencia acústica L<sub>WA</sub> equipo(s) dB(A)</span><input id="eL" type="number" inputmode="decimal" value="82"></label>
   <label>Distancia al punto receptor (m)<input id="eR" type="number" inputmode="decimal" value="25" min="1"></label>
   <label>Ubicación<select id="eQ"><option value="3">libre en suelo/cubierta</option><option value="6">delante de una pared</option><option value="9">en una esquina</option></select></label>
   <label>Reducción cerramiento/pantalla (dB)<input id="eD" type="number" inputmode="decimal" value="0" min="0"></label>
-  <label>Penalización tonalidad/impulsividad (dB)<select id="eK"><option value="0">keiner</option><option value="3">3 dB</option><option value="6">6 dB</option></select></label>
+  <label>Penalización tonalidad/impulsividad (dB)<select id="eK"><option value="0">ninguna</option><option value="3">3 dB</option><option value="6">6 dB</option></select></label>
   <label>Zona (TA Lärm alemana)<select id="eG"></select></label>
   <div class="res" id="eOut" aria-live="polite"></div>
  </div>
@@ -938,7 +938,7 @@ function estCalc(){
  const lp=L-20*Math.log10(r)-11+q-d+k;
  const n=v=>v.toLocaleString('es-ES',{maximumFractionDigits:1});
  const m=lp-g[2],okN=m<=0,okT=lp<=g[1];
- o2.innerHTML=`<div class="big ${okN?'ok':'bad'}">${n(lp)} dB(A)</div><div>De noche ${g[2]} dB(A): ${okN?'cumplido, reserva '+n(-m)+' dB':'superado en '+n(m)+' dB – reducción adicional necesaria'} · de día ${g[1]} dB(A): ${okT?'eingehalten':'superado'}. Para ser irrelevante junto a otras instalaciones, la contribución debería estar 6 dB por debajo del límite.</div>`;
+ o2.innerHTML=`<div class="big ${okN?'ok':'bad'}">${n(lp)} dB(A)</div><div>De noche ${g[2]} dB(A): ${okN?'cumplido, reserva '+n(-m)+' dB':'superado en '+n(m)+' dB – reducción adicional necesaria'} · de día ${g[1]} dB(A): ${okT?'cumplido':'superado'}. Para ser irrelevante junto a otras instalaciones, la contribución debería estar 6 dB por debajo del límite.</div>`;
 }
 const o2=$('#eOut');
 ['eL','eR','eQ','eD','eK','eG'].forEach(id=>$('#'+id).addEventListener('input',estCalc));estCalc();
@@ -994,7 +994,7 @@ const EX=[
 {id:'ex-b',t:'B · Trane RTWF 135 HSE – exterior',kv:[['Tipo','Bomba de calor de tornillo, intercambiador multitubular, R515B (A1)'],['Equipo','3.160 × 1.350 × 1.935 mm · L<sub>WA</sub> 91 dB(A)'],['Ubicación','exterior, protección contra la intemperie en techo y rejillas, justificación de carga de viento'],['Cerramiento','4.760 × 2.950 × 2.550 mm, 800 mm de distancia de diseño en todo el perímetro'],['Ventilación','1.000 m³/h, aire de admisión mediante 4 tubos HSA3 Ø 200 × 1,0 m, toma de extracción para un ventilador suministrado por terceros'],['Servicio','Paneles frontales desmontables para extraer los haces tubulares']],dev:[68.9,76.4,83.8,86.0,86.2,82.0,71.9],hood:[53.7,53.1,54.1,51.7,51.5,50.8,45.1],D:[15.2,23.3,29.7,34.3,34.7,31.2,26.8],tot:['91,1','60,6','30,5']}];
 const pc=v=>Math.max(0,(v-20)/75*100);
 const n1=v=>v.toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1});
-$('#bx').innerHTML=EX.map(e=>{const mx=Math.max(...e.hood);return `<div><div class="bxh"><h3>${e.t}</h3><button class="go3" data-ex="${e.id}">In 3D ansehen</button></div><dl class="kv">${e.kv.map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join('')}</dl><div class="tot"><b>${e.tot[2]} dB</b><span>Pérdida por inserción (previsión) · ${e.tot[0]} → ${e.tot[1]} dB(A)</span></div>${e.dev.map((v,i)=>`<div class="oc ${e.hood[i]===mx?'hot':''}"><span style="white-space:nowrap">${OB[i]} Hz</span><div class="ob"><i class="g" style="width:${pc(v)}%"></i><i class="h" style="width:${pc(e.hood[i])}%"></i></div><span class="d">−${n1(e.D[i])}</span></div>`).join('')}<div class="leg"><span style="--c:light-dark(#b9c6c8,#3a5154)">L<sub>WA</sub> Equipo</span><span style="--c:var(--acc)">con cerramiento</span><span style="--c:var(--red)">domina después el nivel global</span></div></div>`}).join('');
+$('#bx').innerHTML=EX.map(e=>{const mx=Math.max(...e.hood);return `<div><div class="bxh"><h3>${e.t}</h3><button class="go3" data-ex="${e.id}">Ver en 3D</button></div><dl class="kv">${e.kv.map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join('')}</dl><div class="tot"><b>${e.tot[2]} dB</b><span>Pérdida por inserción (previsión) · ${e.tot[0]} → ${e.tot[1]} dB(A)</span></div>${e.dev.map((v,i)=>`<div class="oc ${e.hood[i]===mx?'hot':''}"><span style="white-space:nowrap">${OB[i]} Hz</span><div class="ob"><i class="g" style="width:${pc(v)}%"></i><i class="h" style="width:${pc(e.hood[i])}%"></i></div><span class="d">−${n1(e.D[i])}</span></div>`).join('')}<div class="leg"><span style="--c:light-dark(#b9c6c8,#3a5154)">L<sub>WA</sub> Equipo</span><span style="--c:var(--acc)">con cerramiento</span><span style="--c:var(--red)">domina después el nivel global</span></div></div>`}).join('');
 $('#learn').innerHTML=[
 ['Al final decide la octava fuerte más baja','En A quedan 56,5 dB(A) a 250 Hz tras el cerramiento – todas las demás octavas están 12 dB o más por debajo. De ahí el paquete de baja frecuencia: la masa en la cámara del panel aumenta la atenuación a 125/250 Hz.'],
 ['Los cerramientos atenúan fácilmente los agudos, con dificultad los graves','1–2 kHz: 34–39 dB. 125 Hz: solo 15–20 dB. El revestimiento interior HSA3 con cámara de 44 mm está sintonizado a 200 Hz (α ≈ 0,99).'],

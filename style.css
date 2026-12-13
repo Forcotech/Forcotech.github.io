@@ -756,3 +756,17 @@ section.ptool .facts div{background:var(--accent-l);border-color:#f3c9ce}
 .sa-list li{font-size:14px;line-height:1.3;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
 .sa-list li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#d32027;margin-right:8px;vertical-align:1px}
 .sapp .pt-shot img{display:block;width:100%;height:auto}
+
+/* Anfrage: Fotos vom Aufstellort (anfrage.js) */
+.qf .qph{display:flex;flex-direction:column;gap:6px}
+.qph-l{font-size:14px;font-weight:600;color:var(--ink)}
+.qph-h{font-size:13px;color:#5b5b5b;line-height:1.45}
+.qf .qph-b,.contact .qf .qph-b{align-self:flex-start;cursor:pointer;position:relative;color:var(--accent);background:#fff}
+.qf .qph-b input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;padding:0;border:0;font-size:0}
+.qph-b:focus-within{outline:3px solid #ffd166;outline-offset:2px}
+.qph-list{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.qph-list:empty{display:none}
+.qph-list li{position:relative;width:86px;height:86px;border-radius:8px;overflow:hidden;border:1px solid #cfcfcf;background:#f3f3f3}
+.qph-list img{width:100%;height:100%;object-fit:cover;display:block}
+.qph-list button{position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:15px;line-height:26px;padding:0;cursor:pointer}
+.qph-list li.busy::after{content:"…";position:absolute;inset:0;display:grid;place-items:center;font-size:22px;color:#555;background:rgba(255,255,255,.6)}

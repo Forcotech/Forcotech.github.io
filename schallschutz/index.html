@@ -109,7 +109,7 @@ nav.nv a:hover,nav.nv a:focus-visible{background:var(--soft)}
 @media(min-width:900px){nav.nv{position:sticky;top:0;z-index:5}}
 </style>
 <nav class="nv" aria-label="Abschnitte"><div class="scroll">
-<a href="#iso3d">3D-Ansicht</a><a href="#beispiel">Praxisbeispiel</a><a href="#typ">Typ im Detail</a><a href="#frequenz">Frequenzen</a><a href="#massnahmen">Maßnahmen</a><a href="#enteisung">Enteisung</a><a href="#koerperschall">Körperschall</a><a href="#kaeltemittel">Kältemittel</a><a href="#hauben">Schallhauben</a><a href="#waende">Schallwände</a><a href="#rk200">Schalldämpfer RK-200</a><a href="#abschaetzung">Abschätzung</a><a href="#checkliste">Checkliste</a>
+<a href="#iso3d">3D-Ansicht</a><a href="#beispiel">Praxisbeispiel</a><a href="#typ">Typ im Detail</a><a href="#frequenz">Frequenzen</a><a href="#massnahmen">Maßnahmen</a><a href="#enteisung">Enteisung</a><a href="#koerperschall">Körperschall</a><a href="#kaeltemittel">Kältemittel</a><a href="#hauben">Schallhauben</a><a href="#montage">Montage</a><a href="#waende">Schallwände</a><a href="#rk200">Schalldämpfer RK-200</a><a href="#abschaetzung">Abschätzung</a><a href="#checkliste">Checkliste</a>
 </div></nav>
 
 <style>
@@ -375,6 +375,88 @@ nav.nv a:hover,nav.nv a:focus-visible{background:var(--soft)}
  <p class="lead">Eine Haube ist gut, wenn sie die nötige Dämmung in den kritischen Oktaven bringt, ohne das Gerät zu ersticken. Die Anlage muss in der Haube genauso effizient laufen wie im Freien.</p>
  <ol class="steps" id="steps"></ol>
  <div class="rules" id="rules"></div>
+ <style>
+ #mvSvg{width:100%;height:auto;display:block;background:var(--panel);border-radius:14px;margin-top:14px}
+ #mvSvg text{font:600 14px Inter,sans-serif;fill:var(--dst)}
+ #mvSvg .tt{font-size:16px;fill:var(--ink)}
+ #mvSvg .ok{fill:#1e8a4c}#mvSvg .no{fill:var(--red)}#mvSvg .ac{fill:var(--acc)}
+ #mvSvg .pr{fill:light-dark(#c3ccce,#4b5a5d);stroke:var(--dst);stroke-width:1.2}
+ #mvSvg .pn{fill:var(--kf);stroke:var(--acc);stroke-width:1;opacity:.75}
+ #mvSvg .dm{stroke:var(--ink);stroke-width:1.4;fill:none}
+ .mvl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0 28px;margin-top:14px}
+ .mvl div{padding:12px 0;border-top:3px solid var(--acc)}
+ .mvl b{display:block;font-family:"Inter Tight",sans-serif;font-size:18px;margin-bottom:4px}
+ </style>
+ <h3 style="margin-top:36px;font-size:24px" id="montage">Bauseitige Voraussetzungen für die Montage</h3>
+ <p>Damit die Haube aus Aluprofilen und Paneelen ohne Anpassungen auf der Baustelle montiert werden kann, müssen Verrohrung, Elektrotrassen und Aufstandsfläche vorab stimmen. Diese Punkte gehören in jedes Angebot und in die Abstimmung mit dem Anlagenbauer.</p>
+ <svg id="mvSvg" viewBox="0 0 960 520" role="img" aria-label="Skizze: Rohre mindestens 150 mm über Boden, Elektrotrassen nicht im Profilbereich, ebene Aufstandsfläche mindestens 100 mm dick mit M8-Bodenankern">
+  <defs>
+   <pattern id="beton" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" style="fill:light-dark(#dfe3e4,#2b3436)"/><line x1="0" y1="0" x2="0" y2="10" style="stroke:light-dark(#aab3b5,#4d5a5c);stroke-width:2"/></pattern>
+   <marker id="dmA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" style="fill:var(--ink)"/></marker>
+  </defs>
+  <text class="tt" x="30" y="34">Ansicht Haubenwand mit Rohr- und Trassendurchführung</text>
+  <!-- Aufstandsfläche -->
+  <rect x="40" y="400" width="560" height="44" style="fill:url(#beton);stroke:var(--dst)"/>
+  <!-- Paneele -->
+  <rect class="pn" x="86" y="104" width="229" height="282"/><rect class="pn" x="331" y="104" width="229" height="282"/>
+  <!-- Profile -->
+  <rect class="pr" x="70" y="90" width="506" height="14"/>
+  <rect class="pr" x="70" y="386" width="506" height="14"/>
+  <rect class="pr" x="70" y="90" width="16" height="310"/><rect class="pr" x="315" y="90" width="16" height="310"/><rect class="pr" x="560" y="90" width="16" height="310"/>
+  <text x="323" y="80" text-anchor="middle">Aluprofile 45 × 45 mm</text>
+  <!-- Anker -->
+  <g style="stroke:var(--red);stroke-width:3">
+   <line x1="100" y1="388" x2="100" y2="430"/><line x1="230" y1="388" x2="230" y2="430"/><line x1="323" y1="388" x2="323" y2="430"/><line x1="440" y1="388" x2="440" y2="430"/><line x1="545" y1="388" x2="545" y2="430"/>
+  </g>
+  <text class="no" x="40" y="474">M8-Bodenanker im Bodenprofil</text>
+  <text x="40" y="500">Aufstandsfläche eben, Beton ≥ 100 mm, mindestens im Grundmaß der Profile</text>
+  <!-- Rohre -->
+  <circle cx="420" cy="331" r="28" style="fill:none;stroke:var(--ink);stroke-width:3"/><circle cx="420" cy="331" r="22" style="fill:#2d3436"/>
+  <circle cx="490" cy="331" r="28" style="fill:none;stroke:var(--ink);stroke-width:3"/><circle cx="490" cy="331" r="22" style="fill:#2d3436"/>
+  <text x="455" y="282" text-anchor="middle">Rohre mit Manschette</text>
+  <text x="455" y="300" text-anchor="middle">im Paneelfeld</text>
+  <line class="dm" x1="532" y1="353" x2="532" y2="400" marker-start="url(#dmA)" marker-end="url(#dmA)"/>
+  <line class="dm" x1="490" y1="353" x2="540" y2="353" style="stroke-dasharray:3 3"/>
+  <text class="ok" x="612" y="372">≥ 150 mm</text>
+  <line class="dm" x1="540" y1="370" x2="606" y2="368" style="stroke-width:1"/>
+  <!-- Trasse falsch -->
+  <rect x="120" y="374" width="62" height="26" style="fill:#e8a33a;stroke:#9a5b00;opacity:.9"/>
+  <path d="M112 366L190 408M190 366L112 408" style="stroke:var(--red);stroke-width:5"/>
+  <text class="no" x="94" y="150">✗ Trasse am Boden im</text>
+  <text class="no" x="94" y="168">Profilbereich</text>
+  <line x1="150" y1="176" x2="150" y2="362" style="stroke:var(--red);stroke-width:1.2;stroke-dasharray:4 3"/>
+  <!-- Trasse richtig -->
+  <rect x="215" y="320" width="62" height="22" style="fill:#e8a33a;stroke:#9a5b00"/>
+  <text class="ok" x="196" y="236">✓ Trasse ≥ 150 mm</text>
+  <text class="ok" x="196" y="254">über Boden, im</text>
+  <text class="ok" x="196" y="272">Paneelfeld, nicht</text>
+  <text class="ok" x="196" y="290">an Pfosten</text>
+  <!-- Detail Fußpunkt -->
+  <text class="tt" x="650" y="34">Detail Fußpunkt (Schnitt)</text>
+  <rect x="650" y="250" width="290" height="110" style="fill:url(#beton);stroke:var(--dst)"/>
+  <rect class="pr" x="760" y="160" width="60" height="60"/>
+  <rect class="pr" x="760" y="220" width="60" height="30"/>
+  <path d="M760 160V250" style="stroke:var(--dst)"/>
+  <rect class="pn" x="820" y="80" width="12" height="140"/>
+  <line x1="790" y1="214" x2="790" y2="330" style="stroke:var(--red);stroke-width:5"/>
+  <rect x="778" y="210" width="24" height="9" style="fill:var(--red)"/>
+  <text class="no" x="650" y="150">M8-Bodenanker</text>
+  <line x1="700" y1="156" x2="784" y2="212" style="stroke:var(--red);stroke-width:1.2"/>
+  <text x="650" y="100">Bodenprofil</text><line x1="700" y1="106" x2="764" y2="172" style="stroke:var(--dst);stroke-width:1.2"/>
+  <text x="838" y="100">Paneel</text>
+  <line class="dm" x1="930" y1="250" x2="930" y2="360" marker-start="url(#dmA)" marker-end="url(#dmA)"/>
+  <text class="ok" x="900" y="390" text-anchor="middle">≥ 100 mm</text>
+  <text x="650" y="420">eben – Unebenheiten bauseits ausgleichen</text>
+  <text x="650" y="444">Beton, Fundamentbalken oder Platte –</text>
+  <text x="650" y="466">mindestens unter allen Profilen</text>
+ </svg>
+ <div class="mvl">
+  <div><b>Rohre ≥ 150 mm über Boden</b>Die Verrohrung muss überall, wo sie die Haubenwand kreuzt, mindestens 150 mm Abstand zur Aufstandsfläche haben. Nur so läuft das Bodenprofil ungestört unter den Rohren durch. Durchführung im Paneelfeld mit Manschette, nie durch einen Pfosten.</div>
+  <div><b>Elektrotrassen nicht im Profilbereich</b>Kabelwege dürfen weder auf dem Boden unter dem Bodenprofil noch an Pfosten oder Rahmenprofilen liegen. Zulässig: ebenfalls ≥ 150 mm über Boden durch ein Paneelfeld oder von oben.</div>
+  <div><b>Ebene Aufstandsfläche ≥ 100 mm</b>Die Haube steht auf einer ebenen, tragfähigen Fläche aus Beton, mindestens 100 mm dick und mindestens im Grundmaß der Profile – als Platte oder als umlaufender Fundamentbalken.</div>
+  <div><b>Befestigung mit M8-Bodenankern</b>Das Bodenprofil wird mit M8-Bodenankern befestigt. Die Mindestdicke von 100 mm stellt die Setztiefe und den Randabstand der Anker sicher; Anzahl und Abstand ergeben sich aus der Windlast.</div>
+ </div>
+ <p class="mini" style="margin-top:8px">Skizze schematisch, nicht maßstäblich. Abweichungen (Gefälle, Bitumendach, Stahlrahmen) vorab abstimmen – dann z. B. mit Ausgleichsrahmen oder Ballast statt Anker.</p>
 </div></section>
 
 <style>
@@ -759,6 +841,9 @@ const CK=[
 ['Kältemittel','R290, A2L, CO₂ – Schutzbereiche und Lüftung'],
 ['Betriebsart','Heizen, Kühlen oder beides; Abtauung; Nachtbetrieb'],
 ['Entwässerung','Abtauwasser, Kondensat, Ablauf, Begleitheizung – wer liefert?'],
+['Rohrführung ≥ 150 mm über Boden','an allen Durchführungen durch die Haubenwand, im Paneelfeld, nicht an Pfosten'],
+['Elektrotrassen außerhalb der Profile','nicht am Boden unter dem Bodenprofil, nicht an Pfosten – ≥ 150 mm über Boden oder von oben'],
+['Aufstandsfläche','eben, Beton ≥ 100 mm, mindestens im Grundmaß der Profile, für M8-Bodenanker'],
 ['Körperschall','vorhandene Lagerung, Rohranschlüsse, sensible Räume darunter'],
 ['Wind, Schnee, Brandschutz','Standort, Höhe, Materialanforderungen am Gebäude'],
 ['Montage','Zufahrt, Kran, Zeitfenster, Betrieb während der Montage'],

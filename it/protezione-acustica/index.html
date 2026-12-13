@@ -86,11 +86,12 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scr
 .src b{color:#ffb0a8;font-weight:600}
 .src span{display:block;font-size:14px;color:#c9d1d2}
 </style>
-<div class="fbar"><div class="w"><a href="/it/"><img src="/img/forcotech-logo.png" width="415" height="231" alt="ForCoTech – Stop Noise · Enjoy Silence · Improve Efficiency – Engineered with Absora Technology"></a><nav class="lsw" aria-label="Sprache / Language"><a href="/schallschutz/" lang="de">DE</a><a href="/en/noise-control/" lang="en">EN</a><a href="/fr/protection-acoustique/" lang="fr">FR</a><a href="/it/protezione-acustica/" lang="it" aria-current="page">IT</a><a href="/es/proteccion-acustica/" lang="es">ES</a></nav><span><button id="inst" hidden>Installa l’app</button> <a href="/it/">forcotech.com</a></span></div></div>
+<div class="fbar"><div class="w"><a href="/it/"><img src="/img/forcotech-logo.png" width="415" height="231" alt="ForCoTech – Stop Noise · Enjoy Silence · Improve Efficiency – Engineered with Absora Technology"></a><span><button id="inst" data-inst>Scarica l’app</button> <a href="/it/">forcotech.com</a></span></div></div>
 <header class="hero">
  <div class="w">
   <div class="top"><h1>Protezione acustica degli impianti tecnici</h1><div class="by">ForCoTech – un prodotto di ABSORA GmbH</div></div>
   <p>Dove scorre l’aria, dove nasce il rumore e come progettare cabine e barriere – per ogni tipo di impianto. Scegliere un tipo, attivare o disattivare i livelli.</p>
+  <p class="dlr"><button type="button" class="dlb" data-inst>⤓ Scarica l’app</button><span>Gratuita e senza registrazione. Installabile su smartphone, tablet e PC, poi utilizzabile anche offline.</span></p>
   <div class="tabs" id="tabs" role="tablist"></div>
   <div class="stage">
    <div class="pan">
@@ -673,7 +674,7 @@ section[id],h3[id]{scroll-margin-top:72px}[id^="calc-"]{scroll-margin-top:190px}
 .bt button{min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid #d32027;background:#d32027;color:#fff;font-weight:600;cursor:pointer}
 .bt button.s{background:transparent;color:var(--ink)}
 .bt button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-footer{background:var(--band);color:#cfe6e4;padding:28px 0;font-size:14px}footer a{color:#fff}.fbar #inst{min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:#d32027;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}#inst:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+footer{background:var(--band);color:#cfe6e4;padding:28px 0;font-size:14px}footer a{color:#fff}.fbar #inst{min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:#d32027;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}#inst:focus-visible,.dlb:focus-visible{outline:3px solid #ffd166;outline-offset:2px}.dlr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:4px 0 18px}.dlr span{font-size:14px;opacity:.85}.dlb{min-height:48px;padding:10px 22px;border-radius:10px;border:0;background:#d32027;color:#fff;font:700 16px Inter,sans-serif;cursor:pointer}.dlb:hover,.fbar #inst:hover{background:#b01a20}#instD{max-width:min(560px,calc(100vw - 32px));border:0;border-radius:14px;padding:22px 24px;color:#132224;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.35)}#instD::backdrop{background:rgba(10,20,22,.55)}#instD h2{margin:0 0 6px;font-size:21px}#instD p{margin:0 0 12px;font-size:15px;color:#4f6265}#instD ul{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:8px}#instD li{padding:10px 12px;border:1px solid #d5e1e2;border-radius:10px;font-size:14.5px;line-height:1.45}#instD li.me{border-color:#d32027;background:#fdf2f2}#instD li b{display:block}#instD button{min-height:44px;padding:8px 18px;border-radius:9px;border:0;background:#132224;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
 </style>
 <section id="checkliste"><div class="w">
  <h2>Cosa ci serve prima della progettazione</h2>
@@ -1380,14 +1381,27 @@ const go=()=>{build(window.curIndex||0);msg.textContent='Trascinare: ruotare · 
  document.addEventListener('click',e=>{if(qk.open&&!qk.contains(e.target))qk.open=false});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&qk.open){qk.open=false;qk.querySelector('summary').focus()}});}
 </script>
+<dialog id="instD" aria-labelledby="instT"><h2 id="instT">Scarica l’app</h2><p>L’app si installa direttamente dal browser – senza app store, gratis e senza registrazione. Poi si avvia come una normale app e funziona anche offline.</p><ul>
+<li data-p="ios"><b>iPhone e iPad (Safari)</b>Toccate «Condividi» in basso, poi «Aggiungi alla schermata Home» e «Aggiungi».</li>
+<li data-p="and"><b>Android (Chrome)</b>Aprite il menu ⋮ in alto a destra, poi «Installa app» o «Aggiungi a schermata Home».</li>
+<li data-p="pc"><b>Windows e Mac (Chrome, Edge)</b>Fate clic sull’icona «Installa app» a destra della barra degli indirizzi o scegliete «Installa app» nel menu.</li>
+<li data-p="mac"><b>Mac (Safari)</b>Nel menu «File» fate clic su «Aggiungi al Dock».</li>
+<li data-p="ff"><b>Firefox</b>Firefox non installa app web. Salvate la pagina nei preferiti o usate Chrome, Edge o Safari per installarla.</li>
+</ul><button type="button">Chiudi</button></dialog>
 <script>
 {
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-let dp=null;const b=document.getElementById('inst');
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;b.hidden=false});
-b.addEventListener('click',async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;b.hidden=true});
-addEventListener('appinstalled',()=>{b.hidden=true});
-const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone;if(ios)document.getElementById('iosHint').hidden=false;
+let dp=null;const B=[...document.querySelectorAll('[data-inst]')],D=document.getElementById('instD');
+const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const hide=()=>B.forEach(x=>{(x.closest('.dlr')||x).hidden=true});if(sa)hide();
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+const ua=navigator.userAgent,pf=/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&navigator.maxTouchPoints>1)?'ios':/android/i.test(ua)?'and':/firefox/i.test(ua)?'ff':/safari/i.test(ua)&&!/chrome|chromium|edg/i.test(ua)?'mac':'pc';
+const show=()=>{D.querySelectorAll('li').forEach(l=>l.classList.toggle('me',l.dataset.p===pf));const me=D.querySelector('li.me');if(me)me.parentNode.prepend(me);if(D.showModal)D.showModal();else D.setAttribute('open','')};
+B.forEach(x=>x.addEventListener('click',async()=>{if(dp){dp.prompt();const r=await dp.userChoice;dp=null;if(r&&r.outcome==='accepted')hide();return}show()}));
+D.querySelector('button').addEventListener('click',()=>D.close?D.close():D.removeAttribute('open'));
+addEventListener('appinstalled',hide);
+if(location.hash==='#app-installieren'&&!sa)setTimeout(()=>{if(dp){B[0].scrollIntoView()}show()},600);
+const ios=pf==='ios'&&!navigator.standalone;if(ios)document.getElementById('iosHint').hidden=false;
 }
 </script>
 </body>

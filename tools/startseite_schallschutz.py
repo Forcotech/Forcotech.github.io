@@ -19,6 +19,8 @@ START, END = "<!-- SCHALLSCHUTZAPP:START -->", "<!-- SCHALLSCHUTZAPP:END -->"
 URL = {"de": "/schallschutz/", "en": "/en/noise-control/", "fr": "/fr/protection-acoustique/",
        "it": "/it/protezione-acustica/", "es": "/es/proteccion-acustica/"}
 
+DL = {"de": "App herunterladen", "en": "Download the app", "fr": "Télécharger l’application", "it": "Scarica l’app", "es": "Descargar la app"}
+
 # kicker, h2, Einleitung, [Inhalte], Knopf 1, Knopf 2, Hinweis, Bildbeschreibung
 T = {
     "de": (
@@ -109,7 +111,7 @@ def block(lang):
             f'    <div class="pt-head">\n      <div>\n        <span class="kicker">{kick}</span>\n        <h2>{h2}</h2>\n'
             f'        <p class="sub">{sub}</p>\n'
             f'        <ul class="sa-list">{li}</ul>\n'
-            f'        <div class="btns"><a class="btn" href="{u}">{b1}</a> <a class="btn ghost" href="{u}#stroemung">{b2}</a></div>\n'
+            f'        <div class="btns"><a class="btn" href="{u}">{b1}</a> <a class="btn ghost" href="{u}#app-installieren">⤓ {DL[lang]}</a> <a class="btn ghost" href="{u}#stroemung">{b2}</a></div>\n'
             f'      </div>\n'
             f'      <a class="pt-shot" href="{u}" tabindex="-1" aria-hidden="true"><img src="/img/schallschutz-app/app-3d-{lang}.webp" '
             f'width="1200" height="917" alt="{alt}" loading="lazy"></a>\n    </div>\n'

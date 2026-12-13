@@ -86,11 +86,12 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scr
 .src b{color:#ffb0a8;font-weight:600}
 .src span{display:block;font-size:14px;color:#c9d1d2}
 </style>
-<div class="fbar"><div class="w"><a href="/en/"><img src="/img/forcotech-logo.png" width="415" height="231" alt="ForCoTech – Stop Noise · Enjoy Silence · Improve Efficiency – Engineered with Absora Technology"></a><nav class="lsw" aria-label="Sprache / Language"><a href="/schallschutz/" lang="de">DE</a><a href="/en/noise-control/" lang="en" aria-current="page">EN</a><a href="/fr/protection-acoustique/" lang="fr">FR</a><a href="/it/protezione-acustica/" lang="it">IT</a><a href="/es/proteccion-acustica/" lang="es">ES</a></nav><span><button id="inst" hidden>Install app</button> <a href="/en/">forcotech.com</a></span></div></div>
+<div class="fbar"><div class="w"><a href="/en/"><img src="/img/forcotech-logo.png" width="415" height="231" alt="ForCoTech – Stop Noise · Enjoy Silence · Improve Efficiency – Engineered with Absora Technology"></a><span><button id="inst" data-inst>Download the app</button> <a href="/en/">forcotech.com</a></span></div></div>
 <header class="hero">
  <div class="w">
   <div class="top"><h1>Noise control for HVAC equipment</h1><div class="by">ForCoTech – a product of ABSORA GmbH</div></div>
   <p>Where air flows, where noise is generated and how enclosures and barriers are designed – for every type of unit. Choose a type, switch layers on and off.</p>
+  <p class="dlr"><button type="button" class="dlb" data-inst>⤓ Download the app</button><span>Free and without sign-up. Installable on smartphone, tablet and PC, then also works offline.</span></p>
   <div class="tabs" id="tabs" role="tablist"></div>
   <div class="stage">
    <div class="pan">
@@ -673,7 +674,7 @@ section[id],h3[id]{scroll-margin-top:72px}[id^="calc-"]{scroll-margin-top:190px}
 .bt button{min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid #d32027;background:#d32027;color:#fff;font-weight:600;cursor:pointer}
 .bt button.s{background:transparent;color:var(--ink)}
 .bt button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-footer{background:var(--band);color:#cfe6e4;padding:28px 0;font-size:14px}footer a{color:#fff}.fbar #inst{min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:#d32027;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}#inst:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+footer{background:var(--band);color:#cfe6e4;padding:28px 0;font-size:14px}footer a{color:#fff}.fbar #inst{min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:#d32027;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}#inst:focus-visible,.dlb:focus-visible{outline:3px solid #ffd166;outline-offset:2px}.dlr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:4px 0 18px}.dlr span{font-size:14px;opacity:.85}.dlb{min-height:48px;padding:10px 22px;border-radius:10px;border:0;background:#d32027;color:#fff;font:700 16px Inter,sans-serif;cursor:pointer}.dlb:hover,.fbar #inst:hover{background:#b01a20}#instD{max-width:min(560px,calc(100vw - 32px));border:0;border-radius:14px;padding:22px 24px;color:#132224;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.35)}#instD::backdrop{background:rgba(10,20,22,.55)}#instD h2{margin:0 0 6px;font-size:21px}#instD p{margin:0 0 12px;font-size:15px;color:#4f6265}#instD ul{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:8px}#instD li{padding:10px 12px;border:1px solid #d5e1e2;border-radius:10px;font-size:14.5px;line-height:1.45}#instD li.me{border-color:#d32027;background:#fdf2f2}#instD li b{display:block}#instD button{min-height:44px;padding:8px 18px;border-radius:9px;border:0;background:#132224;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
 </style>
 <section id="checkliste"><div class="w">
  <h2>What we need before the design</h2>
@@ -1380,14 +1381,27 @@ const go=()=>{build(window.curIndex||0);msg.textContent='Drag: rotate · mouse w
  document.addEventListener('click',e=>{if(qk.open&&!qk.contains(e.target))qk.open=false});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&qk.open){qk.open=false;qk.querySelector('summary').focus()}});}
 </script>
+<dialog id="instD" aria-labelledby="instT"><h2 id="instT">Download the app</h2><p>The app is installed directly from the browser – no app store, free and without sign-up. It then starts like a normal app and also works offline.</p><ul>
+<li data-p="ios"><b>iPhone and iPad (Safari)</b>Tap “Share” at the bottom, then “Add to Home Screen” and “Add”.</li>
+<li data-p="and"><b>Android (Chrome)</b>Open the menu ⋮ at the top right, then “Install app” or “Add to Home screen”.</li>
+<li data-p="pc"><b>Windows and Mac (Chrome, Edge)</b>Click the “Install app” icon on the right of the address bar or choose “Install app” in the menu.</li>
+<li data-p="mac"><b>Mac (Safari)</b>In the “File” menu, click “Add to Dock”.</li>
+<li data-p="ff"><b>Firefox</b>Firefox does not install web apps. Bookmark the page or use Chrome, Edge or Safari to install it.</li>
+</ul><button type="button">Close</button></dialog>
 <script>
 {
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-let dp=null;const b=document.getElementById('inst');
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;b.hidden=false});
-b.addEventListener('click',async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;b.hidden=true});
-addEventListener('appinstalled',()=>{b.hidden=true});
-const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone;if(ios)document.getElementById('iosHint').hidden=false;
+let dp=null;const B=[...document.querySelectorAll('[data-inst]')],D=document.getElementById('instD');
+const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const hide=()=>B.forEach(x=>{(x.closest('.dlr')||x).hidden=true});if(sa)hide();
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+const ua=navigator.userAgent,pf=/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&navigator.maxTouchPoints>1)?'ios':/android/i.test(ua)?'and':/firefox/i.test(ua)?'ff':/safari/i.test(ua)&&!/chrome|chromium|edg/i.test(ua)?'mac':'pc';
+const show=()=>{D.querySelectorAll('li').forEach(l=>l.classList.toggle('me',l.dataset.p===pf));const me=D.querySelector('li.me');if(me)me.parentNode.prepend(me);if(D.showModal)D.showModal();else D.setAttribute('open','')};
+B.forEach(x=>x.addEventListener('click',async()=>{if(dp){dp.prompt();const r=await dp.userChoice;dp=null;if(r&&r.outcome==='accepted')hide();return}show()}));
+D.querySelector('button').addEventListener('click',()=>D.close?D.close():D.removeAttribute('open'));
+addEventListener('appinstalled',hide);
+if(location.hash==='#app-installieren'&&!sa)setTimeout(()=>{if(dp){B[0].scrollIntoView()}show()},600);
+const ios=pf==='ios'&&!navigator.standalone;if(ios)document.getElementById('iosHint').hidden=false;
 }
 </script>
 </body>

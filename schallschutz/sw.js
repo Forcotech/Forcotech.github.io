@@ -1,5 +1,5 @@
 // Offline-Cache der Schallschutz-App. Bei jeder inhaltlichen Änderung VERSION erhöhen.
-const VERSION = 'schallschutz-v5';
+const VERSION = 'schallschutz-v6';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'three.min.js',
   'fonts/inter-latin-400-normal.woff2', 'fonts/inter-latin-600-normal.woff2',
   'fonts/inter-tight-latin-600-normal.woff2', 'fonts/inter-tight-latin-700-normal.woff2',
@@ -8,8 +8,9 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('schallschutz-v') && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
+// Nur eigene Caches löschen – die Sprachfassungen teilen sich den Ursprung.
 // Netz zuerst (immer aktuell), offline aus dem Cache
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;

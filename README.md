@@ -49,6 +49,7 @@ Darunter die Animation zur Lufttrennung (#lufttrennung-video): `img/schallhaube-
 (1280 × 720, 36 s, mit illustrativem Ventilatorgeräusch, startet erst auf Klick) mit Poster `.webp`.
 Darunter die Strömungssimulation (#stroemung-video): `img/schallhaube-aufbau/stroemung-lufttrennung-<de|en|fr>.mp4`
 (1280 × 720, 46 s, ohne Ton, 2D-Simulation mit angenommenen Werten, als Schätzung gekennzeichnet) mit Poster `.webp`.
+Darunter das drehbare 3D-Modell (#modell-3d): `3d/schallhaube-luftfuehrung.html` (eigenständige Seite, ca. 2 MB, three.js eingebettet, keine externen Dienste, noindex; Sprache DE/EN/FR/IT/ES aus der einbettenden Seite), wird erst auf Klick als iframe geladen, Vorschaubild `img/schallhaube-aufbau/modell-3d-luftfuehrung.webp`. Anonymisiertes Beispiel (Kaltwassersatz mit 12 bzw. 8 Ventilatoren, Zuluft unten seitlich, Abluft nur über das Dach).
 
 ## Produktseite H-Serie
 

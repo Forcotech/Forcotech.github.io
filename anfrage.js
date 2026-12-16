@@ -1,12 +1,15 @@
 /* © Silent Engineering di Romolo Vicari – ForCoTech. Anfrageformular der Startseite (DE/EN/FR/IT/ES).
-   Versand über FormSubmit (gleicher Zugang wie der Konfigurator) an info@forcotech.com.
+   Versand an info@forcotech.com – über FormSubmit oder den EU-Empfänger form.forcotech.com (Schalter EU_AKTIV).
    Klappt der Versand nicht, wird der Text zum Kopieren bzw. als E-Mail angeboten. */
 (function () {
   var f = document.getElementById('qf');
   if (!f) return;
-  var END = 'https://formsubmit.co/ajax/3793e685b5eeab6c70c5141d3ca8d77e', MAIL = 'info@forcotech.com';
+  // Empfänger: EU_AKTIV = true, sobald tools/formular-empfaenger/anfrage.php auf form.forcotech.com läuft
+  // (Anleitung dort). Bis dahin FormSubmit. Beim Umschalten auch Datenschutz-Texte anpassen (README des Empfängers).
+  var EU_AKTIV = false;
+  var END = EU_AKTIV ? 'https://form.forcotech.com/anfrage.php' : 'https://formsubmit.co/ajax/3793e685b5eeab6c70c5141d3ca8d77e', MAIL = 'info@forcotech.com';
   var T = {
-    de: { photos: 'Fotos', max: 'Höchstens 6 Fotos.', remove: 'Foto entfernen', toobig: 'Datenblatt und Fotos zusammen sind zu groß (max. 10 MB). Bitte weniger Fotos oder ein kleineres Datenblatt wählen.', attachph: ' Die Fotos bitte an die E-Mail anhängen.',
+    de: { typreq: 'Bitte den Anlagentyp wählen.', photos: 'Fotos', max: 'Höchstens 6 Fotos.', remove: 'Foto entfernen', toobig: 'Datenblatt und Fotos zusammen sind zu groß (max. 10 MB). Bitte weniger Fotos oder ein kleineres Datenblatt wählen.', attachph: ' Die Fotos bitte an die E-Mail anhängen.',
       consent: 'Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.', req: 'Bitte Name und eine gültige E-Mail-Adresse angeben.',
       big: 'Die Datei ist zu groß (max. 10 MB). Bitte eine kleinere Datei wählen oder nach dem Absenden per E-Mail schicken.',
       type: 'Bitte ein PDF oder ein Bild wählen.', sending: 'Wird gesendet …', send: 'Anfrage senden',
@@ -14,7 +17,7 @@
       attach: ' Die Datei bitte an die E-Mail anhängen.', copied: 'Kopiert – jetzt in eine E-Mail einfügen.', subj: 'Anfrage Startseite – ',
       none: 'nicht beigefügt',
       k: { typ: 'Anlagentyp', name: 'Name', company: 'Firma', email: 'E-Mail', phone: 'Telefon', place: 'Projektort', unit: 'Anlage (Hersteller / Modell)', count: 'Anzahl Geräte', msg: 'Nachricht', file: 'Datenblatt' } },
-    en: { photos: 'Photos', max: 'At most 6 photos.', remove: 'Remove photo', toobig: 'Data sheet and photos together are too large (max. 10 MB). Please choose fewer photos or a smaller data sheet.', attachph: ' Please attach the photos to the e-mail.',
+    en: { typreq: 'Please select the equipment type.', photos: 'Photos', max: 'At most 6 photos.', remove: 'Remove photo', toobig: 'Data sheet and photos together are too large (max. 10 MB). Please choose fewer photos or a smaller data sheet.', attachph: ' Please attach the photos to the e-mail.',
       consent: 'Please agree to the processing of your details.', req: 'Please enter your name and a valid e-mail address.',
       big: 'The file is too large (max. 10 MB). Please choose a smaller file or send it by e-mail after submitting.',
       type: 'Please choose a PDF or an image.', sending: 'Sending …', send: 'Send enquiry',
@@ -22,7 +25,7 @@
       attach: ' Please attach the file to the e-mail.', copied: 'Copied – now paste it into an e-mail.', subj: 'Enquiry homepage – ',
       none: 'not attached',
       k: { typ: 'Equipment type', name: 'Name', company: 'Company', email: 'E-mail', phone: 'Phone', place: 'Project location', unit: 'Unit (manufacturer / model)', count: 'Number of units', msg: 'Message', file: 'Data sheet' } },
-    fr: { photos: 'Photos', max: '6 photos au maximum.', remove: 'Supprimer la photo', toobig: 'La fiche technique et les photos sont trop volumineuses ensemble (max. 10 Mo). Choisissez moins de photos ou une fiche plus petite.', attachph: ' Merci de joindre les photos à l’e-mail.',
+    fr: { typreq: 'Veuillez choisir le type d’installation.', photos: 'Photos', max: '6 photos au maximum.', remove: 'Supprimer la photo', toobig: 'La fiche technique et les photos sont trop volumineuses ensemble (max. 10 Mo). Choisissez moins de photos ou une fiche plus petite.', attachph: ' Merci de joindre les photos à l’e-mail.',
       consent: 'Veuillez accepter le traitement de vos données.', req: 'Veuillez indiquer votre nom et une adresse e-mail valide.',
       big: 'Le fichier est trop volumineux (max. 10 Mo). Choisissez un fichier plus petit ou envoyez-le par e-mail après l’envoi.',
       type: 'Veuillez choisir un PDF ou une image.', sending: 'Envoi en cours …', send: 'Envoyer la demande',
@@ -30,7 +33,7 @@
       attach: ' Merci de joindre le fichier à l’e-mail.', copied: 'Copié – collez-le maintenant dans un e-mail.', subj: 'Demande page d’accueil – ',
       none: 'non joint',
       k: { typ: 'Type d’installation', name: 'Nom', company: 'Société', email: 'E-mail', phone: 'Téléphone', place: 'Lieu du projet', unit: 'Appareil (fabricant / modèle)', count: 'Nombre d’appareils', msg: 'Message', file: 'Fiche technique' } },
-    it: { photos: 'Foto', max: 'Al massimo 6 foto.', remove: 'Rimuovi foto', toobig: 'Scheda tecnica e foto insieme sono troppo grandi (max. 10 MB). Scegliete meno foto o una scheda più piccola.', attachph: ' Allegate le foto all’e-mail.',
+    it: { typreq: 'Selezionate il tipo di impianto.', photos: 'Foto', max: 'Al massimo 6 foto.', remove: 'Rimuovi foto', toobig: 'Scheda tecnica e foto insieme sono troppo grandi (max. 10 MB). Scegliete meno foto o una scheda più piccola.', attachph: ' Allegate le foto all’e-mail.',
       consent: 'Acconsentite al trattamento dei vostri dati.', req: 'Indicate il vostro nome e un indirizzo e-mail valido.',
       big: 'Il file è troppo grande (max. 10 MB). Scegliete un file più piccolo o inviatelo per e-mail dopo l’invio.',
       type: 'Scegliete un PDF o un’immagine.', sending: 'Invio in corso …', send: 'Invia richiesta',
@@ -38,7 +41,7 @@
       attach: ' Allegate il file all’e-mail.', copied: 'Copiato – ora incollatelo in un’e-mail.', subj: '[IT] Richiesta sito – ',
       none: 'non allegato',
       k: { typ: 'Tipo di impianto', name: 'Nome', company: 'Azienda', email: 'E-mail', phone: 'Telefono', place: 'Luogo del progetto', unit: 'Apparecchio (costruttore / modello)', count: 'Numero di apparecchi', msg: 'Messaggio', file: 'Scheda tecnica' } },
-    es: { photos: 'Fotos', max: 'Como máximo 6 fotos.', remove: 'Quitar foto', toobig: 'La ficha técnica y las fotos juntas son demasiado grandes (máx. 10 MB). Elija menos fotos o una ficha más pequeña.', attachph: ' Adjunte las fotos al correo.',
+    es: { typreq: 'Seleccione el tipo de equipo.', photos: 'Fotos', max: 'Como máximo 6 fotos.', remove: 'Quitar foto', toobig: 'La ficha técnica y las fotos juntas son demasiado grandes (máx. 10 MB). Elija menos fotos o una ficha más pequeña.', attachph: ' Adjunte las fotos al correo.',
       consent: 'Acepte el tratamiento de sus datos.', req: 'Indique su nombre y una dirección de correo válida.',
       big: 'El archivo es demasiado grande (máx. 10 MB). Elija un archivo más pequeño o envíelo por correo después de enviar.',
       type: 'Elija un PDF o una imagen.', sending: 'Enviando …', send: 'Enviar solicitud',
@@ -98,6 +101,7 @@
     ['name', 'company', 'email', 'phone', 'place', 'unit', 'count', 'msg'].forEach(function (k) { v[k] = ($('q_' + k).value || '').trim(); });
     var ts = $('q_typ'); v.typ = ts && ts.value ? ts.options[ts.selectedIndex].text : '';
     if (!v.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) return show(L.req);
+    if (!v.typ || !ts.value) return show(L.typreq);
     if (!$('qConsent').checked) return show(L.consent);
     var fl = $('q_file').files && $('q_file').files[0] ? $('q_file').files[0] : null;
     if (fl && fl.size > 10 * 1024 * 1024) return show(L.big);

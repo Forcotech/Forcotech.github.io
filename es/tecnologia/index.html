@@ -348,7 +348,7 @@
   <div class="wrap">
     <div class="contact has-form">
       <div>
-        <div class="intro"><h2>Solicite un proyecto</h2><p>El equipo, la cantidad y la ubicación bastan para empezar – con la ficha técnica comprobamos directamente dimensiones, caudal de aire y potencia acústica. En proyectos complejos recibirá normalmente una oferta vinculante en 2–3 días; las cabinas a medida se entregan normalmente 40–60 días después del pedido.</p></div>
+        <div class="intro"><h2>Solicite un proyecto</h2><p>El equipo, la cantidad y la ubicación bastan para empezar – con la ficha técnica comprobamos directamente dimensiones, caudal de aire y potencia acústica. En proyectos complejos recibirá normalmente una oferta vinculante en 24 horas; las cabinas a medida se entregan normalmente 40–60 días después del pedido.</p></div>
         <form class="qf" id="qf" novalidate>
           <div class="row">
             <label class="f">Nombre *<input id="q_name" required autocomplete="name"></label>
@@ -358,7 +358,7 @@
             <label class="f">Correo electrónico *<input id="q_email" type="email" required autocomplete="email"></label>
             <label class="f">Teléfono<input id="q_phone" type="tel" autocomplete="tel"></label>
           </div>
-          <label class="f">Tipo de equipo<select id="q_typ"><option value="">seleccione</option><option value="wp">Bomba de calor / equipo de climatización</option><option value="gross">Enfriadora / gran bomba de calor / aerorrefrigerador</option><option value="vrf">Unidad exterior VRF/VRV</option><option value="pv">Inversor fotovoltaico</option><option value="bess">Almacenamiento en baterías (BESS)</option><option value="dc">Centro de datos</option><option value="wand">Pantalla acústica</option><option value="iot">Monitorización IoT / sensores</option><option value="sonst">Otro</option></select></label>
+          <label class="f">Tipo de equipo *<select id="q_typ" required><option value="">seleccione</option><option value="wp">Bomba de calor / equipo de climatización</option><option value="gross">Enfriadora / gran bomba de calor / aerorrefrigerador</option><option value="vrf">Unidad exterior VRF/VRV</option><option value="pv">Inversor fotovoltaico</option><option value="bess">Almacenamiento en baterías (BESS)</option><option value="dc">Centro de datos</option><option value="wand">Pantalla acústica</option><option value="iot">Monitorización IoT / sensores</option><option value="sonst">Otro</option></select></label>
           <div class="row">
             <label class="f">Equipo (fabricante / modelo)<input id="q_unit" placeholder="p. ej. York YMAE0260"></label>
             <label class="f">Número de equipos<input id="q_count" inputmode="numeric"></label>
@@ -370,12 +370,12 @@
             <label class="btn ghost qph-b"><input id="q_photos" type="file" accept="image/*" multiple>Elegir o hacer fotos</label>
             <ul class="qph-list" id="q_phlist"></ul></div>
           <div class="hp" aria-hidden="true"><input id="qHp" tabindex="-1" autocomplete="off"></div>
-          <details class="privacy"><summary>Información sobre privacidad para esta solicitud</summary><p><b>Responsable del tratamiento:</b> Silent Engineering di Romolo Vicari (marca ForCoTech), Via Trento 22, 23875 Osnago (LC), Italia · <a href="mailto:info@forcotech.com">info@forcotech.com</a></p><p><b>Finalidad:</b> utilizamos sus datos y la ficha técnica adjunta, en su caso, exclusivamente para gestionar su solicitud y preparar una oferta. Cuando es necesario, transmitimos los datos técnicos del proyecto a nuestro socio de fabricación; sin cesión con fines publicitarios.</p><p><b>Transmisión:</b> a través del servicio de formularios FormSubmit (formsubmit.co), que reenvía la solicitud por correo electrónico a info@forcotech.com; es posible un tratamiento fuera de la UE. Base jurídica: art. 6.1.b) RGPD y su consentimiento (art. 6.1.a) y art. 49.1.a) RGPD), revocable en cualquier momento. Como alternativa, escríbanos directamente por correo electrónico.</p><p><b>Conservación y derechos:</b> supresión al cerrar la solicitud o, si se celebra un contrato, tras los plazos legales. Acceso, rectificación, supresión, oposición y revocación sin formalidades en info@forcotech.com. Más información en la <a href="/es/privacidad/">política de privacidad</a>.</p></details>
+          <details class="privacy"><summary>Información sobre privacidad para esta solicitud</summary><p><b>Responsable del tratamiento:</b> Silent Engineering di Romolo Vicari (marca ForCoTech), Via Trento 22, 23875 Osnago (LC), Italia · <a href="mailto:info@forcotech.com">info@forcotech.com</a></p><p><b>Finalidad:</b> utilizamos sus datos y la ficha técnica adjunta, en su caso, exclusivamente para gestionar su solicitud y preparar una oferta. Cuando es necesario, transmitimos los datos técnicos del proyecto a ABSORA GmbH, Berlín (fabricante de ForCoTech; fabricación, suministro y montaje); sin cesión con fines publicitarios.</p><p><b>Transmisión:</b> a través del servicio de formularios FormSubmit (formsubmit.co), que reenvía la solicitud por correo electrónico a info@forcotech.com; es posible un tratamiento fuera de la UE. Base jurídica: art. 6.1.b) RGPD y su consentimiento (art. 6.1.a) y art. 49.1.a) RGPD), revocable en cualquier momento. Como alternativa, escríbanos directamente por correo electrónico.</p><p><b>Conservación y derechos:</b> supresión al cerrar la solicitud o, si se celebra un contrato, tras los plazos legales. Acceso, rectificación, supresión, oposición y revocación sin formalidades en info@forcotech.com. Más información en la <a href="/es/privacidad/">política de privacidad</a>.</p></details>
           <label class="chk"><input type="checkbox" id="qConsent"><span>Acepto que mis datos se almacenen y traten para gestionar la solicitud y se transmitan con este fin a través de FormSubmit (véase la <a href="/es/privacidad/">política de privacidad</a>). Puedo revocar mi consentimiento en cualquier momento. *</span></label>
           <div class="err" id="qErr" role="alert"></div>
           <div class="btns"><button class="btn" type="submit" id="qSend">Enviar solicitud</button></div>
         </form>
-        <div class="qthanks" id="qThanks" role="status"><b>¡Gracias por su solicitud!</b><br>Normalmente le respondemos en un plazo de 2–3 días laborables.</div>
+        <div class="qthanks" id="qThanks" role="status"><b>¡Gracias por su solicitud!</b><br>Normalmente le respondemos el mismo día o el siguiente día laborable.</div>
         <div class="qready" id="qReady" hidden>
           <b id="qReadyMsg"></b>
           <textarea id="qReadyText" rows="9" readonly></textarea>
@@ -384,8 +384,8 @@
         </div>
       </div>
       <div>
-        <div class="qnext"><b>Cómo seguimos</b><ol><li><b>Revisión</b> de sus datos – con una breve consulta si es necesario</li><li><b>Cálculo del nivel</b> en el receptor y diseño de la acústica y el flujo de aire</li><li><b>Oferta vinculante</b> con plano – en proyectos complejos, normalmente en 2–3 días</li></ol></div>
-        <address><b>Silent Engineering di Romolo Vicari</b><br>Marcas ForCoTech y Silent-Mode<br>Via Trento 22 · 23875 Osnago (LC) · Italia<br>Correo electrónico: <a href="mailto:info@forcotech.com">info@forcotech.com</a><br>Web: <a href="https://www.silent-mode.com">silent-mode.com</a></address>
+        <div class="qnext"><b>Cómo seguimos</b><ol><li><b>Revisión</b> de sus datos – con una breve consulta si es necesario</li><li><b>Cálculo del nivel</b> en el receptor y diseño de la acústica y el flujo de aire</li><li><b>Oferta vinculante</b> con plano – en proyectos complejos, normalmente en 24 horas</li></ol></div>
+        <address><b>Silent Engineering di Romolo Vicari</b><br>ForCoTech – un producto de ABSORA GmbH, Berlín, diseñado por Silent Engineering<br>Via Trento 22 · 23875 Osnago (LC) · Italia<br>Correo electrónico: <a href="mailto:info@forcotech.com">info@forcotech.com</a><br>Web: <a href="https://www.silent-mode.com">silent-mode.com</a></address>
         <p style="margin-top:18px"><b>¿Prefiere predimensionar usted mismo?</b></p>
         <div class="btns" style="margin-top:10px"><a class="btn" href="https://www.forcotech.com/konfigurator/es/">Abrir la herramienta de diseño</a></div>
       </div>
@@ -397,7 +397,7 @@
 <footer>
   <div class="wrap">
     <div class="fbrand"><img src="/img/forcotech-logo.png" width="415" height="231" alt="ForCoTech – Stop Noise · Enjoy Silence · Improve Efficiency – Engineered with Absora Technology" loading="lazy"><a href="mailto:info@forcotech.com">info@forcotech.com</a></div>
-    <span>© 2026 Silent Engineering di Romolo Vicari · Via Trento 22 · 23875 Osnago (LC) · Italia · P.IVA IT03833150133 · en alianza con ABSORA GmbH, Berlin</span>
+    <span>© 2026 Silent Engineering di Romolo Vicari · Via Trento 22 · 23875 Osnago (LC) · Italia · P.IVA IT03833150133 · ForCoTech – un producto de ABSORA GmbH, Berlín, diseñado por Silent Engineering</span>
     <span><a href="/en/brands/">Nuestras marcas</a> · <a href="/es/aviso-legal/">Aviso legal</a> · <a href="/es/privacidad/">Privacidad</a> · <a href="/technik/" lang="de">Deutsch</a> · <a href="/en/technology/" lang="en">English</a> · <a href="/fr/technique/" lang="fr">Français</a> · <a href="/it/tecnologia/" lang="it">Italiano</a></span>
   </div>
 </footer>

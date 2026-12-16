@@ -135,10 +135,13 @@ IT_ES = {
     "/en/data-centres/": {"it": "/it/data-center/", "es": "/es/centros-de-datos/"},
 }
 LANG_NAME = {"de": "Deutsch", "en": "English", "fr": "Français", "it": "Italiano", "es": "Español"}
-COUNTRY = {"de": ("Italien", "in Allianz mit"), "en": ("Italy", "in alliance with"), "fr": ("Italie", "en alliance avec"),
-           "it": ("Italia", "in alleanza con"), "es": ("Italia", "en alianza con")}
+COUNTRY = {"de": ("Italien", "ForCoTech – ein Produkt der ABSORA GmbH, Berlin, ausgelegt von Silent Engineering"),
+           "en": ("Italy", "ForCoTech – a product of ABSORA GmbH, Berlin, engineered by Silent Engineering"),
+           "fr": ("Italie", "ForCoTech – un produit d’ABSORA GmbH, Berlin, conçu par Silent Engineering"),
+           "it": ("Italia", "ForCoTech – un prodotto di ABSORA GmbH, Berlino, progettato da Silent Engineering"),
+           "es": ("Italia", "ForCoTech – un producto de ABSORA GmbH, Berlín, diseñado por Silent Engineering")}
 LOGO_ALT = "ForCoTech – Stop Noise · Enjoy Silence · Improve Efficiency – Engineered with Absora Technology"
-FOOT = "© {y} Silent Engineering di Romolo Vicari · Via Trento 22 · 23875 Osnago (LC) · {it} · P.IVA IT03833150133 · {al} ABSORA GmbH, Berlin"
+FOOT = "© {y} Silent Engineering di Romolo Vicari · Via Trento 22 · 23875 Osnago (LC) · {it} · P.IVA IT03833150133 · {al}"
 
 CTA = """<section>
   <div class="wrap">

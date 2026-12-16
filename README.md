@@ -50,6 +50,7 @@ Darunter die Animation zur Lufttrennung (#lufttrennung-video): `img/schallhaube-
 Darunter die Strömungssimulation (#stroemung-video): `img/schallhaube-aufbau/stroemung-lufttrennung-<de|en|fr>.mp4`
 (1280 × 720, 46 s, ohne Ton, 2D-Simulation mit angenommenen Werten, als Schätzung gekennzeichnet) mit Poster `.webp`.
 Darunter das drehbare 3D-Modell (#modell-3d): `3d/schallhaube-luftfuehrung.html` (eigenständige Seite, ca. 2 MB, three.js eingebettet, keine externen Dienste, noindex; Sprache DE/EN/FR/IT/ES aus der einbettenden Seite), wird erst auf Klick als iframe geladen, Vorschaubild `img/schallhaube-aufbau/modell-3d-luftfuehrung.webp`. Anonymisiertes Beispiel (Kaltwassersatz mit 12 bzw. 8 Ventilatoren, Zuluft unten seitlich, Abluft nur über das Dach).
+Darunter das zweite 3D-Modell (#modell-3d-dach): `3d/schallhaube-dachansaugung.html` (ca. 0,7 MB, three.js eingebettet, noindex, DE/EN/FR/IT/ES aus der einbettenden Seite), auf Klick als iframe, Vorschaubild `img/schallhaube-aufbau/modell-3d-dachansaugung.webp`. Anonymisiertes Beispiel (luftgekühlter Kaltwassersatz ca. 55 kW, Einzel- und Doppelhaube): Wände geschlossen, Lufteintritt über Zuluftkästen im Dach, Abluft über HSA3-Röhrenkulisse im geschlossenen Kasten.
 
 ## Produktseite H-Serie
 

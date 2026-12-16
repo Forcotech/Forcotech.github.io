@@ -232,7 +232,7 @@
             <label class="f">E-mail *<input id="q_email" type="email" required autocomplete="email"></label>
             <label class="f">Phone<input id="q_phone" type="tel" autocomplete="tel"></label>
           </div>
-          <label class="f">Equipment type<select id="q_typ"><option value="">please select</option><option value="wp">Heat pump / AC unit</option><option value="gross">Chiller / large heat pump / dry cooler</option><option value="vrf">VRF/VRV outdoor unit</option><option value="pv">PV inverter</option><option value="bess">Battery storage (BESS)</option><option value="dc">Data centre</option><option value="wand">Noise barrier</option><option value="iot">IoT monitoring / sensors</option><option value="sonst">Other</option></select></label>
+          <label class="f">Equipment type *<select id="q_typ" required><option value="">please select</option><option value="wp">Heat pump / AC unit</option><option value="gross">Chiller / large heat pump / dry cooler</option><option value="vrf">VRF/VRV outdoor unit</option><option value="pv">PV inverter</option><option value="bess">Battery storage (BESS)</option><option value="dc">Data centre</option><option value="wand">Noise barrier</option><option value="iot">IoT monitoring / sensors</option><option value="sonst">Other</option></select></label>
           <div class="row">
             <label class="f">Unit (manufacturer / model)<input id="q_unit" placeholder="e.g. York YMAE0260"></label>
             <label class="f">Number of units<input id="q_count" inputmode="numeric"></label>
@@ -244,12 +244,12 @@
             <label class="btn ghost qph-b"><input id="q_photos" type="file" accept="image/*" multiple>Choose or take photos</label>
             <ul class="qph-list" id="q_phlist"></ul></div>
           <div class="hp" aria-hidden="true"><input id="qHp" tabindex="-1" autocomplete="off"></div>
-          <details class="privacy"><summary>Privacy information for this enquiry</summary><p><b>Controller:</b> Silent Engineering di Romolo Vicari (brand ForCoTech), Via Trento 22, 23875 Osnago (LC), Italy · <a href="mailto:info@forcotech.com">info@forcotech.com</a></p><p><b>Purpose:</b> we use your details and any attached data sheet solely to handle your enquiry and prepare a quotation. Where necessary, we pass the technical project data to our manufacturing partner; no disclosure for advertising.</p><p><b>Transmission:</b> via the form service FormSubmit (formsubmit.co), which forwards the enquiry by e-mail to info@forcotech.com; processing outside the EU is possible. Legal basis: Art. 6(1)(b) GDPR and your consent (Art. 6(1)(a), Art. 49(1)(a) GDPR), revocable at any time. Alternatively, contact us directly by e-mail.</p><p><b>Retention and rights:</b> deletion once the enquiry is closed, or after the statutory periods if a contract is concluded. Access, rectification, erasure, objection and withdrawal informally to info@forcotech.com. More in the <a href="/en/privacy/">privacy policy</a>.</p></details>
+          <details class="privacy"><summary>Privacy information for this enquiry</summary><p><b>Controller:</b> Silent Engineering di Romolo Vicari (brand ForCoTech), Via Trento 22, 23875 Osnago (LC), Italy · <a href="mailto:info@forcotech.com">info@forcotech.com</a></p><p><b>Purpose:</b> we use your details and any attached data sheet solely to handle your enquiry and prepare a quotation. Where necessary, we pass the technical project data to ABSORA GmbH, Berlin (manufacturer of ForCoTech; manufacturing, delivery and installation); no disclosure for advertising.</p><p><b>Transmission:</b> via the form service FormSubmit (formsubmit.co), which forwards the enquiry by e-mail to info@forcotech.com; processing outside the EU is possible. Legal basis: Art. 6(1)(b) GDPR and your consent (Art. 6(1)(a), Art. 49(1)(a) GDPR), revocable at any time. Alternatively, contact us directly by e-mail.</p><p><b>Retention and rights:</b> deletion once the enquiry is closed, or after the statutory periods if a contract is concluded. Access, rectification, erasure, objection and withdrawal informally to info@forcotech.com. More in the <a href="/en/privacy/">privacy policy</a>.</p></details>
           <label class="chk"><input type="checkbox" id="qConsent"><span>I agree that my details are stored and processed to handle the enquiry and transmitted for this purpose via FormSubmit (see <a href="/en/privacy/">privacy policy</a>). I can withdraw my consent at any time. *</span></label>
           <div class="err" id="qErr" role="alert"></div>
           <div class="btns"><button class="btn" type="submit" id="qSend">Send enquiry</button></div>
         </form>
-        <div class="qthanks" id="qThanks" role="status"><b>Thank you for your enquiry!</b><br>We usually get back to you within 2–3 working days.</div>
+        <div class="qthanks" id="qThanks" role="status"><b>Thank you for your enquiry!</b><br>We usually get back to you the same or the next working day.</div>
         <div class="qready" id="qReady" hidden>
           <b id="qReadyMsg"></b>
           <textarea id="qReadyText" rows="9" readonly></textarea>
@@ -259,7 +259,7 @@
       </div>
       <div>
         <div class="qnext"><b>What happens next</b><ol><li><b>Review</b> of your details – with a short question on measuring points, hazardous zone and BMS if needed</li><li><b>Measuring concept</b> with sensors, gateway, interfaces and alarm routes</li><li><b>Quotation</b> for delivery, installation and commissioning – sensors and gateway pre-configured</li></ol></div>
-        <address><b>Silent Engineering di Romolo Vicari</b><br>Brands ForCoTech and Silent-Mode<br>Via Trento 22 · 23875 Osnago (LC) · Italy<br>Email: <a href="mailto:info@forcotech.com">info@forcotech.com</a><br>Web: <a href="https://www.silent-mode.com">silent-mode.com</a></address>
+        <address><b>Silent Engineering di Romolo Vicari</b><br>ForCoTech – a product of ABSORA GmbH, Berlin, engineered by Silent Engineering<br>Via Trento 22 · 23875 Osnago (LC) · Italy<br>Email: <a href="mailto:info@forcotech.com">info@forcotech.com</a><br>Web: <a href="https://www.silent-mode.com">silent-mode.com</a></address>
         <p style="margin-top:18px"><b>Prefer to size it yourself?</b></p>
         <div class="btns" style="margin-top:10px"><a class="btn" href="https://www.forcotech.com/konfigurator/en/">Open the planning tool</a></div>
       </div>
@@ -271,7 +271,7 @@
 <footer>
   <div class="wrap">
     <div class="fbrand"><img src="/img/forcotech-logo.png" width="415" height="231" alt="ForCoTech – Stop Noise · Enjoy Silence · Improve Efficiency – Engineered with Absora Technology" loading="lazy"><a href="mailto:info@forcotech.com">info@forcotech.com</a></div>
-    <span>© 2026 Silent Engineering di Romolo Vicari · Via Trento 22 · 23875 Osnago (LC) · Italy · P.IVA IT03833150133 · in alliance with ABSORA GmbH, Berlin</span>
+    <span>© 2026 Silent Engineering di Romolo Vicari · Via Trento 22 · 23875 Osnago (LC) · Italy · P.IVA IT03833150133 · ForCoTech – a product of ABSORA GmbH, Berlin, engineered by Silent Engineering</span>
     <span><a href="/en/brands/">Our brands</a> · <a href="/en/legal-notice/">Legal notice</a> · <a href="/en/privacy/">Privacy</a> · <a href="/iot/" lang="de">Deutsch</a> · <a href="/fr/iot/" lang="fr">Français</a> · <a href="/it/iot/" lang="it">Italiano</a> · <a href="/es/iot/" lang="es">Español</a></span>
   </div>
 </footer>

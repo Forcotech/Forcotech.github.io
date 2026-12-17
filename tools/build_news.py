@@ -377,6 +377,7 @@ def build():
     lines += group({"de": "/loesungen/schallwand-kulisse/", "en": "/en/solutions/noise-barrier-and-silencer/", "fr": "/fr/ecran-et-silencieux/"}, today)  # tools/build_schallwand_kulisse.py
     lines += group({"de": "/projekte-im-aufbau/", "en": "/en/projects-in-progress/", "fr": "/fr/projets-en-cours/"}, today)  # tools/build_aufbau.py
     lines += group({"de": "/marken/", "en": "/en/brands/", "fr": "/fr/marques/"}, today)  # tools/build_marken.py
+    lines += group({"de": "/atex-r290/"}, today)  # ATEX-Konzept R290 (Handseite atex-r290/index.html, 3D mit /schallschutz/three.min.js)
     lines += group({"de": "/leitfaden/"}, today)  # Praxisleitfaden (Handseite leitfaden/index.html, PDF in downloads/)
     lines += group({"de": "/schallschutz/", "en": "/en/noise-control/", "fr": "/fr/protection-acoustique/", "it": "/it/protezione-acustica/", "es": "/es/proteccion-acustica/"}, today)  # Schallschutz-App (PWA; DE Handseite, EN/FR/IT/ES erzeugt mit Werkzeug app/i18n, siehe README)
     # Lösungsseiten und HSA3 (tools/build_loesungen.py)

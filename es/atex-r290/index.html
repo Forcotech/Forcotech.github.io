@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<!-- © Silent Engineering di Romolo Vicari, Osnago (LC), Italia – Todos los derechos reservados. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concepto ATEX para cerramientos acústicos R290</title>
+<meta name="description" content="Concepto ATEX para cerramientos acústicos de bombas de calor y enfriadoras R290: zonas Ex en un modelo 3D giratorio, cálculo según IEC 60079-10-1, detección de gas, ventilación, categorías de equipos e inspecciones.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://www.forcotech.com/es/atex-r290/">
+<link rel="alternate" hreflang="de" href="https://www.forcotech.com/atex-r290/">
+<link rel="alternate" hreflang="en" href="https://www.forcotech.com/en/atex-r290/">
+<link rel="alternate" hreflang="fr" href="https://www.forcotech.com/fr/atex-r290/">
+<link rel="alternate" hreflang="it" href="https://www.forcotech.com/it/atex-r290/">
+<link rel="alternate" hreflang="es" href="https://www.forcotech.com/es/atex-r290/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ForCoTech">
+<meta property="og:title" content="Concepto ATEX para cerramientos acústicos de equipos R290">
+<meta property="og:description" content="Zonas Ex, cálculo y medidas de protección para bombas de calor de propano encapsuladas – interactivo con modelo 3D.">
+<meta property="og:url" content="https://www.forcotech.com/es/atex-r290/">
+<link rel="icon" type="image/png" sizes="192x192" href="/schallschutz/icons/icon-192.png">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/schallschutz/fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(/schallschutz/fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:600;font-display:swap;src:url(/schallschutz/fonts/inter-tight-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:700;font-display:swap;src:url(/schallschutz/fonts/inter-tight-latin-700-normal.woff2) format("woff2")}
+</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121315);--ink:light-dark(#17181a,#eceef0);--mute:light-dark(#5b6068,#a3a8b0);--line:light-dark(#e2e4e8,#2c2f34);--soft:light-dark(#f4f5f7,#1b1d20);--red:#d32027;--z1:#ff7a1a;--z2:#f2c200;--ok:#1d8a4e;--hero:#17191c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:19px;line-height:1.25}
+p{margin:0 0 1em;max-width:70ch}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mute);font-size:13px}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:13px;font-weight:600}.z1{background:var(--z1);color:#1a0d00}.z2{background:var(--z2);color:#1d1700}.ne{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--hero);color:#f1f2f4}
+.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;padding-top:34px;padding-bottom:34px;align-items:stretch}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Inter Tight";font-weight:700;font-size:18px;margin-bottom:22px}.brand b{color:var(--red)}
+.hero h1{font-size:clamp(32px,4.4vw,50px);color:#fff}
+.hero p{color:#c4c8ce}
+.lead{font-size:18px;color:#e6e8eb!important}
+.scen{display:grid;gap:8px;margin:18px 0 14px}
+.scen button{text-align:left;background:#22252a;color:#e9ebee;border:1px solid #33373d;border-radius:8px;padding:11px 14px;min-height:44px}
+.scen button[aria-pressed=true]{border-color:var(--red);background:#2b1517;box-shadow:inset 4px 0 0 var(--red)}
+.scen small{display:block;color:#9aa0a8;font-size:13px}
+.view{position:relative;min-height:480px;border-radius:12px;overflow:hidden;background:#202328}
+#c3d{position:absolute;inset:0;touch-action:none;cursor:grab}
+.lbl{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:600;padding:3px 7px;border-radius:4px;pointer-events:none;white-space:nowrap;background:rgba(15,16,18,.82);color:#fff;border-left:3px solid #fff}
+.lbl.z1{border-color:var(--z1);background:rgba(15,16,18,.82);color:#fff}.lbl.z2{border-color:var(--z2);background:rgba(15,16,18,.82);color:#fff}.lbl.s{border-color:#36c26e}.lbl.r{border-color:var(--red)}
+.vbar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.vbar button{background:rgba(20,21,24,.85);color:#fff;border:1px solid #444;border-radius:6px;padding:8px 11px;font-size:13px;min-height:38px}
+.vbar button[aria-pressed=true]{border-color:var(--red)}
+.bdg{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#fff;color:#17191c;border:2px solid #d32027;font:700 13px/24px Inter,sans-serif;text-align:center;padding:0;cursor:pointer;z-index:2}
+.bdg[aria-pressed=true]{background:#d32027;color:#fff}
+#cinfo{position:absolute;top:34px;right:10px;width:min(330px,calc(100% - 20px));background:rgba(15,16,18,.92);color:#e9ebee;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.45;border-left:4px solid #d32027;z-index:3}
+#cinfo[hidden]{display:none}#cinfo b{display:block;color:#fff;font-size:15px;margin-bottom:4px}#cinfo p{margin:6px 0 0;color:#c4c8ce}#cinfo button{position:absolute;top:6px;right:6px;background:none;border:0;color:#aaa;font-size:20px;width:32px;height:32px}
+.hint{position:absolute;top:10px;left:12px;font-size:12px;color:#aab0b8}
+#sdesc{background:#202328;border-radius:8px;padding:12px 14px;font-size:15px;color:#d5d8dc}
+#sdesc b{color:#fff}
+@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr)}.view{min-height:400px}}
+</style>
+<style>.fbar{background:#fff;border-bottom:4px solid #d32027}.fbar .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}.fbar img{height:64px;width:auto;display:block}.fbar a{color:#1d2122;font-size:15px}.fbar span{display:flex;gap:16px;flex-wrap:wrap}</style>
+<div class="fbar"><div class="w"><a href="/es/"><img src="/img/forcotech-logo.png" width="415" height="231" alt="ForCoTech – Stop Noise · Enjoy Silence · Improve Efficiency – Engineered with Absora Technology"></a><span><a href="/es/proteccion-acustica/">App acústica</a><a href="/es/#contact">Contacto</a><a href="/en/atex-r290/" lang="en" hreflang="en">English</a><a href="/atex-r290/" lang="de" hreflang="de">Deutsch</a></span></div></div>
+<header class="hero">
+ <div class="w">
+  <div>
+   <div class="brand">Guía técnica · Protección contra explosiones</div>
+   <h1>Concepto ATEX para cerramientos acústicos de equipos R290</h1>
+   <p class="lead">Un cerramiento no debe convertir una instalación exterior en un recinto peligroso. Con paso de aire a ras de suelo, detección de gas por infrarrojos y ventilación de barrido en caso de alarma, el interior se mantiene en zona 2. Fuera solo queda una franja estrecha junto al suelo.</p>
+   <div class="scen" id="scen" role="group" aria-label="Escenario del modelo 3D"></div>
+   <div id="sdesc"></div>
+  </div>
+  <div class="view" id="view">
+   <canvas id="c3d" aria-label="Modelo 3D giratorio: bomba de calor en un cerramiento acústico con zonas Ex"></canvas>
+   <div id="lbls"></div>
+   <div id="cinfo" hidden></div>
+   <div class="hint">Arrastre para girar · rueda o dos dedos para ampliar</div>
+   <div class="vbar">
+    <button id="tPan" aria-pressed="true">Paneles</button>
+    <button id="tZon" aria-pressed="true">Zonas</button>
+    <button id="tCmp" aria-pressed="true">Componentes</button>
+    <button id="tLbl" aria-pressed="true">Rótulos de zonas</button>
+    <button id="tRot" aria-pressed="false">Giro automático</button>
+    <button id="tTop">Vista en planta</button>
+    <button id="tIso">Isometría</button>
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:4px;white-space:nowrap;padding-top:6px;padding-bottom:6px}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:9px 11px;border-radius:6px;font-size:14px;font-weight:500}
+nav a:hover{background:var(--soft)}
+@media(max-width:900px){nav.scroll{position:static}}
+</style>
+<nav class="scroll" aria-label="Secciones"><div class="w">
+ <a href="#komponenten">Componentes</a><a href="#ergebnis">Resultado</a><a href="#stoff">Propiedades</a><a href="#recht">Normativa</a><a href="#methode">Método</a><a href="#rechner">Cálculo</a><a href="#zonen">Plano de zonas</a><a href="#massnahmen">Medidas</a><a href="#gaswarn">Detección de gas</a><a href="#geraete">Equipos</a><a href="#pruefung">Inspección</a><a href="#abgrenzung">Responsabilidades</a><a href="#quellen">Fuentes</a>
+</div></nav>
+
+<style>
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:8px}
+.kp div{border-top:3px solid var(--ink);padding-top:12px}
+.kp div:first-child{border-color:var(--red)}
+.kp b{display:block;font-family:"Inter Tight";font-size:19px;line-height:1.2;margin-bottom:6px}
+.kp p{color:var(--mute);font-size:15px;margin:0}
+</style>
+<style>
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:16px}
+.cg button{display:block;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-height:44px}
+.cg button:hover,.cg button[aria-pressed=true]{border-color:var(--red)}
+.cg .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:13px;margin-right:8px;vertical-align:middle}
+.cg b{font-family:"Inter Tight";font-size:18px;vertical-align:middle}
+.cg small{display:block;color:var(--mute);font-size:13px;margin:6px 0 4px}
+.cg p{font-size:15px;margin:0 0 6px}.cg p.ax{color:var(--mute);font-size:14px;margin:0}.cg p.ax::before{content:"ATEX: ";font-weight:600;color:var(--ink)}
+</style>
+<section id="komponenten"><div class="w">
+ <h2>Componentes técnicos y su función</h2>
+ <p>Cada número aparece también en el modelo 3D de arriba. Un clic en una tarjeta o en un número resalta la pieza en el modelo. El equipo y su circuito frigorífico son responsabilidad del fabricante. El cerramiento y el paquete de detección de gas los suministra ForCoTech.</p>
+ <div class="cg" id="cg"></div>
+</div></section>
+
+<section id="ergebnis"><div class="w">
+ <h2>Resultado: el cerramiento decide la zona</h2>
+ <p>Un circuito R290 estanco solo libera propano en caso de fallo. Según IEC 60079-10-1 es un escape de grado secundario. Al aire libre, el viento lo diluye. Un cerramiento elimina esa dilución cuando el equipo está parado. El propano, más pesado que el aire, queda entonces dentro. Sin contramedidas resulta formalmente zona 1. Con el concepto ForCoTech el interior se mantiene en zona 2, con buena disponibilidad de la ventilación. Fuera queda una franja de aproximadamente 1 m a ras de suelo.</p>
+ <div class="kp">
+  <div><b>Sin suelo, aberturas abajo</b><p>El cerramiento no tiene suelo. Las aberturas en los perfiles a ras de suelo dejan salir el gas pesado en lugar de acumularlo.</p></div>
+  <div><b>Detección por infrarrojos a 1.000 ppm</b><p>Sensores NDIR a 10–15 cm del suelo. Equivale a un 6 % del LIE aproximadamente y avisa mucho antes de que se forme una mezcla inflamable.</p></div>
+  <div><b>Ventilación de barrido en alarma</b><p>La detección de gas pone los ventiladores del equipo al 100 % (con autorización del fabricante) o arranca un ventilador Ex de categoría 3G. Dimensionada para una concentración de fondo inferior al 25 % del LIE.</p></div>
+  <div><b>Ninguna fuente de ignición en el cerramiento</b><p>Conexión equipotencial de todas las piezas de aluminio, ninguna instalación eléctrica sin protección. Cables calefactores y luminarias solo en ejecución Ex o fuera de la zona.</p></div>
+ </div>
+</div></section>
+
+<style>
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:18px 0}
+.facts div{background:var(--bg);padding:16px}
+.facts b{display:block;font-family:"Inter Tight";font-size:28px;line-height:1.1}
+.facts span{font-size:13px;color:var(--mute)}
+</style>
+<section id="stoff"><div class="w">
+ <h2>El R290 es más pesado que el aire y extremadamente inflamable</h2>
+ <p>Estos valores determinan la elección de los equipos y la posición de los sensores. Para el cálculo de zonas este concepto usa el LIE prudente de 1,7 % vol. (datos de IEC 60079-20-1). La EN 378 usa 0,038 kg/m³ para los límites de carga.</p>
+ <div class="facts">
+  <div><b>1,7 % vol.</b><span>LIE (≈ 0,031 kg/m³)</span></div>
+  <div><b>10,9 % vol.</b><span>LSE</span></div>
+  <div><b>1,83 kg/m³</b><span>Densidad del gas a 20 °C, 1 bar</span></div>
+  <div><b>1,55</b><span>Densidad relativa al aire</span></div>
+  <div><b>470 °C</b><span>Temperatura de ignición → T1, elegido T3</span></div>
+  <div><b>IIA</b><span>Grupo de gas</span></div>
+  <div><b>≈ 0,25 mJ</b><span>Energía mínima de ignición</span></div>
+  <div><b>A3</b><span>Grupo de seguridad según EN 378</span></div>
+ </div>
+ <p>Para el cerramiento significa: una fuga se acumula abajo, no arriba. Los sensores van en el punto más bajo. Las aberturas deben estar a ras de suelo. Fosos, arquetas, patinejos y desagües abiertos cercanos son críticos. Basta muy poca energía para la ignición, así que también una chispa de electricidad estática.</p>
+</div></section>
+
+<section id="recht"><div class="w">
+ <h2>Normativa: el titular clasifica las zonas, el fabricante entrega un equipo seguro</h2>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Norma</th><th>Contenido</th><th>Relevancia para el cerramiento</th></tr></thead>
+  <tbody>
+   <tr><td>Directiva 1999/92/CE · en España RD 681/2003, en Alemania BetrSichV y GefStoffV</td><td>Evaluación de riesgos, clasificación de zonas, documento de protección contra explosiones</td><td>Obligación del empresario o del titular. ForCoTech aporta las bases.</td></tr>
+   <tr><td>Directiva 2014/34/UE (directiva ATEX de productos)</td><td>Equipos y sistemas de protección para atmósferas explosivas, categorías 1G/2G/3G</td><td>Para sensores, ventiladores Ex, luminarias y cables calefactores dentro de la zona</td></tr>
+   <tr><td>TRGS 720–723, TRGS 727 (Alemania)</td><td>Evaluación, prevención de mezclas, prevención de fuentes de ignición, electricidad estática</td><td>Concepto de protección por niveles, conexión equipotencial de la estructura de aluminio</td></tr>
+   <tr><td>EN IEC 60079-10-1:2021 (IEC 60079-10-1:2020)</td><td>Método de clasificación de zonas: escape, ventilación, dilución</td><td>Base del cálculo de abajo</td></tr>
+   <tr><td>EN 378-1 a -4 · EN IEC 60335-2-40</td><td>Sistemas de refrigeración y bombas de calor: cargas, instalación, estanqueidad</td><td>Obligación del fabricante. Sus datos sobre el área de protección prevalecen.</td></tr>
+   <tr><td>DGUV Information 213-056 (Alemania)</td><td>Equipos de detección de gas para la protección contra explosiones</td><td>Selección, prueba de funcionamiento y calibración de los sensores</td></tr>
+   <tr><td>Guía BWP de instalación exterior (Alemania)</td><td>Áreas de protección alrededor de bombas de calor con refrigerantes inflamables</td><td>Referencia para la instalación exterior (escenario A)</td></tr>
+   <tr><td>Italia · Suiza · Francia · Reino Unido</td><td>D.Lgs. 81/08 título XI · Suva/CFST · Code du travail (ATEX) · DSEAR</td><td>Misma lógica europea. En Suiza rigen las reglas de Suva, en el Reino Unido la DSEAR.</td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:14px;counter-reset:s}
+.steps div{background:var(--soft);border-radius:8px;padding:14px;position:relative}
+.steps div::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;margin-bottom:8px}
+.steps b{display:block;margin-bottom:4px}.steps span{font-size:14px;color:var(--mute)}
+</style>
+<section id="methode"><div class="w">
+ <h2>Método según IEC 60079-10-1 en siete pasos</h2>
+ <div class="steps">
+  <div><b>Fuentes</b><span>Soldaduras, válvulas Schrader, compresor, sensores e intercambiadores del circuito frigorífico</span></div>
+  <div><b>Grado de escape</b><span>Estanco por diseño → grado secundario (raro, breve). Mantenimiento → regulado por procedimientos.</span></div>
+  <div><b>Tasa de escape</b><span>Sección de fuga 0,025–0,25 mm² · fase gas o líquida</span></div>
+  <div><b>Ventilación</b><span>Viento por las aberturas, ventilador Ex o ventilador del equipo · velocidad u<sub>w</sub></span></div>
+  <div><b>Grado de dilución</b><span>Alto / medio / bajo según u<sub>w</sub>, característica de escape y concentración de fondo</span></div>
+  <div><b>Disponibilidad</b><span>Buena / aceptable / deficiente, según la vigilancia de la ventilación</span></div>
+  <div><b>Zona y extensión</b><span>Zona 1, zona 2 o extensión despreciable (NE) · distancia hasta k·LIE</span></div>
+ </div>
+</div></section>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px;margin-top:10px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:12px 14px 6px;margin:0 0 14px}
+legend{font-weight:600;font-size:14px;padding:0 6px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px;align-items:center;margin-bottom:8px;font-size:14px}
+.f input,.f select{font:inherit;font-size:16px;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;min-height:40px}
+.f select{grid-column:1/-1}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);border-radius:10px;overflow:hidden}
+.res div{background:var(--bg);padding:14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.res b{display:block;font-family:"Inter Tight";font-size:25px;line-height:1.15}
+.res span{font-size:13px;color:var(--mute)}
+.res .hi{background:var(--soft)}
+.verdict{margin:16px 0;padding:16px 18px;border-radius:10px;border-left:6px solid var(--z2);background:var(--soft)}
+.verdict h3{margin-bottom:6px}
+#chart{width:100%;height:300px;display:block}
+.go{background:var(--red);color:#fff;border:0;border-radius:8px;padding:12px 16px;font-weight:600;min-height:44px}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="rechner"><div class="w">
+ <h2>Cálculo: escape, ventilación y zona para su cerramiento</h2>
+ <p>Los valores por defecto muestran un ejemplo: una bomba de calor grande con 12 kg de R290 por circuito en un cerramiento según nuestro estándar (800 mm a los lados, 900 mm por encima). Cambie los valores. Todo se recalcula al momento y puede aplicarse al modelo 3D.</p>
+ <p class="note">Valores de ejemplo – sustituir por los datos del fabricante en cada proyecto.</p>
+ <div class="calc">
+  <form id="frm" onsubmit="return false">
+   <fieldset><legend>Equipo y fuga</legend>
+    <label class="f">Carga por circuito [kg]<input id="m" type="number" step="0.1" min="0.1" value="12"></label>
+    <label class="f">Sección de fuga S [mm²]<input id="S" type="number" step="0.005" min="0.001" value="0.25"></label>
+    <label class="f">Presión absoluta [bar]<input id="p" type="number" step="0.5" min="2" value="17"></label>
+    <label class="f">Temperatura del refrigerante [°C]<input id="T" type="number" step="1" value="50"></label>
+    <label class="f"><span>Coeficiente de descarga C<sub>d</sub></span><input id="cd" type="number" step="0.01" min="0.5" max="1" value="0.75"></label>
+    <label class="f">Factor de seguridad k sobre el LIE<input id="k" type="number" step="0.05" min="0.25" max="1" value="0.5"></label>
+    <label class="f">Fase en la fuga<select id="ph"><option value="l">Líquido (línea de líquido de alta presión) – prudente</option><option value="g">Gas (descarga o aspiración)</option></select></label>
+   </fieldset>
+   <fieldset><legend>Cerramiento y equipo [m]</legend>
+    <label class="f">Longitud del cerramiento<input id="L" type="number" step="0.1" value="6.0"></label>
+    <label class="f">Anchura del cerramiento<input id="B" type="number" step="0.1" value="3.0"></label>
+    <label class="f">Altura del cerramiento<input id="H" type="number" step="0.1" value="3.2"></label>
+    <label class="f">Longitud del equipo<input id="gL" type="number" step="0.1" value="4.4"></label>
+    <label class="f">Anchura del equipo<input id="gB" type="number" step="0.1" value="1.4"></label>
+    <label class="f">Altura del equipo<input id="gH" type="number" step="0.1" value="2.3"></label>
+   </fieldset>
+   <fieldset><legend>Ventilación</legend>
+    <label class="f">Superficie libre de entrada de aire [m²]<input id="Ai" type="number" step="0.1" min="0" value="3.0"></label>
+    <label class="f">Superficie libre de salida de aire [m²]<input id="Ao" type="number" step="0.1" min="0" value="3.0"></label>
+    <label class="f">Velocidad del viento [m/s]<input id="uw" type="number" step="0.05" min="0" value="0.3"></label>
+    <label class="f">Ventilación de barrido en alarma [m³/h]<input id="Qx" type="number" step="100" min="0" value="5000"></label>
+    <label class="f">Ventilador del equipo en marcha [m³/h]<input id="Qf" type="number" step="1000" min="0" value="60000"></label>
+    <label class="f">Estado considerado<select id="st"><option value="nat">Parado – solo paso de aire natural</option><option value="ex" selected>Parado – la detección arranca el barrido</option><option value="run">En marcha – ventilador del equipo funcionando</option></select></label>
+   </fieldset>
+  </form>
+  <div>
+   <div class="res" id="res"></div>
+   <div class="verdict" id="verdict"></div>
+   <h3>Concentración en el cerramiento tras el inicio de la fuga</h3>
+   <svg id="chart" role="img" aria-label="Concentración en porcentaje del LIE a lo largo del tiempo para tres estados de ventilación"></svg>
+   <p class="note">Modelo de mezcla completa, sin retardo de los sensores. En realidad se forma primero una capa más densa junto al suelo. Por eso los sensores van abajo.</p>
+   <button class="go" id="apply">Aplicar el resultado al modelo 3D</button>
+  </div>
+ </div>
+ <details style="margin-top:22px"><summary><b>Fórmulas e hipótesis</b></summary>
+  <div class="scroll"><table>
+   <tr><td>Escape de gas, crítico (IEC 60079-10-1, anexo B)</td><td><code>W = Cd·S·p·√(γ·M/(Z·R·T)·(2/(γ+1))^((γ+1)/(γ−1)))</code>, γ = 1,13, M = 44,1 g/mol, Z = 1</td></tr>
+   <tr><td>Escape de líquido</td><td><code>W = Cd·S·√(2·ρ<sub>l</sub>·Δp)</code>, ρ<sub>l</sub> = 500 kg/m³</td></tr>
+   <tr><td>Característica de escape</td><td><code>W/(ρ<sub>g</sub>·k·LIE)</code> en m³/s</td></tr>
+   <tr><td>Paso de aire natural</td><td><code>Q = 0,61·A<sub>eff</sub>·u·√0,5</code>, con 1/A<sub>eff</sub>² = 1/A<sub>ent</sub>² + 1/A<sub>sal</sub>²</td></tr>
+   <tr><td>Concentración de fondo</td><td><code>X<sub>b</sub> = W/(ρ<sub>g</sub>·Q)</code> · baja si X<sub>b</sub> ≥ k·LIE</td></tr>
+   <tr><td>Límite alto/medio</td><td>Aproximación de la curva de la figura C.1: <code>u<sub>w</sub> ≥ 1,58·√(característica de escape)</code> y X<sub>b</sub> &lt; 25 % LIE. Comprobar gráficamente.</td></tr>
+   <tr><td>Extensión del chorro</td><td>Pseudodiámetro según Birch, concentración en el eje <code>X = 4,06·d<sub>ps</sub>/x</code>. Chorro con evaporación súbita escalado con √(W<sub>l</sub>/W<sub>g</sub>).</td></tr>
+   <tr><td>Evolución en el tiempo</td><td><code>C(t) = W/Q·(1−e<sup>−Qt/V</sup>)</code> hasta que escapa la carga, después decrece</td></tr>
+  </table></div>
+ </details>
+</div></section>
+
+<section id="zonen"><div class="w">
+ <h2>Plano de zonas: cuatro escenarios comparados</h2>
+ <p>Los escenarios corresponden a los botones del modelo 3D de arriba. Las distancias son valores de diseño para el ejemplo. El área de protección del fabricante se aplica siempre además.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Escenario</th><th>Interior</th><th>Exterior</th><th>Condición</th></tr></thead>
+  <tbody id="ztab"></tbody>
+ </table></div>
+</div></section>
+
+<style>
+.layers{display:grid;gap:12px;margin-top:14px}
+.layers article{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.layers h3{margin:0}.layers ul{margin:0;padding-left:18px}.layers li{margin-bottom:5px}
+.layers em{font-style:normal;color:var(--red);font-weight:600}
+@media(max-width:700px){.layers article{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section id="massnahmen"><div class="w">
+ <h2>Medidas de protección en cinco niveles</h2>
+ <p>El orden sigue las TRGS 722 y 723: primero evitar la mezcla, después la fuente de ignición y por último asegurar el resto con procedimientos.</p>
+ <div class="layers">
+  <article><h3>1 · Evitar la mezcla</h3><ul>
+   <li>Circuito frigorífico estanco por diseño, probado según EN 378-2. El responsable es el fabricante.</li>
+   <li>Cerramiento <em>sin suelo</em> y sin contacto con el equipo. Aberturas en los perfiles a ras de suelo en todo el perímetro.</li>
+   <li>Ningún punto bajo en el cerramiento. Base plana o con pendiente hacia fuera. Ninguna arqueta ni sumidero a menos de 1 m.</li>
+   <li>Condensados no directamente al alcantarillado: sifón o infiltración a distancia. Pasos hacia el edificio estancos al gas.</li>
+   <li>Revestimiento HSA3 (A1) en lugar de lana mineral: no absorbe aceite del compresor con propano disuelto y no desgasifica.</li>
+  </ul></article>
+  <article><h3>2 · Asegurar la ventilación</h3><ul>
+   <li>En marcha, el ventilador del equipo diluye mucho. El estado crítico es la parada.</li>
+   <li>Opción 1 (estándar): la central de detección fuera de la zona Ex pone los ventiladores del equipo al 100 % – solo con autorización escrita del fabricante.</li>
+   <li>Opción 2: ventilador Ex independiente (II 3G Ex … IIA T3), aspira a ras de suelo y expulsa al aire libre, lejos de las aberturas del edificio.</li>
+   <li>Caudal dimensionado para X<sub>b</sub> ≤ 25 % LIE (cálculo: «caudal necesario»).</li>
+   <li>Ventilador con control de caudal o señal de retorno. Solo así la disponibilidad cuenta como «buena».</li>
+     </ul></article>
+  <article><h3>3 · Evitar fuentes de ignición</h3><ul>
+   <li>Conexión equipotencial: todos los perfiles y paneles de aluminio unidos y puestos a tierra (TRGS 727), conectados a la toma de tierra de cimentación.</li>
+   <li>Solo equipos Ex en el cerramiento: sensores, ventiladores, luminarias, cable calefactor de la bandeja de condensados.</li>
+   <li>Interruptores, fuentes de alimentación, pasarela LoRaWAN y control montados fuera de la zona.</li>
+   <li>Superficies calientes &lt; 200 °C (T3) como margen respecto a la temperatura de ignición de 470 °C.</li>
+   <li>Integración en el sistema de protección contra el rayo en instalaciones en cubierta.</li>
+  </ul></article>
+  <article><h3>4 · Detección de gas</h3><ul>
+   <li>Sensores NDIR (infrarrojos), ensayados según EN 60079-29-1, categoría 3G o superior.</li>
+   <li>Montaje a 10–15 cm del suelo, en el punto más bajo, bajo el compresor y las soldaduras, al menos dos sensores por cerramiento.</li>
+   <li>Dos umbrales y una señal de avería, ver secuencia abajo. Alarmas enviadas al titular por LoRaWAN.</li>
+  </ul></article>
+  <article><h3>5 · Procedimientos</h3><ul>
+   <li>Documento de protección contra explosiones del titular con plano de zonas, señal «Ex» en cada panel desmontable.</li>
+   <li>Mantenimiento solo por personal competente con detector portátil. Trabajos en caliente solo con permiso.</li>
+   <li>Desmontar los paneles antes de trabajar en el circuito frigorífico. El cerramiento pasa a ser entonces una instalación exterior.</li>
+  </ul></article>
+ </div>
+</div></section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin-top:14px}
+.flow div{border-radius:10px;padding:16px;border:1px solid var(--line)}
+.flow b{display:block;font-family:"Inter Tight";font-size:22px}
+.flow .a1{border-top:5px solid var(--z2)}.flow .a2{border-top:5px solid var(--z1)}.flow .a3{border-top:5px solid var(--red)}.flow .a0{border-top:5px solid var(--mute)}
+.flow span{font-size:13px;color:var(--mute)}.flow p{font-size:15px;margin:8px 0 0}
+</style>
+<section id="gaswarn"><div class="w">
+ <h2>Detección de gas: dos umbrales muy por debajo del LIE</h2>
+ <p>1.000 ppm de R290 equivalen a 0,1 % vol., alrededor del 6 % del LIE. Este umbral temprano deja tiempo para barrer antes de que pueda formarse una mezcla inflamable.</p>
+ <div class="flow">
+  <div class="a1"><span>Alarma 1</span><b>1.000 ppm</b><span>≈ 6 % LIE</span><p>Barrido al 100 % (ventiladores del equipo o ventilador Ex), aviso al titular y al servicio técnico por LoRaWAN.</p></div>
+  <div class="a2"><span>Alarma 2</span><b>3.400 ppm</b><span>20 % LIE</span><p>Paro de compresores mediante la interfaz del fabricante, corte omnipolar en el cerramiento (salvo barrido y sensores), baliza exterior.</p></div>
+  <div class="a3"><span>Avería</span><b>Fallo de sensor o ventilador</b><span>Autovigilancia</span><p>Se trata como la alarma 2 (seguridad positiva), con aviso inmediato al servicio técnico.</p></div>
+  <div class="a0"><span>Mantenimiento</span><b>6–12 meses</b><span>DGUV Information 213-056</span><p>Prueba con gas patrón, calibración, comprobación de la señal de retorno del ventilador, informe.</p></div>
+ </div>
+</div></section>
+
+<section id="geraete"><div class="w">
+ <h2>Equipos: en zona 2 basta la categoría 3G</h2>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Zona</th><th>Categoría</th><th>Marcado (ejemplo)</th><th>Componente típico del cerramiento</th></tr></thead>
+  <tbody>
+   <tr><td><span class="tag z1">Zona 1</span></td><td>2G (o 1G)</td><td>II 2G Ex db eb IIA T3 Gb</td><td>Solo si la parada no está controlada. Objetivo: evitarla.</td></tr>
+   <tr><td><span class="tag z2">Zona 2</span></td><td>3G (o 2G/1G)</td><td>II 3G Ex ec IIA T3 Gc</td><td>Ventilador Ex, sensor, luminaria, cable calefactor, caja de conexiones</td></tr>
+   <tr><td><span class="tag ne">NE / sin zona</span></td><td>Sin requisitos ATEX</td><td>–</td><td>Pasarela, control, fuente de alimentación fuera del cerramiento</td></tr>
+  </tbody>
+ </table></div>
+ <p style="margin-top:14px">La bomba de calor en sí está evaluada según EN IEC 60335-2-40 para su propio refrigerante. Por eso no es un equipo ATEX. Dentro del cerramiento está en un entorno previsto por el fabricante mientras se respete su área de protección. El fabricante debe confirmarlo para la instalación encapsulada.</p>
+</div></section>
+
+<style>
+.check{columns:2 320px;column-gap:28px;padding:0;margin:14px 0 0;list-style:none}
+.check li{break-inside:avoid;padding:10px 0 10px 30px;border-top:1px solid var(--line);position:relative}
+.check li::before{content:"";position:absolute;left:2px;top:13px;width:16px;height:16px;border:2px solid var(--ink);border-radius:3px}
+</style>
+<section id="pruefung"><div class="w">
+ <h2>Inspección y documentación antes de la puesta en marcha</h2>
+ <ul class="check">
+  <li>Autorización del fabricante para la instalación encapsulada, área de protección incluida</li>
+  <li>Plano de zonas en el documento del titular</li>
+  <li>Declaraciones de conformidad de todos los componentes Ex</li>
+  <li>Medición de la conexión equipotencial de todas las piezas de aluminio</li>
+  <li>Caudal de barrido verificado en obra</li>
+  <li>Prueba de funcionamiento de la detección de gas con gas patrón, paro incluido</li>
+  <li>Inspección antes de la puesta en marcha (en Alemania § 15 BetrSichV, persona competente u organismo autorizado)</li>
+  <li>Inspección periódica (en Alemania anexo 2 sección 3 BetrSichV, al menos cada 6 años)</li>
+  <li>Señal Ex e instrucción del personal de mantenimiento</li>
+  <li>Plano de situación: ninguna abertura del edificio, arqueta ni desagüe en la parte exterior de la zona</li>
+ </ul>
+</div></section>
+
+<style>
+.box{background:var(--soft);border-radius:10px;padding:20px 22px;border-left:6px solid var(--red)}
+</style>
+<section id="abgrenzung"><div class="w">
+ <h2>Responsabilidades: ForCoTech suministra el cerramiento y el concepto</h2>
+ <div class="box">
+  <p><b>ForCoTech / ABSORA:</b> cerramiento con paso de aire a ras de suelo, puntos de conexión equipotencial y preparación para sensores y ventilador Ex. Bajo pedido suministramos el paquete de detección de gas (sensores infrarrojos, central de detección, ventilador Ex, aviso remoto por <a href="/es/iot/">LoRaWAN</a>) y este concepto como base de diseño.</p>
+  <p><b>Fabricante / instalador:</b> circuito frigorífico estanco, carga, área de protección y autorización para la instalación encapsulada, paro mediante el control del equipo, instalación eléctrica.</p>
+  <p style="margin:0"><b>Titular:</b> clasificación de zonas vinculante, documento de protección contra explosiones, inspecciones, explotación y mantenimiento. Este concepto no sustituye una evaluación de riesgos por una persona competente.</p>
+ </div>
+</div></section>
+
+<style>
+#quellen ul{padding-left:18px}#quellen li{margin-bottom:6px}#quellen a{color:var(--ink)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}footer a{color:var(--ink)}
+</style>
+<section id="quellen"><div class="w">
+ <h2>Fuentes</h2>
+ <ul>
+  <li><a href="https://webstore.iec.ch/publication/63327">IEC 60079-10-1:2020 – Classification of areas, explosive gas atmospheres</a></li>
+  <li><a href="https://www.windhager.com/fileadmin/PDF_Documents/Landingpage_Waermepumpe/BWP_LF_Kaeltemittel_WEB.pdf">Guía BWP: instalación exterior de bombas de calor con refrigerantes inflamables (en alemán)</a></li>
+  <li><a href="https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/umwelt-tiere/energie/energiepraxis/waermepumpen_mit_natuerlichem_kaeltemittel_r290.pdf">Cantón de Zúrich / Buderus: áreas de protección de bombas de calor R290, decisivos los datos del fabricante (en alemán)</a></li>
+  <li>EN 378-1 a -4 · EN IEC 60335-2-40 · IEC 60079-20-1 (datos de sustancias) · TRGS 720–723, 727 · BetrSichV · GefStoffV · DGUV Information 213-056</li>
+ </ul>
+</div></section>
+<footer><div class="w">Orientación técnica de ForCoTech – un producto de ABSORA GmbH, diseñado por Silent Engineering di Romolo Vicari. Todas las cifras son orientativas y no sustituyen ni la evaluación de riesgos ni la clasificación de zonas vinculante. Estado: diciembre de 2026. Consultas: <a href="mailto:info@forcotech.com">info@forcotech.com</a> · <a href="/es/#contact">Contacto</a> · <a href="/es/proteccion-acustica/">App acústica</a> · <a href="/es/aviso-legal/">Aviso legal</a> · <a href="/es/privacidad/">Privacidad</a></div></footer>
+
+<script src="/schallschutz/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const nf=(x,d=1)=>Number.isFinite(x)?x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d}):'∞';
+
+/* ---------- physics ---------- */
+const M=0.0441,R=8.314,G=1.13,UEG=0.017,RHO=1.834,RHOL=500,PA=1.013e5;
+const UEGm=UEG*RHO,DET=1000e-6*RHO;
+let last=null;
+
+function calc(){
+ const v=id=>parseFloat($(id).value)||0;
+ const m=v('m'),S=v('S')*1e-6,p=v('p')*1e5,T=v('T')+273.15,cd=v('cd'),k=v('k')||0.5,ph=$('ph').value;
+ const L=v('L'),B=v('B'),H=v('H'),gL=v('gL'),gB=v('gB'),gH=v('gH');
+ const Ai=v('Ai'),Ao=v('Ao'),uw=v('uw'),Qx=v('Qx')/3600,Qf=v('Qf')/3600,st=$('st').value;
+ const crit=Math.pow(2/(G+1),(G+1)/(G-1));
+ const Wg=cd*S*p*Math.sqrt(G*M/(R*T)*crit);
+ const Wl=cd*S*Math.sqrt(2*RHOL*Math.max(p-PA,0));
+ const W=ph==='l'?Wl:Wg;
+ const V=Math.max(L*B*H-gL*gB*gH,0.1);
+ const Aeff=(Ai>0&&Ao>0)?1/Math.sqrt(1/Ai**2+1/Ao**2):0;
+ const Qn=0.61*Aeff*uw*Math.SQRT1_2;
+ const Qs={nat:Qn,ex:Qn+Qx,run:Qn+Qf};
+ const Q=Qs[st];
+ const Across=Math.max(B*H,0.1);
+ const u=Q/Across;
+ const RC=W/(RHO*k*UEG);
+ const Xb=Q>0?W/(RHO*Q):Infinity;
+ let dil;
+ if(Xb>=k*UEG)dil='baja';
+ else if(u>=1.58*Math.sqrt(RC)&&Xb<0.25*UEG)dil='alta';
+ else dil='media';
+ const avail={nat:'aceptable',ex:'buena',run:'aceptable'}[st];
+ let zone;
+ if(dil==='baja')zone='Zone 1';
+ else if(dil==='media')zone='Zone 2';
+ else zone=avail==='deficiente'?'Zone 2':'Zone 2 NE';
+ const d=Math.sqrt(4*S/Math.PI);
+ const dps=d*Math.sqrt(cd*(p/PA)*Math.pow(2/(G+1),1/(G-1)));
+ const xg=4.06*dps/(k*UEG);
+ const x=ph==='l'?xg*Math.sqrt(Wl/Wg):xg;
+ const Qreq=W/(RHO*0.25*UEG);
+ const te=m/W;
+ const tdet=q=>{if(q<=0)return DET*V/W;const r=DET*q/W;return r>=1?Infinity:-V/q*Math.log(1-r)};
+ const cfull=m/V;
+ last={m,W,Wg,Wl,V,Q,Qs,u,RC,Xb,dil,avail,zone,x,Qreq,te,tdet,cfull,L,B,H,gL,gB,gH,st,k};
+ render();
+}
+
+function render(){
+ const r=last;
+ const cells=[
+  ['Tasa de escape',nf(r.W*1000,2)+' g/s',r.W===r.Wl?'fase líquida':'fase gas'],
+  ['Carga escapada tras',r.te<120?nf(r.te,0)+' s':nf(r.te/60,1)+' min','a tasa constante'],
+  ['Característica de escape',nf(r.RC,3)+' m³/s','W/(ρ·k·LIE)'],
+  ['Caudal de aire en este estado',nf(r.Q*3600,0)+' m³/h','natural '+nf(r.Qs.nat*3600,0)+' m³/h'],
+  ['Velocidad del aire u<sub>w</sub>',nf(r.u,2)+' m/s','sección An × Al'],
+  ['Concentración de fondo',Number.isFinite(r.Xb)?nf(r.Xb/UEG*100,0)+' % LIE':'∞','mezcla completa'],
+  ['Caudal necesario',nf(r.Qreq*3600,0)+' m³/h','para X<sub>b</sub> ≤ 25 % LIE',1],
+  ['Extensión alrededor de la fuente',nf(Math.ceil(r.x*10)/10,1)+' m','hasta k·LIE, chorro libre',1],
+  ['Carga total en el volumen libre',nf(r.cfull/UEGm,1)+' × LIE','V<sub>libre</sub> = '+nf(r.V,1)+' m³'],
+  ['Tiempo hasta la alarma de 1.000 ppm',Number.isFinite(r.tdet(r.Q))?nf(r.tdet(r.Q),0)+' s':'no se alcanza','en el estado elegido'],
+ ];
+ $('res').innerHTML=cells.map(c=>`<div class="${c[3]?'hi':''}"><span>${c[0]}</span><b>${c[1]}</b><span>${c[2]}</span></div>`).join('');
+ const cls=r.zone==='Zone 1'?'z1':r.zone==='Zone 2'?'z2':'ne';
+ const col={z1:'var(--z1)',z2:'var(--z2)',ne:'var(--ok)'}[cls];
+ const txt={
+  'Zone 1':'Con el equipo parado, el paso de aire no basta. Una fuga llena el cerramiento por encima del LIE. Contramedida: detección de gas con barrido de al menos el caudal necesario, o aberturas mayores a ras de suelo.',
+  'Zone 2':'La dilución es media. Todo el interior se clasifica por prudencia como zona 2. Equipos Ex de categoría 3G. Fuera, una franja a ras de suelo desde las aberturas.',
+  'Zone 2 NE':'La dilución es alta. Queda una zona 2 de extensión despreciable alrededor de la fuente. Aun así, el cerramiento necesita conexión equipotencial y ninguna fuente de ignición abierta.'}[r.zone];
+ $('verdict').style.borderLeftColor=col;
+ $('verdict').innerHTML=`<h3><span class="tag ${cls}">${r.zone.replace('Zone','Zona')}</span> en el interior · dilución ${r.dil} · disponibilidad ${r.avail}</h3><p style="margin:0">${txt}</p>`;
+ drawChart();
+}
+
+/* ---------- chart ---------- */
+const svg=$('chart');
+function drawChart(){
+ if(!last)return;
+ const r=last,w=svg.clientWidth||600,h=300,pl=46,pr=12,pt=12,pb=34;
+ const tmax=Math.min(Math.max(r.te*1.4,60),3600);
+ const cs=getComputedStyle(document.body),ink=cs.color;
+ const ser=[['Sin paso de aire',0,'#888'],['Natural',r.Qs.nat,'#d32027'],['Barrido',r.Qs.ex,'#f2a900']];
+ const ymax=120;
+ const X=t=>pl+(w-pl-pr)*t/tmax,Y=c=>pt+(h-pt-pb)*(1-Math.min(c,ymax)/ymax);
+ const conc=(q,t)=>{const W=r.W,V=r.V,te=r.te;
+  if(q<=0)return Math.min(W*t,r.m)/V;
+  const c=tt=>W/q*(1-Math.exp(-q*tt/V));
+  return t<=te?c(t):c(te)*Math.exp(-q*(t-te)/V)};
+ let s='';
+ for(const g of[0,25,50,75,100]){s+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(g)}" y2="${Y(g)}" stroke="currentColor" stroke-opacity=".12"/><text x="${pl-6}" y="${Y(g)+4}" text-anchor="end" font-size="11" fill="currentColor" fill-opacity=".7">${g}%</text>`}
+ s+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(100)}" y2="${Y(100)}" stroke="#ff7a1a" stroke-width="2"/><text x="${w-pr-4}" y="${Y(100)-5}" text-anchor="end" font-size="12" fill="#ff7a1a">LIE</text>`;
+ s+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(25)}" y2="${Y(25)}" stroke="#f2c200" stroke-dasharray="5 4"/><text x="${w-pr-4}" y="${Y(25)-5}" text-anchor="end" font-size="12" fill="currentColor">25 % LIE</text>`;
+ const yd=DET/UEGm*100;
+ s+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(yd)}" y2="${Y(yd)}" stroke="#1d8a4e" stroke-dasharray="2 3"/><text x="${pl+6}" y="${Y(yd)-5}" font-size="12" fill="#1d8a4e">Alarma 1 · 1.000 ppm</text>`;
+ for(let i=0;i<=5;i++){const t=tmax*i/5;s+=`<text x="${X(t)}" y="${h-12}" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity=".7">${tmax>300?nf(t/60,1)+' min':nf(t,0)+' s'}</text>`}
+ ser.forEach(([n,q,c],i)=>{let d='';for(let j=0;j<=160;j++){const t=tmax*j/160;d+=(j?'L':'M')+X(t).toFixed(1)+','+Y(conc(q,t)/UEGm*100).toFixed(1)}
+  s+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="2.5"/>`;
+  const tl=tmax*0.62,cy=Y(conc(q,tl)/UEGm*100);
+  const ly=cy-8<pt+12?cy+18:cy-8;
+  s+=`<text x="${X(tl)}" y="${ly}" font-size="12" font-weight="600" fill="${c}" text-anchor="middle">${n}${q>0?' '+nf(q*3600,0)+' m³/h':''}</text>`});
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.color=ink;svg.innerHTML=s;
+}
+new ResizeObserver(drawChart).observe(svg);
+
+/* ---------- scenarios ---------- */
+const SC=[
+ {id:'frei',t:'A · Al aire libre sin cerramiento',s:'Referencia fabricante/BWP',d:'<b>Zona 2</b> unos 1 m alrededor del equipo hasta el suelo, más una franja a ras de suelo. El viento diluye de forma fiable. Es determinante el área de protección del fabricante.',
+  zi:'–',za:'Zona 2 aprox. 1 m alrededor del equipo, hasta 2 m a ras de suelo',zv:'Área de protección del fabricante libre de aberturas, arquetas y desagües'},
+ {id:'ohne',t:'B · Cerramiento sin concepto de ventilación',s:'Peor caso en parada',d:'En parada solo queda el viento a través de las rejillas. Una fuga llena el cerramiento. <b>Zona 1 en el interior</b>, zona 2 fuera a ras de suelo y sobre la salida de aire. Así no se debe construir.',
+  zi:'Zona 1 (todo el interior)',za:'Zona 2: 1 m a ras de suelo, 1 m sobre la salida',zv:'– (estado no deseado)'},
+ {id:'gw',t:'C · Concepto ForCoTech en parada',s:'Detección de gas + barrido + aberturas a ras de suelo',d:'Los sensores avisan desde 1.000 ppm y arrancan el barrido. Dilución media, disponibilidad buena. <b>Zona 2 en el interior</b>, fuera una franja de 1 m a ras de suelo y 1 m sobre la salida.',
+  zi:'Zona 2 (todo el interior, por prudencia)',za:'Zona 2: 1 m a ras de suelo, 1 m sobre la salida',zv:'Barrido ≥ caudal necesario, señal de retorno, 2 umbrales'},
+ {id:'run',t:'D · En marcha con ventilador funcionando',s:'Dilución alta',d:'El ventilador del equipo mueve varias veces el aire necesario. Queda una <b>zona 2 NE</b>, solo localmente alrededor de las soldaduras. Diseñe aun así según el escenario C, porque todo equipo también está parado a veces.',
+  zi:'Zona 2 NE localmente alrededor de las fuentes',za:'NE',zv:'Ventilador en marcha (no suponer de forma permanente)'},
+ {id:'calc',t:'E · Desde el cálculo',s:'Sus datos abajo',d:'',zi:'',za:'',zv:''}
+];
+$('scen').innerHTML=SC.map(s=>`<button data-s="${s.id}" aria-pressed="false">${s.t}<small>${s.s}</small></button>`).join('');
+$('ztab').innerHTML=SC.slice(0,4).map(s=>`<tr><td><b>${s.t}</b></td><td>${s.zi}</td><td>${s.za}</td><td>${s.zv}</td></tr>`).join('');
+
+/* ---------- Komponenten ---------- */
+const GRP={u:'Equipo · fabricante',g:'Paquete de detección de gas',h:'Cerramiento'};
+const COMP=[
+ ['Compresor','u','Comprime el R290 gaseoso y mantiene el ciclo. Las conexiones y soldaduras del compresor son fuentes de escape de grado secundario.','Parte de la bomba de calor, evaluada por el fabricante según EN IEC 60335-2-40. No es un equipo ATEX.'],
+ ['Intercambiadores de aletas','u','Intercambian calor con el aire exterior y contienen gran parte de la carga. Una fuga aquí suele estar en la corriente de aire y en marcha se diluye mucho.','Responsabilidad del fabricante. Atención a la protección anticorrosión cerca del mar.'],
+ ['Ventiladores axiales','u','Impulsan el aire a través de las baterías y fuera del cerramiento. En marcha aportan una dilución alta. En alarma pueden funcionar al 100 % como barrido.','Como barrido solo con autorización escrita del fabricante.'],
+ ['Puntos de fuga del circuito','u','Soldaduras, válvulas Schrader, válvula de expansión y recipiente. Aquí empieza el cálculo: sección de fuga, presión y fase fijan la tasa de escape.','Escape de grado secundario. Prueba de estanqueidad según EN 378-2, sección de fuga en el cálculo 0,025–0,25 mm².'],
+ ['Sensores de gas infrarrojos','g','Miden el propano por infrarrojos (NDIR) a 10–15 cm del suelo, en los puntos más bajos y bajo el compresor. Alarma 1 a 1.000 ppm, alarma 2 al 20 % LIE.','Categoría 3G o superior, ensayados según EN 60079-29-1, calibración cada 6–12 meses.'],
+ ['Barrido (ventilador Ex)','g','Aspira a ras de suelo y expulsa al aire libre. Durante una fuga mantiene la concentración de fondo por debajo del 25 % LIE. El caudal sale del cálculo.','II 3G Ex … IIA T3, con control de caudal – si no, la disponibilidad no cuenta como buena.'],
+ ['Central de detección con LoRaWAN','g','Evalúa los sensores, acciona barrido y paro y comunica alarmas y averías al titular y al servicio técnico por LoRaWAN.','Montada fuera de la zona Ex, por tanto sin requisitos ATEX. Seguridad positiva: una avería se trata como la alarma 2.'],
+ ['Seccionador','g','En la alarma 2 corta en todos los polos todas las cargas eléctricas del cerramiento. Sensores y barrido siguen alimentados.','Fuera de la zona. Accionado por la central de detección, rearme solo tras reconocimiento manual.'],
+ ['Baliza y sirena','g','Avisan en el acceso en caso de alarma, antes de que alguien abra un panel. Además, señal Ex en los paneles.','Fuera de la zona sin requisitos ATEX, dentro en categoría 3G.'],
+ ['Conexión equipotencial','h','Une eléctricamente a tierra todos los perfiles y paneles de aluminio. Evita chispas por carga electrostática o corrientes de defecto.','TRGS 727. Medición antes de la puesta en marcha, conexión a la toma de tierra de cimentación.'],
+ ['Holgura inferior y aberturas de perfiles','h','El cerramiento no tiene suelo. El propano pesado sale libremente entre la base y los paneles y a través de los perfiles en lugar de acumularse.','No obstruir nunca las aberturas (nieve, hojas, grava). Ningún punto bajo ni arqueta cerca.'],
+ ['Rejillas de entrada de aire con silenciador','h','Entrada de aire en marcha. En parada, rejillas y holgura inferior aseguran con el viento el paso de aire natural.','La superficie libre entra en el cálculo (entrada de aire).'],
+ ['Silenciador de salida de tubos HSA3','h','Dos filas de tubos desplazadas atenúan el ruido de los ventiladores con poca pérdida de carga. El chorro de salida lleva el gas diluido hacia arriba.','Aluminio, clase de reacción al fuego A1. A diferencia de la lana mineral, no absorbe aceite con propano disuelto.'],
+ ['Bandeja de condensados con cable calefactor','u','Recoge condensados y agua de desescarche. El cable calefactor evita la congelación. El desagüe no va abierto al alcantarillado.','Por cuenta del cliente. Cable calefactor en ejecución Ex (3G, T3) con limitador de temperatura, desagüe con sifón.']
+];
+$('cg').innerHTML=COMP.map((c,i)=>`<button data-c="${i}" aria-pressed="false"><span class="n">${i+1}</span><b>${c[0]}</b><small>${GRP[c[1]]}</small><p>${c[2]}</p><p class="ax">${c[3]}</p></button>`).join('');
+
+/* ---------- 3D ---------- */
+let cur='gw';
+const view=$('view'),lblBox=$('lbls');
+let three=typeof THREE!=='undefined';
+let scene,camera,renderer,controls,haube,panels,zones,extras,labels=[],showLbl=true;
+if(!three){view.insertAdjacentHTML('beforeend','<p style="position:absolute;inset:auto 20px 60px;color:#ccc">No se pudo cargar la vista 3D.</p>')}
+else{
+ renderer=new THREE.WebGLRenderer({canvas:$('c3d'),antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ scene=new THREE.Scene();
+ camera=new THREE.PerspectiveCamera(38,1,0.1,200);
+ // eigene Orbit-Steuerung (Maus, Touch, Mausrad) – keine Zusatzbibliothek
+ const O={r:15.3,th:0.735,ph:1.19,t:new THREE.Vector3(0,1.3,0),autoRotate:false};
+ controls=O;
+ O.update=()=>{if(O.autoRotate)O.th+=0.0025;const sp=Math.sin(O.ph);camera.position.set(O.t.x+O.r*sp*Math.sin(O.th),O.t.y+O.r*Math.cos(O.ph),O.t.z+O.r*sp*Math.cos(O.th));camera.lookAt(O.t)};
+ const cv=renderer.domElement,ptr=new Map();let pd=0;
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size===2){const[a,b]=[...ptr.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+ cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const p=ptr.get(e.pointerId),dx=e.clientX-p[0],dy=e.clientY-p[1];ptr.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptr.size===1){O.th-=dx*0.008;O.ph=Math.min(Math.max(O.ph-dy*0.008,0.05),1.55)}
+  else if(ptr.size===2){const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)O.r=Math.min(Math.max(O.r*pd/d,5),40);pd=d}});
+ const up=e=>{ptr.delete(e.pointerId);pd=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.addEventListener('wheel',e=>{e.preventDefault();O.r=Math.min(Math.max(O.r*(1+e.deltaY*0.001),5),40)},{passive:false});
+ scene.add(new THREE.HemisphereLight(0xffffff,0x3a3d42,0.85));
+ const dl=new THREE.DirectionalLight(0xffffff,0.7);dl.position.set(6,10,4);scene.add(dl);
+ const gr=new THREE.Mesh(new THREE.PlaneGeometry(22,22),new THREE.MeshStandardMaterial({color:0x5a5f66,roughness:1}));
+ gr.rotation.x=-Math.PI/2;scene.add(gr);
+ const grid=new THREE.GridHelper(22,22,0x7a8088,0x6a7078);grid.position.y=0.002;scene.add(grid);
+ const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.6,metalness:.2});
+ const box=(w,h,d,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);return o};
+ // unit
+ const U={L:4.4,B:1.4,H:2.3};
+ const unit=new THREE.Group();scene.add(unit);
+ unit.add(box(U.L,0.15,U.B,0,0.075,0,mat(0x2c2f33)));
+ unit.add(box(U.L,U.H-0.15,U.B,0,0.15+(U.H-0.15)/2,0,mat(0xc9ccd1)));
+ for(const z of[-U.B/2-0.01,U.B/2+0.01])unit.add(box(U.L-0.3,1.5,0.02,0,1.25,z,mat(0x7d838b)));
+ for(const x of[-1.45,0,1.45]){const f=new THREE.Mesh(new THREE.CylinderGeometry(0.58,0.58,0.12,32),mat(0x25282c));f.position.set(x,U.H+0.06,0);unit.add(f)}
+ unit.add(box(1.0,0.7,0.8,-1.4,0.55,0,mat(0x3d5a80)));
+ const srcPos=[[-1.4,0.95,0.45],[0.6,0.5,-0.5],[1.7,1.1,0.5]];
+ for(const p of srcPos){const s=new THREE.Mesh(new THREE.SphereGeometry(0.07,16,12),new THREE.MeshStandardMaterial({color:0xd3141c,emissive:0x880000}));s.position.set(...p);unit.add(s)}
+ // haube
+ const HL=U.L+1.6,HB=U.B+1.6,HH=U.H+0.9,pf=0.045;
+ haube=new THREE.Group();scene.add(haube);
+ const pm=mat(0x30343a);
+ for(const x of[-HL/2,-HL/6,HL/6,HL/2])for(const z of[-HB/2,HB/2])haube.add(box(pf,HH,pf,x,HH/2,z,pm));
+ for(const y of[0.05,HH])for(const z of[-HB/2,HB/2])haube.add(box(HL,pf,pf,0,y,z,pm));
+ for(const y of[0.05,HH])for(const x of[-HL/2,HL/2])haube.add(box(pf,pf,HB,x,y,0,pm));
+ panels=new THREE.Group();haube.add(panels);
+ const pmat=new THREE.MeshStandardMaterial({color:0x9aa1a9,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false});
+ const gmat=new THREE.MeshStandardMaterial({color:0x1d2024,transparent:true,opacity:.55,side:THREE.DoubleSide,depthWrite:false});
+ const ph=HH-0.12;
+ for(const z of[-HB/2,HB/2]){const p=new THREE.Mesh(new THREE.PlaneGeometry(HL,ph),pmat);p.position.set(0,0.12+ph/2,z);panels.add(p);
+  const g=new THREE.Mesh(new THREE.PlaneGeometry(HL*0.62,1.5),gmat);g.position.set(0,1.1,z*1.002);panels.add(g)}
+ for(const x of[-HL/2,HL/2]){const p=new THREE.Mesh(new THREE.PlaneGeometry(HB,ph),pmat);p.rotation.y=Math.PI/2;p.position.set(x,0.12+ph/2,0);panels.add(p)}
+ const tm=mat(0xb9bec4);
+ for(let i=0;i<15;i++){for(const row of[0,1]){const t=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,HB-0.1,14),tm);t.rotation.x=Math.PI/2;t.position.set(-2.45+i*0.35+row*0.175,HH-0.15-row*0.24,0);panels.add(t)}}
+ // extras (sensors, ex-fan)
+ extras=new THREE.Group();scene.add(extras);
+ const sm=new THREE.MeshStandardMaterial({color:0x36c26e,emissive:0x0d4a24});
+ const sensPos=[[-HL/2+0.35,0.12,-HB/2+0.35],[HL/2-0.35,0.12,HB/2-0.35],[-1.4,0.12,0.95],[1.6,0.12,-0.95]];
+ for(const p of sensPos)extras.add(box(0.14,0.14,0.14,...p,sm));
+ const fan=new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.28,0.25,24),new THREE.MeshStandardMaterial({color:0xd3141c}));
+ fan.rotation.z=Math.PI/2;fan.position.set(HL/2+0.12,0.45,0);extras.add(fan);
+ const cm=c=>new THREE.MeshStandardMaterial({color:c,roughness:.5,metalness:.3});
+ unit.add(box(U.L+0.3,0.06,U.B+0.3,0,0.03,0,cm(0x8c9399)));
+ unit.add(box(U.L+0.2,0.03,0.03,0,0.075,U.B/2+0.1,cm(0xc0392b)));
+ const gapM=new THREE.MeshBasicMaterial({color:0x4fc3f7,transparent:true,opacity:.75});
+ for(const z of[-HB/2,HB/2])haube.add(box(HL,0.06,0.02,0,0.085,z,gapM));
+ for(const x of[-HL/2,HL/2])haube.add(box(0.02,0.06,HB,x,0.085,0,gapM));
+ haube.add(box(0.28,0.08,0.05,-HL/2+0.22,0.25,HB/2+0.04,cm(0xb87333)));
+ haube.add(box(0.03,0.35,0.03,-HL/2-0.15,0.17,HB/2+0.12,cm(0xb87333)));
+ const GZ=[1.8,0,HB/2+1.45];
+ extras.add(box(0.06,1.9,0.06,GZ[0],0.95,GZ[2],pm));
+ extras.add(box(0.45,0.55,0.18,GZ[0],1.4,GZ[2]+0.12,cm(0xeeeeee)));
+ extras.add(box(0.02,0.35,0.02,GZ[0]+0.17,1.85,GZ[2]+0.12,cm(0x222222)));
+ extras.add(box(0.3,0.35,0.15,GZ[0],0.75,GZ[2]+0.12,cm(0xf2c200)));
+ extras.add(box(0.08,0.08,0.06,GZ[0],0.75,GZ[2]+0.22,cm(0xd32027)));
+ const sl=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,0.22,20),new THREE.MeshStandardMaterial({color:0xff8a00,emissive:0x803c00}));
+ sl.position.set(HL/2+0.08,2.65,HB/2-0.15);extras.add(sl);
+ extras.add(box(0.12,0.12,0.16,HL/2+0.08,2.4,HB/2-0.15,cm(0x333333)));
+ const CP=[[-1.4,0.6,-0.45,'u'],[0.9,1.5,0.72,'u'],[1.45,2.42,0,'u'],[-1.4,0.95,0.45,'u'],[HL/2-0.35,0.12,HB/2-0.35,'g'],[HL/2+0.12,0.45,0,'g'],[GZ[0],1.4,GZ[2]+0.22,'g'],[GZ[0],0.75,GZ[2]+0.22,'g'],[HL/2+0.08,2.65,HB/2-0.15,'g'],[-HL/2+0.22,0.25,HB/2+0.06,'h'],[-1.2,0.085,HB/2,'h'],[-1.8,1.5,HB/2,'h'],[2.2,HH-0.1,HB/2-0.2,'h'],[2.25,0.06,0.85,'u']];
+ const hl=new THREE.Mesh(new THREE.SphereGeometry(0.32,24,16),new THREE.MeshBasicMaterial({color:0xd32027,transparent:true,opacity:.35,depthTest:false}));hl.visible=false;scene.add(hl);
+ let selC=-1,showComp=true;
+ const okC=i=>{const g=CP[i][3];return g==='u'||(g==='h'&&haube.visible)||(g==='g'&&extras.visible)};
+ function badges(){CP.forEach((p,i)=>{const el=document.createElement('button');el.className='bdg';el.textContent=i+1;el.setAttribute('aria-label',COMP[i][0]);el.setAttribute('aria-pressed',i===selC);el.addEventListener('click',()=>sel(i));lblBox.appendChild(el);labels.push({el,v:new THREE.Vector3(p[0],p[1],p[2]),c:i})})}
+ window.sel=function(i,scroll){
+  if(!okC(i))build('gw');
+  selC=i;const p=CP[i];hl.position.set(p[0],p[1],p[2]);hl.visible=true;
+  document.querySelectorAll('.bdg').forEach(b=>b.setAttribute('aria-pressed',b.textContent==String(i+1)));
+  document.querySelectorAll('#cg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==String(i)));
+  const c=COMP[i],ci=$('cinfo');ci.hidden=false;
+  ci.innerHTML=`<button aria-label="Cerrar">×</button><b>${i+1} · ${c[0]}</b>${c[2]}<p><b style="display:inline;font-size:14px">ATEX:</b> ${c[3]}</p>`;
+  ci.querySelector('button').addEventListener('click',()=>{ci.hidden=true;hl.visible=false;selC=-1;document.querySelectorAll('.bdg,#cg button').forEach(b=>b.setAttribute('aria-pressed',false))});
+  if(scroll)view.scrollIntoView({behavior:'smooth',block:'center'});
+ };
+ zones=new THREE.Group();scene.add(zones);
+ const zcol={z1:0xff7a1a,z2:0xf2c200};
+ function zb(w,h,d,x,y,z,t){const g=new THREE.BoxGeometry(w,h,d);const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:zcol[t],transparent:true,opacity:t==='z1'?.32:.22,depthWrite:false,side:THREE.DoubleSide}));m.position.set(x,y,z);zones.add(m);
+  const e=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:zcol[t]}));e.position.copy(m.position);zones.add(e)}
+ function zs(r,p,t){const m=new THREE.Mesh(new THREE.SphereGeometry(r,28,18),new THREE.MeshStandardMaterial({color:zcol[t],transparent:true,opacity:.3,depthWrite:false}));m.position.set(...p);zones.add(m)}
+ function lab(text,p,c){const el=document.createElement('div');el.className='lbl '+(c||'');el.textContent=text;lblBox.appendChild(el);labels.push({el,v:new THREE.Vector3(...p)})}
+ window.build=function(id){
+  cur=id;zones.clear();lblBox.innerHTML='';labels=[];
+  document.querySelectorAll('#scen button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===id));
+  const sc=SC.find(s=>s.id===id);
+  const withH=id!=='frei';haube.visible=withH;
+  extras.visible=id==='gw'||(id==='calc'&&last&&last.st==='ex');
+  const inner=t=>zb(HL-0.06,HH-0.04,HB-0.06,0,HH/2,0,t);
+  const band=(r,t)=>zb(HL+2*r,0.45,HB+2*r,0,0.225,0,t);
+  const top=t=>zb(HL-0.4,1.0,HB,0,HH+0.5,0,t);
+  if(id==='frei'){zb(U.L+2,U.H+1,U.B+2,0,(U.H+1)/2,0,'z2');zb(U.L+4,0.3,U.B+4,0,0.15,0,'z2');lab('Zona 2 · 1 m alrededor del equipo',[0,U.H+1.05,U.B/2+1],'z2');lab('Zona 2 a ras de suelo · 2 m',[U.L/2+2,0.35,0],'z2')}
+  if(id==='ohne'){inner('z1');band(1,'z2');top('z2');lab('Zona 1 · interior en parada',[0,1.9,HB/2],'z1');lab('Zona 2 · 1 m a ras de suelo',[HL/2+1,0.5,0],'z2');lab('Zona 2 · sobre la salida',[0,HH+1.05,0],'z2')}
+  if(id==='gw'){inner('z2');band(1,'z2');top('z2');lab('Zona 2 · interior',[-0.6,2.75,HB/2],'z2');lab('Zona 2 · 1 m a ras de suelo',[-HL/2-1,0.5,-0.9],'z2')}
+  if(id==='run'){for(const p of srcPos)zs(0.5,p,'z2');lab('Zona 2 NE · localmente en las soldaduras',[srcPos[2][0],srcPos[2][1]+0.7,srcPos[2][2]],'z2')}
+  if(id==='calc'&&last){const r=last,x=Math.min(Math.max(r.x,0.3),3);
+   if(r.zone==='Zone 1'){inner('z1');band(Math.max(1,Math.min(x,2)),'z2');top('z2');lab('Zona 1 · interior',[0,1.9,HB/2],'z1')}
+   else if(r.zone==='Zone 2'){inner('z2');band(Math.max(1,Math.min(x,2)),'z2');top('z2');lab('Zona 2 · interior',[0,1.9,HB/2],'z2');lab('Zona 2 a ras de suelo · '+nf(Math.max(1,Math.min(x,2)),1)+' m',[-HL/2-1,0.5,0],'z2')}
+   else{for(const p of srcPos)zs(Math.min(x,1.2),p,'z2');lab('Zone 2 NE · r = '+nf(Math.min(x,1.2),1)+' m',[srcPos[2][0],srcPos[2][1]+0.9,srcPos[2][2]],'z2')}
+   sc.d=`Cálculo: <b>${r.zone.replace('Zone','Zona')}</b> en el interior, dilución ${r.dil}, disponibilidad ${r.avail}. Escape ${nf(r.W*1000,2)} g/s, caudal de aire ${nf(r.Q*3600,0)} m³/h, extensión alrededor de la fuente ${nf(Math.ceil(r.x*10)/10,1)} m.`}
+  zones.visible=$('tZon').getAttribute('aria-pressed')==='true';
+  badges();if(selC>=0&&!okC(selC)){hl.visible=false;$('cinfo').hidden=true;selC=-1}
+  $('sdesc').innerHTML=sc.d;
+ };
+ function size(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+ const ro=new ResizeObserver(size);ro.observe(view);size();
+ const tmp=new THREE.Vector3();
+ (function loop(){requestAnimationFrame(loop);controls.update();if(hl.visible)hl.scale.setScalar(1+0.18*Math.sin(performance.now()/260));renderer.render(scene,camera);
+  const w=view.clientWidth,h=view.clientHeight;
+  for(const l of labels){tmp.copy(l.v).project(camera);const vis=(l.c===undefined?showLbl:showComp&&okC(l.c))&&tmp.z<1;l.el.style.display=vis?'block':'none';if(vis){l.el.style.left=((tmp.x+1)/2*w)+'px';l.el.style.top=((1-tmp.y)/2*h)+'px'}}})();
+ const tg=(id,fn)=>$(id).addEventListener('click',()=>{const b=$(id),on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);fn(on)});
+ tg('tPan',on=>panels.visible=on);
+ tg('tZon',on=>zones.visible=on);
+ tg('tLbl',on=>showLbl=on);
+ tg('tCmp',on=>showComp=on);
+ $('cg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)sel(+b.dataset.c,true)});
+ tg('tRot',on=>controls.autoRotate=on);
+ $('tTop').addEventListener('click',()=>{O.ph=0.05;O.r=17});
+ $('tIso').addEventListener('click',()=>{O.r=15.3;O.th=0.735;O.ph=1.19});
+}
+$('scen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(three)build(b.dataset.s);else{const sc=SC.find(s=>s.id===b.dataset.s);$('sdesc').innerHTML=sc.d}});
+$('frm').addEventListener('input',()=>{calc();if(cur==='calc'&&three)build('calc')});
+$('frm').addEventListener('change',()=>{calc();if(cur==='calc'&&three)build('calc')});
+$('apply').addEventListener('click',()=>{if(three){build('calc');$('view').scrollIntoView({behavior:'smooth',block:'center'})}});
+calc();
+if(three)build('gw');else $('sdesc').innerHTML=SC[2].d;
+}
+</script>
+</body>
+</html>

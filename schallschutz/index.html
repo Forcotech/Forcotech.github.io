@@ -655,6 +655,7 @@ section[id],h3[id]{scroll-margin-top:72px}[id^="calc-"]{scroll-margin-top:190px}
  <p class="lead">Reicht das? Ein Blick in Sekunden – für die Anfrage, nicht für das Gutachten.</p>
  <div class="calc" id="calc-ta">
   <a class="cfgx" hidden href="/konfigurator/">In den Konfigurator übernehmen</a>
+  <a class="cfgx" hidden href="/konfigurator/prognose/">Genauer rechnen: Detailprognose</a>
   <label><span>Schallleistung L<sub>WA</sub> Gerät(e) dB(A)</span><input id="eL" type="number" inputmode="decimal" value="82"></label>
   <label>Abstand zum Immissionsort (m)<input id="eR" type="number" inputmode="decimal" value="25" min="1"></label>
   <label>Aufstellung<select id="eQ"><option value="3">frei auf Boden/Dach</option><option value="6">vor einer Wand</option><option value="9">in einer Ecke</option></select></label>
@@ -990,10 +991,10 @@ const calcText=c=>{let h=c.previousElementSibling;while(h&&!/^H[23]$/.test(h.tag
 document.querySelectorAll('.calc[id^="calc-"]').forEach(c=>{const d=document.createElement('div');d.className='cx';
  const a=document.createElement('button');a.type='button';a.textContent='Zusammenfassung kopieren';a.onclick=async()=>{try{await navigator.clipboard.writeText(calcText(c));toast('Kopiert')}catch(e){toast('Kopieren nicht möglich – bitte markieren und manuell kopieren')}};
  const b=document.createElement('button');b.type='button';b.className='p';b.textContent='Werte für Anfrage übernehmen';b.onclick=()=>{const t=calcText(c);const k=NOTES.findIndex(n=>n.id===c.id);if(k>=0)NOTES[k]={id:c.id,t};else NOTES.push({id:c.id,t});nSave();nRender();toast('Übernommen – steht unten bei der Checkliste')};
- d.append(b,a);const g=c.querySelector('a.cfgx');if(g){g.hidden=false;g.addEventListener('click',()=>{const q=new URLSearchParams({src:'schallschutz'});const v=id=>{const e=document.getElementById(id);return e?String(e.value).trim():''};
+ d.append(b,a);[...c.querySelectorAll('a.cfgx')].reverse().forEach(g=>{g.hidden=false;g.addEventListener('click',()=>{const q=new URLSearchParams({src:'schallschutz'});const v=id=>{const e=document.getElementById(id);return e?String(e.value).trim():''};
   if(c.id==='calc-ta'){const ZM={'0':'6','1':'4','2':'3','3':'2','4':'1','5':'0','6':'5'},RM={'3':'0','6':'3','9':'6'};if(v('eL'))q.set('lw',v('eL'));if(v('eR'))q.set('dist',v('eR'));q.set('refl',RM[v('eQ')]||'0');q.set('kt',v('eK')||'0');if(ZM[v('eG')])q.set('zone',ZM[v('eG')])}
   else{if(v('rQ'))q.set('vol',v('rQ'));if(v('rP'))q.set('dp',v('rP'))}
-  g.href=g.href.split('?')[0]+'?'+q.toString()});d.prepend(g)}c.append(d)});
+  g.href=g.href.split('?')[0]+'?'+q.toString()});d.prepend(g)});c.append(d)});
 nRender();
 const reqText=()=>'Checkliste Schallschutz-Anfrage\n'+CK.map((c,i)=>`${st[i]?'[x]':'[ ]'} ${c[0]} – ${c[1]}`).join('\n')+(NOTES.length?'\n\n'+'Werte aus den Rechnern'+'\n\n'+NOTES.map(n=>n.t).join('\n\n'):'');
 $('#cmail').addEventListener('click',()=>{location.href='mailto:info@forcotech.com?subject='+encodeURIComponent('Schallschutz-Anfrage')+'&body='+encodeURIComponent(reqText())});

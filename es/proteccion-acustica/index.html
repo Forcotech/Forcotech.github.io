@@ -653,6 +653,7 @@ section[id],h3[id]{scroll-margin-top:72px}[id^="calc-"]{scroll-margin-top:190px}
  <p class="lead">¿Es suficiente? Una comprobación en segundos – para la consulta, no para el informe pericial.</p>
  <div class="calc" id="calc-ta">
   <a class="cfgx" hidden href="/konfigurator/es/">Pasar al configurador</a>
+  <a class="cfgx" hidden href="/konfigurator/es/prognose/">Más preciso: previsión detallada</a>
   <label><span>Potencia acústica L<sub>WA</sub> equipo(s) dB(A)</span><input id="eL" type="number" inputmode="decimal" value="82"></label>
   <label>Distancia al punto receptor (m)<input id="eR" type="number" inputmode="decimal" value="25" min="1"></label>
   <label>Ubicación<select id="eQ"><option value="3">libre en suelo/cubierta</option><option value="6">delante de una pared</option><option value="9">en una esquina</option></select></label>
@@ -988,10 +989,10 @@ const calcText=c=>{let h=c.previousElementSibling;while(h&&!/^H[23]$/.test(h.tag
 document.querySelectorAll('.calc[id^="calc-"]').forEach(c=>{const d=document.createElement('div');d.className='cx';
  const a=document.createElement('button');a.type='button';a.textContent='Copiar resumen';a.onclick=async()=>{try{await navigator.clipboard.writeText(calcText(c));toast('Copiado')}catch(e){toast('No se puede copiar – seleccionar y copiar manualmente')}};
  const b=document.createElement('button');b.type='button';b.className='p';b.textContent='Añadir a la consulta';b.onclick=()=>{const t=calcText(c);const k=NOTES.findIndex(n=>n.id===c.id);if(k>=0)NOTES[k]={id:c.id,t};else NOTES.push({id:c.id,t});nSave();nRender();toast('Añadido – aparece bajo la lista de control')};
- d.append(b,a);const g=c.querySelector('a.cfgx');if(g){g.hidden=false;g.addEventListener('click',()=>{const q=new URLSearchParams({src:'schallschutz'});const v=id=>{const e=document.getElementById(id);return e?String(e.value).trim():''};
+ d.append(b,a);[...c.querySelectorAll('a.cfgx')].reverse().forEach(g=>{g.hidden=false;g.addEventListener('click',()=>{const q=new URLSearchParams({src:'schallschutz'});const v=id=>{const e=document.getElementById(id);return e?String(e.value).trim():''};
   if(c.id==='calc-ta'){const ZM={'0':'6','1':'4','2':'3','3':'2','4':'1','5':'0','6':'5'},RM={'3':'0','6':'3','9':'6'};if(v('eL'))q.set('lw',v('eL'));if(v('eR'))q.set('dist',v('eR'));q.set('refl',RM[v('eQ')]||'0');q.set('kt',v('eK')||'0');if(ZM[v('eG')])q.set('zone',ZM[v('eG')])}
   else{if(v('rQ'))q.set('vol',v('rQ'));if(v('rP'))q.set('dp',v('rP'))}
-  g.href=g.href.split('?')[0]+'?'+q.toString()});d.prepend(g)}c.append(d)});
+  g.href=g.href.split('?')[0]+'?'+q.toString()});d.prepend(g)});c.append(d)});
 nRender();
 const reqText=()=>'Lista de control consulta de protección acústica\n'+CK.map((c,i)=>`${st[i]?'[x]':'[ ]'} ${c[0]} – ${c[1]}`).join('\n')+(NOTES.length?'\n\n'+'Valores de las calculadoras'+'\n\n'+NOTES.map(n=>n.t).join('\n\n'):'');
 $('#cmail').addEventListener('click',()=>{location.href='mailto:info@forcotech.com?subject='+encodeURIComponent('Consulta de protección acústica')+'&body='+encodeURIComponent(reqText())});

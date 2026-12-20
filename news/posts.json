@@ -13,6 +13,28 @@
       "title": "Schallhauben für HVAC und Batteriespeicher – die Präsentation als Video",
       "alt": "Titelbild des Videos: ForCoTech Schallhauben für HVAC-Anlagen und Batteriespeicher, daneben ein 3D-Modell einer Schallhaube",
       "teaser": "Aufbau, Schallreduktion, R290, IoT-Monitoring, ATEX und Batteriespeicher: unsere Präsentation als Video mit 3D-Modellen und Untertiteln – Kurzfassung 6 Minuten, Vollversion 21 Minuten."
+    },
+    "en": {
+      "title": "Acoustic enclosures for HVAC and battery storage – the presentation as a video",
+      "alt": "Title image of the video: ForCoTech acoustic enclosures for HVAC systems and battery storage, next to a 3D model of an enclosure",
+      "teaser": "Construction, noise reduction, R290, IoT monitoring, ATEX and battery storage: our presentation as a video with 3D models and subtitles – short version 6 minutes, full version 20 minutes.",
+      "image": "img/news/praesentation-schallhauben-hvac-bess-karte-en.webp",
+      "image_full": "img/news/praesentation-schallhauben-hvac-bess-en.webp",
+      "image_full_size": [
+        1280,
+        720
+      ]
+    },
+    "fr": {
+      "title": "Caissons acoustiques pour CVC et stockage par batteries – la présentation en vidéo",
+      "alt": "Image titre de la vidéo : caissons acoustiques ForCoTech pour installations CVC et stockage par batteries, à côté d'un modèle 3D de caisson",
+      "teaser": "Construction, réduction du bruit, R290, monitoring IoT, ATEX et stockage par batteries : notre présentation en vidéo avec modèles 3D et sous-titres – version courte 6 minutes, version complète 23 minutes.",
+      "image": "img/news/praesentation-schallhauben-hvac-bess-karte-fr.webp",
+      "image_full": "img/news/praesentation-schallhauben-hvac-bess-fr.webp",
+      "image_full_size": [
+        1280,
+        720
+      ]
     }
   },
   {

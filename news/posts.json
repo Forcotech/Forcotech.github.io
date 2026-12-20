@@ -1,5 +1,21 @@
 [
   {
+    "slug": "praesentation-schallhauben-hvac-bess",
+    "date": "2026-12-20",
+    "status": "online",
+    "image": "img/news/praesentation-schallhauben-hvac-bess-karte-de.webp",
+    "image_full": "img/news/praesentation-schallhauben-hvac-bess-de.webp",
+    "image_full_size": [
+      1280,
+      720
+    ],
+    "de": {
+      "title": "Schallhauben für HVAC und Batteriespeicher – die Präsentation als Video",
+      "alt": "Titelbild des Videos: ForCoTech Schallhauben für HVAC-Anlagen und Batteriespeicher, daneben ein 3D-Modell einer Schallhaube",
+      "teaser": "Aufbau, Schallreduktion, R290, IoT-Monitoring, ATEX und Batteriespeicher: unsere Präsentation als Video mit 3D-Modellen und Untertiteln – Kurzfassung 6 Minuten, Vollversion 21 Minuten."
+    }
+  },
+  {
     "slug": "hsa3-roehrenkulisse-3d",
     "date": "2026-11-30",
     "status": "online",

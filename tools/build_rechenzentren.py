@@ -53,7 +53,7 @@ SVG_TXT = {
     # abluft-schalldaempfer-modul.svg
     "HSA3-Helmholtz-Röhren Ø 200, 3 Reihen versetzt": ("HSA3 Helmholtz tubes Ø 200, 3 staggered rows", "Tubes de Helmholtz HSA3 Ø 200, 3 rangées en quinconce"),
     "Halbschalen an den Wänden": ("Half-shells on the walls", "Demi-coques sur les parois"),
-    "Rahmen MiniTec 45×45": ("MiniTec 45×45 frame", "Châssis MiniTec 45×45"),
+    "Rahmen Aluprofile 45×45": ("Aluminium frame 45×45", "Châssis alu 45×45"),
     "Axialventilatoren, Plenum 400 mm frei": ("Axial fans, 400 mm clear plenum", "Ventilateurs axiaux, plénum 400 mm"),
     "Trennebene zur Zuluft": ("Separation plane", "Plan de séparation"),
     "Röhrenquerschnitt": ("Tube cross-section", "Coupe d’un tube"),

@@ -33,25 +33,25 @@ T = {
            "Leitfaden herunterladen", "PDF · 39 Seiten · 3,9 MB", "Auch auf:",
            "Titelseite des Leitfadens Schallschutz für Rechenzentren"),
     "en": ("Free practical guide · PDF", "Noise Control for Data Centres",
-           "Power classes from edge to AI campus, air, direct-to-chip and immersion cooling, TA Lärm and international standards, "
+           "Power classes from edge to AI campus, air, direct-to-chip and immersion cooling, noise limits (German TA Lärm) and international standards, "
            "Acoustic Packs, RK-200 exhaust silencer with fan funnels, standby power, fire safety, circular economy and insulation comparison with HSA3 – "
            "with sketches, isometric drawings and test data.",
            "Download the guide", "PDF · 40 pages · 3.9 MB", "Also in:",
            "Cover of the guide Noise Control for Data Centres"),
     "fr": ("Guide pratique gratuit · PDF", "Protection acoustique des centres de données",
-           "Classes de puissance de l'edge au campus IA, refroidissement par air, direct-to-chip et immersion, TA Lärm et normes internationales, "
+           "Classes de puissance de l'edge au campus IA, refroidissement par air, direct-to-chip et immersion, valeurs limites (TA Lärm allemande) et normes internationales, "
            "Acoustic Packs, silencieux de sortie RK-200 avec entonnoirs, groupes électrogènes, sécurité incendie, économie circulaire et comparaison des isolants avec HSA3 – "
            "avec croquis, vues isométriques et mesures.",
            "Télécharger le guide", "PDF · 41 pages · 4,0 Mo", "Également en :",
            "Couverture du guide Protection acoustique des centres de données"),
     "it": ("Guida pratica gratuita · PDF", "Protezione acustica dei data center",
-           "Classi di potenza dall'edge al campus IA, raffreddamento ad aria, direct-to-chip e a immersione, TA Lärm e norme internazionali, "
+           "Classi di potenza dall'edge al campus IA, raffreddamento ad aria, direct-to-chip e a immersione, valori limite (TA Lärm tedesca, Legge 447/1995) e norme internazionali, "
            "Acoustic Pack, silenziatore di espulsione RK-200 con imbuti, gruppi elettrogeni, antincendio, economia circolare e confronto degli isolanti con HSA3 – "
            "con schizzi, viste isometriche e misure.",
            "Scarica la guida", "PDF · 40 pagine · 3,9 MB", "Disponibile anche in:",
            "Copertina della guida Protezione acustica dei data center"),
     "es": ("Guía práctica gratuita · PDF", "Protección acústica de centros de datos",
-           "Clases de potencia del edge al campus de IA, refrigeración por aire, direct-to-chip e inmersión, TA Lärm y normas internacionales, "
+           "Clases de potencia del edge al campus de IA, refrigeración por aire, direct-to-chip e inmersión, valores límite (TA Lärm alemana, Ley 37/2003) y normas internacionales, "
            "Acoustic Packs, silenciador de expulsión RK-200 con embudos, grupos electrógenos, protección contra incendios, economía circular y comparación de aislantes con HSA3 – "
            "con croquis, vistas isométricas y mediciones.",
            "Descargar la guía", "PDF · 40 páginas · 4,0 MB", "También en:",

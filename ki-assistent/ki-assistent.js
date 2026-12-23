@@ -9,7 +9,8 @@
  *           data-voice-technik="voice_xxx"       (optional, sonst Standardstimme des Agenten)
  *           data-voice-beratung="voice_xxx"      (Stimmen-ID der zweiten Stimme)
  *           data-site="forcotech.com"
- *           data-accent="#d6202a"></script>
+ *           data-accent="#d6202a"
+ *           data-avoid="#leiste, .foot"></script>  (optional: feste Leisten unten, denen der Knopf ausweicht)
  */
 
 const SCRIPT = document.querySelector('script[data-ki-assistent]');
@@ -19,6 +20,7 @@ const CFG = {
   voiceBeratung: SCRIPT?.dataset.voiceBeratung || '',
   site: SCRIPT?.dataset.site || location.hostname.replace(/^www\./, ''),
   accent: SCRIPT?.dataset.accent || '#d6202a',
+  avoid: SCRIPT?.dataset.avoid || '',
   sdkUrl: new URL('./elevenlabs-client.js', import.meta.url).href,
   contact: 'info@forcotech.com',
 };
@@ -128,7 +130,7 @@ function avatarSvg(who, size) {
 /* ---------- Demo-Antworten (nur ohne Agent-ID) ---------- */
 const DEMO_ANSWERS = [
   [/db|dezibel|leiser|dämm|daemm|lärm|laerm/i, 'Je nach Ausführung typisch −15 bis −20 dB(A), bei der H-Serie laut Website bis −25 dB(A). Ob das für Ihren Grenzwert reicht, rechnen wir für Ihr Projekt aus – Gerät, Abstand und Zielwert genügen für eine erste Einschätzung.'],
-  [/r290|propan|kältemittel|kaeltemittel/i, 'Ja, auch R290-Anlagen hausen wir ein: Hauben ohne Boden und mit Durchströmöffnungen verhindern, dass sich bei einem Leck Propan sammelt. Das ATEX-Konzept der Anlage bleibt Sache von Hersteller bzw. Betreiber.'],
+  [/r290|propan|kältemittel|kaeltemittel/i, 'Ja, auch R290-Anlagen hausen wir ein: Hauben ohne Boden und mit Durchströmöffnungen verhindern, dass sich bei einem Leck Propan sammelt. Unser ATEX-Konzept: https://www.forcotech.com/atex-r290/'],
   [/liefer|wann|dauer/i, 'Sonderanfertigungen meist 40–60 Tage ab Bestellung. Das Angebot kommt in der Regel innerhalb weniger Stunden, bei komplexen Projekten in 2–3 Tagen.'],
   [/preis|kost|€|euro|budget/i, 'Preise nenne ich als KI nicht. Für Standardprodukte zeigt das Planungstool Listen- bzw. Festpreise, alles andere bieten wir projektbezogen an: https://www.forcotech.com/konfigurator/'],
   [/wartung|service|zugang|tür|tuer/i, 'Es gibt keine Türen mit Schlössern – alle Paneele lassen sich ausbauen. So bleibt jede Seite für Service und Wartung zugänglich.'],
@@ -150,7 +152,7 @@ root.innerHTML = `
 <style>
   :host { all: initial; }
   * { box-sizing: border-box; min-width: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .launcher { position: fixed; right: 20px; bottom: 20px; z-index: 2147483000; display: flex; align-items: center; gap: 10px;
+  .launcher { position: fixed; right: 20px; bottom: 20px; z-index: 9000; display: flex; align-items: center; gap: 10px;
     background: #fff; color: #1d2026; border: 1px solid #e2dfda; border-radius: 999px; padding: 6px 16px 6px 6px;
     box-shadow: 0 6px 24px rgba(0,0,0,.14); cursor: pointer; font-size: 14px; font-weight: 600; }
   .launcher:hover { border-color: ${CFG.accent}; }
@@ -199,10 +201,12 @@ root.innerHTML = `
   .consent .row { display: flex; gap: 8px; }
   .consent .ok { background: ${CFG.accent}; color: #fff; }
   .consent .cancel { background: #f3f1ee; color: #1d2026; }
+  @media (max-width: 600px) { .launcher { right: 12px; padding: 5px; } .launcher .txt { display: none; } }
+  @media print { .launcher, .panel { display: none !important; } }
   @media (prefers-reduced-motion: reduce) { .stage .big { transition: none; } }
 </style>
 <button class="launcher" type="button" aria-label="${T.open}">
-  <span class="duo"><span>${avatarSvg('technik', 38)}</span><span>${avatarSvg('beratung', 38)}</span></span>${T.open}
+  <span class="duo"><span>${avatarSvg('technik', 38)}</span><span>${avatarSvg('beratung', 38)}</span></span><span class="txt">${T.open}</span>
 </button>
 <section class="panel" role="dialog" aria-label="${T.label}">
   <div class="ai-label"><span>${T.label}</span><button class="x" type="button" aria-label="${T.close}">×</button></div>
@@ -248,6 +252,22 @@ function addMsg(text, who) {
   d.innerHTML = linkify(text);
   log.appendChild(d);
   log.scrollTop = log.scrollHeight;
+}
+/* Knopf über feste Leisten am unteren Rand schieben, solange sie sichtbar sind */
+if (CFG.avoid) {
+  const launcher = $('.launcher');
+  const place = () => {
+    let free = 20;
+    document.querySelectorAll(CFG.avoid).forEach((el) => {
+      if (getComputedStyle(el).position !== 'fixed') return;
+      const r = el.getBoundingClientRect();
+      if (r.height && r.top < innerHeight && r.bottom > innerHeight - 90) free = Math.max(free, innerHeight - r.top + 12);
+    });
+    launcher.style.bottom = `${Math.round(Math.min(free, innerHeight / 2))}px`;
+  };
+  place();
+  addEventListener('resize', place);
+  setInterval(place, 500);
 }
 function setStatus(s) { statusEl.textContent = s || ''; }
 
@@ -296,6 +316,12 @@ async function endConv() {
   mouth(0);
 }
 
+// Seite, auf der der Besucher ist – nur Titel und Pfad, nie Parameter oder Anker (dort stehen im Konfigurator Projektwerte)
+function currentPage() {
+  const title = document.title.split(' | ')[0].trim().slice(0, 150);
+  return `${title} (https://www.${CFG.site}${location.pathname})`;
+}
+
 async function startConv(mode) {
   if (!sdk) sdk = await import(CFG.sdkUrl);
   const P = PERSONAS[persona];
@@ -306,7 +332,7 @@ async function startConv(mode) {
     agentId: CFG.agentId,
     textOnly: mode === 'text',
     overrides,
-    dynamicVariables: { persona, persona_name: P.fullName, marke: BRAND, modus: mode === 'voice' ? 'sprache' : 'text', website: CFG.site, sprache: LANG_NAME[lang] },
+    dynamicVariables: { persona, persona_name: P.fullName, marke: BRAND, modus: mode === 'voice' ? 'sprache' : 'text', website: CFG.site, seite: currentPage(), sprache: LANG_NAME[lang] },
     onMessage: ({ message, source }) => {
       if (!message) return;
       if (mode === 'voice' && source !== 'user' && message.trim() === P.hi) return; // Begrüßung steht schon im Verlauf

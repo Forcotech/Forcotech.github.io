@@ -58,6 +58,13 @@ Darunter das zweite 3D-Modell (#modell-3d-dach): `3d/schallhaube-dachansaugung.h
 dann `python3 tools/build_hserie.py`. Die FAQ-Daten (FAQPage) werden aus den <details>-Fragen erzeugt.
 Seit 30.10.2026 nicht mehr im Hauptmenü; erreichbar über Lösungen und die Startseite.
 
+## KI-Assistent
+
+`ki-assistent/laden.js` lädt das Widget `ki-assistent/ki-assistent.js` (Agent-ID, Stimme, Ausweich-Leisten stehen nur dort).
+Eingebunden über `anfrage.js` auf allen Seiten mit Anfrageformular, direkt auf ATEX-Konzept, Schallschutz-App und Leitfaden
+(alle Sprachen) sowie im Konfigurator (dort `tools/pwa_build.py`). Das Widget übergibt dem Agenten Titel und Pfad der Seite
+(Variable `seite`), nie Parameter oder Anker.
+
 ## Data-Center-Lösungen
 
 /rechenzentren/, /en/data-centres/, /fr/centres-de-donnees/: Inhalt in rechenzentren/_src/de.html, en.html bzw. fr.html

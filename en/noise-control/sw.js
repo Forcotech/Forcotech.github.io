@@ -1,5 +1,5 @@
 // Offline-Cache der Schallschutz-App (EN). Bei jeder inhaltlichen Änderung VERSION erhöhen.
-const VERSION = 'schallschutz-en-v12';
+const VERSION = 'schallschutz-en-v13';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', '/schallschutz/three.min.js',
   '/schallschutz/fonts/inter-latin-400-normal.woff2', '/schallschutz/fonts/inter-latin-600-normal.woff2',
   '/schallschutz/fonts/inter-tight-latin-600-normal.woff2', '/schallschutz/fonts/inter-tight-latin-700-normal.woff2',

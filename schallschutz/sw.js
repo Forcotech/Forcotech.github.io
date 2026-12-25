@@ -1,9 +1,9 @@
 // Offline-Cache der Schallschutz-App. Bei jeder inhaltlichen Änderung VERSION erhöhen.
-const VERSION = 'schallschutz-v19';
+const VERSION = 'schallschutz-v20';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'three.min.js',
   'fonts/inter-latin-400-normal.woff2', 'fonts/inter-latin-600-normal.woff2',
   'fonts/inter-tight-latin-600-normal.woff2', 'fonts/inter-tight-latin-700-normal.woff2',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', '/img/forcotech-logo.png'];
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', '/img/forcotech-logo.png', '/toolleiste.css'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });

@@ -161,6 +161,15 @@ rechenzentren/_src/*.html (danach build_rechenzentren.py), build_sprachen.py ers
 Das PDF ist die auf das ForCoTech-Layout (schwarz/rot, Logo, forcotech.com) umgestellte Fassung des Leitfadens
 von Silent Engineering; Umstellskript liegt außerhalb des Repositorys.
 
+## Tool-Leiste (alle Seiten)
+
+Schmale Zeile ganz oben mit Links zu TGA-Planungstool, BESS-Planung (eSilent) und Schallschutz-App, gleich auf forcotech.com,
+esilent-schallhauben.com und silent-mode.com. Texte, Ziele und Gestaltung nur in `tools/toolleiste.py`; `tools/build_news.py`
+setzt sie zuletzt in alle Seiten (zwischen `<!-- TOOLLEISTE:START -->` und `<!-- TOOLLEISTE:END -->`) und schreibt
+`toolleiste.css`. `tools/check.py` meldet Seiten mit fehlender oder veralteter Leiste. Das Skript liegt gleichlautend im
+Konfigurator-Repository, von dort werden die beiden anderen Websites gesetzt. Der Hinweis „Standort noch offen?“ (`.bessplan`)
+steht in loesungen/_src/wechselrichter.*.html und news/_src/schallschutz-bess-r290-hsa3.*.html.
+
 ## Startseite: TGA-Planungstool & Auslegungsrechner
 
 Abschnitt `#planungstool` auf allen fünf Startseiten (zwischen `<!-- PLANUNGSTOOL:START -->` und `<!-- PLANUNGSTOOL:END -->`,

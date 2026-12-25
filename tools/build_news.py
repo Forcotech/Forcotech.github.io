@@ -409,6 +409,8 @@ def build():
     else:
         s = s.rstrip() + "\n\n" + block + "\n"
     f.write_text(s, encoding="utf-8")
+    import toolleiste  # Tool-Leiste oben auf allen Seiten – immer zuletzt
+    toolleiste.setzen(ROOT)
     print(f"{len(posts)} Beitrag/Beiträge gebaut" + (" (inkl. Entwürfe)" if ALLE else ""))
 
 

@@ -43,8 +43,12 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--red);o
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<!-- TOOLLEISTE-CSS:START --><link rel="stylesheet" href="/toolleiste.css"><!-- TOOLLEISTE-CSS:END -->
 </head>
 <body>
+<!-- TOOLLEISTE:START -->
+<nav class="tb" lang="it" aria-label="I nostri strumenti"><div class="tb-in"><span class="tb-l">I nostri strumenti</span><a href="https://www.forcotech.com/konfigurator/it/">Tool di progettazione HVAC</a><a href="https://esilent-schallhauben.com/it/bess-planning.html">Progettazione accumuli (BESS)</a><a href="https://www.forcotech.com/it/protezione-acustica/">App acustica in 3D</a></div><details><summary>I nostri strumenti</summary><div class="tb-m"><a href="https://www.forcotech.com/konfigurator/it/">Tool di progettazione HVAC</a><a href="https://esilent-schallhauben.com/it/bess-planning.html">Progettazione accumuli (BESS)</a><a href="https://www.forcotech.com/it/protezione-acustica/">App acustica in 3D</a></div></details></nav>
+<!-- TOOLLEISTE:END -->
 
 <style>
 .hero{background:var(--hero);color:#f1f2f4}

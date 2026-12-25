@@ -91,6 +91,14 @@ def check_pages():
     print(f"Seiten: {n} geprüft")
 
 
+def check_toolleiste():
+    if not (ROOT / "tools" / "toolleiste.py").exists():
+        return  # zusammengestellte Veröffentlichung ohne tools/
+    import toolleiste
+    for f in toolleiste.setzen(ROOT, pruefen=True):
+        errors.append(f"{f}: Tool-Leiste fehlt oder ist veraltet – python3 tools/build_news.py ausführen")
+
+
 def check_css():
     css = ROOT / "style.css"
     if css.exists():
@@ -127,6 +135,7 @@ def main():
     check_repo()
     check_pages()
     check_css()
+    check_toolleiste()
     check_sitemap()
     for n in notes:
         print("HINWEIS ", n)

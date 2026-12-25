@@ -28,6 +28,7 @@ import startseite_anfrage as sa  # noqa: E402
 import leitfaden_rz as lrz  # noqa: E402
 import startseite_planungstool as spt  # noqa: E402
 import startseite_schallschutz as ssa  # noqa: E402
+import toolleiste  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 HERE = ROOT / "tools" / "sprachen"
@@ -179,6 +180,7 @@ def links(s, lang):
     for en, t in sorted(PATHS.items(), key=lambda x: -len(x[0])):
         s = re.sub(r'href="(?:https://www\.forcotech\.com)?' + re.escape(en) + r'(#[^"]*)?"', lambda m: f'href="{t[lang]}{m.group(1) or ""}"', s)
     s = s.replace("https://www.forcotech.com/konfigurator/en/", f"https://www.forcotech.com/konfigurator/{lang}/")
+    s = s.replace("https://esilent-schallhauben.com/en/", f"https://esilent-schallhauben.com/{lang}/")
     return s
 
 
@@ -217,6 +219,7 @@ def subpage(en_path, lang, d):
 def home(lang, d):
     src = (ROOT / "en/index.html").read_text(encoding="utf-8")
     # Blöcke, die IT/ES nicht hat oder die anders entstehen
+    src = toolleiste.entfernen(src)  # setzt tools/build_news.py je Sprache neu
     src = re.sub(r"<!-- AUFBAU:START.*?<!-- AUFBAU:END -->\n?", "", src, flags=re.S)
     src = re.sub(r"<!-- NEWS:START.*?<!-- NEWS:END -->\n?", "", src, flags=re.S)
     src = re.sub(r'<section id="contact">.*?</section>', '<section id="contact"></section>', src, flags=re.S)

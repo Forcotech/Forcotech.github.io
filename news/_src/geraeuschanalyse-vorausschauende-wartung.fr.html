@@ -1,0 +1,56 @@
+<p class="nlead">Un palier s’use, une roue de ventilateur perd son équilibre, un compresseur tourne sous une mauvaise charge : beaucoup de défauts mécaniques modifient le bruit bien avant la panne. Qui analyse ce bruit en continu peut réparer avant l’arrêt de l’installation.</p>
+
+<h2>Le défaut s’annonce</h2>
+<p>Un technicien expérimenté entre dans un local technique et sait en quelques secondes que quelque chose ne va pas. Il compare ce qu’il entend au son habituel de l’installation. Mais il est rarement sur place, et l’oreille remarque un défaut assez tard. Les capteurs écoutent jour et nuit et captent aussi des fréquences que nous n’entendons pas.</p>
+<figure><img src="/img/news/geraeuschanalyse-verlauf-fr.svg" width="760" height="396" loading="lazy" alt="Évolution d’un palier endommagé : d’abord ultrasons, puis vibration, bruit audible, chaleur et panne"><figcaption>Évolution typique d’un palier endommagé, schéma sans échelle de temps</figcaption></figure>
+<p>Entre le premier signal et la panne, il reste du temps pour commander une pièce et fixer une intervention. Ce délai dépend du composant, de la charge et de la vitesse.</p>
+
+<h2>Chaque défaut a sa signature sonore</h2>
+<p>Un bruit peut être décomposé en fréquences, et une bonne partie se calcule. Un ventilateur à 900 tours par minute tourne à 15 Hz. Avec 7 pales, il produit un son à 7 × 15 = 105 Hz. Comme les causes se situent à des endroits différents du spectre, l’analyse indique aussi où chercher.</p>
+<figure><img src="/img/news/geraeuschanalyse-spektrum-fr.svg" width="760" height="368" loading="lazy" alt="Spectre d’un ventilateur, sain et avec balourd et palier endommagé"><figcaption>Exemple de calcul : 900 tr/min, 7 pales. Niveaux choisis librement, pas une mesure</figcaption></figure>
+<div class="tbl"><table>
+<tr><th>Cause</th><th>Signe typique</th></tr>
+<tr><td>Balourd de la roue</td><td>La fréquence de rotation se renforce nettement</td></tr>
+<tr><td>Arbres mal alignés</td><td>Le double de la fréquence de rotation ressort</td></tr>
+<tr><td>Palier endommagé</td><td>Chocs réguliers, bruit dans les hautes fréquences</td></tr>
+<tr><td>Pièces desserrées</td><td>Claquements, nombreux multiples de la fréquence de rotation</td></tr>
+<tr><td>Échangeur encrassé</td><td>Le ventilateur tourne plus vite, l’écoulement est plus bruyant</td></tr>
+<tr><td>Fuite d’air comprimé ou de gaz</td><td>Sifflement, marqué dans les ultrasons</td></tr>
+</table></div>
+
+<h2>Le système apprend l’état normal</h2>
+<p>Les enregistrements de défauts sont rares. La plupart des méthodes apprennent donc <a href="https://arxiv.org/html/2503.10435v3">uniquement à partir de bruits normaux</a> et signalent ce qui s’en écarte. Le premier message est simplement : « L’installation sonne différemment. » Un technicien en cherche la cause, et chaque constat améliore l’évaluation suivante.</p>
+<figure><img src="/img/news/geraeuschanalyse-ablauf-fr.svg" width="760" height="286" loading="lazy" alt="Déroulement : enregistrer, décomposer, comparer, signaler, contrôler, apprendre"><figcaption>Du microphone à l’alerte de maintenance</figcaption></figure>
+<p>Les essais en laboratoire sur des compresseurs sont prometteurs. Une étude de 2026 a distingué huit états sur un compresseur à piston et classé <a href="https://www.papers.phmsociety.org/index.php/ijphm/article/download/4585/2813">environ 98 % des enregistrements correctement</a>. Dans le projet CompWatch du Fraunhofer IKTS, un capteur de bruit aérien a surtout bien détecté <a href="https://www.ikts.fraunhofer.de/en/departments/electronics_microsystems_biomedicine/systems_for_testing_analysis/machine_learning_data_analysis/compwatch_automatic_monitoring_compressors.html">les fuites d’air comprimé et les filtres à air encrassés</a>.</p>
+
+<h2>Le caisson devient une salle de mesure</h2>
+<p>Le principal obstacle à la surveillance acoustique est le bruit extérieur : les défauts naissants sont discrets et <a href="https://www.idmt.fraunhofer.de/en/institute/projects-products/projects/industrial-acoustic-anomaly-detection.html">facilement masqués par le bruit de fond</a>. Un caisson acoustique isole dans les deux sens. Il protège les voisins de la machine et le microphone du trafic et des installations proches. La distance et la position des capteurs restent fixes, ce qui rend les mesures comparables au fil des ans.</p>
+<figure><img src="/img/news/geraeuschanalyse-haube-fr.svg" width="760" height="484" loading="lazy" alt="Coupe d’un caisson acoustique avec microphone intérieur, capteur vibratoire sur le compresseur et microphone extérieur"><figcaption>Coupe d’un caisson acoustique avec trois points de mesure, schéma de principe</figcaption></figure>
+<p>Le silence n’est pas complet dans le caisson. Un reste de bruit extérieur entre par les passages d’air, et plusieurs ventilateurs se superposent. Un microphone extérieur et un capteur monté sur le compresseur aident à séparer les sources.</p>
+
+<h2>Où sont les limites</h2>
+<ul>
+<li><b>Le laboratoire n’est pas le terrain :</b> l’étude sur les compresseurs n’a testé ni le bruit d’usine ni plusieurs défauts simultanés.</li>
+<li><b>États de fonctionnement :</b> charge partielle, pleine charge et dégivrage sonnent différemment. Sans données de la régulation, il y aura de fausses alertes.</li>
+<li><b>Tous les défauts ne s’entendent pas :</b> une perte lente de fluide frigorigène apparaît souvent d’abord dans la pression et la température. L’acoustique complète ces mesures.</li>
+<li><b>Protection des données :</b> un microphone peut capter des conversations. Mieux vaut analyser sur place et n’enregistrer que des indicateurs.</li>
+<li><b>Fluides inflammables :</b> pour le R290, il faut définir à l’avance l’électronique autorisée dans la zone protégée.</li>
+</ul>
+
+<h2>Commencer petit, mesurer tôt</h2>
+<p>Le meilleur moment pour la première mesure est la mise en service. L’installation est saine, et son bruit devient la référence pour les années suivantes.</p>
+<ol>
+<li>Choisir une installation dont la panne coûterait vraiment cher.</li>
+<li>Enregistrer l’état normal dans tous les modes de fonctionnement, si possible en été et en hiver.</li>
+<li>Relever la vitesse, la charge et la température de la régulation.</li>
+<li>Dans un premier temps, observer les alertes et documenter chaque constat.</li>
+<li>Ensuite seulement, lier les dates de maintenance aux alertes.</li>
+</ol>
+<p>Pour la maintenance prédictive en général, le Pacific Northwest National Laboratory cite <a href="https://www.pnnl.gov/projects/om-best-practices/maintenance-approaches">8 à 12 % d’économies</a> par rapport à une maintenance préventive fixe. En face, il faut compter les dépenses de mesure et de formation.</p>
+
+<div class="target">
+<h3>Conclusion</h3>
+<p>Aujourd’hui, notre <a href="/fr/iot/">monitoring IoT</a> mesure le niveau sonore, la perte de charge, la température et le courant. L’analyse de la signature sonore serait une prochaine étape possible. Pour une installation sous caisson acoustique, elle est toute indiquée : l’espace de mesure protégé existe déjà. Pour sécuriser les capteurs et leurs données, lisez notre article sur <a href="/fr/actualites/hvac-iot-cyberrisiken-waermepumpen/">les cyberrisques des installations CVC connectées</a>.</p>
+</div>
+
+<p class="nsrc"><b>Sources :</b> <a href="https://www.papers.phmsociety.org/index.php/ijphm/article/download/4585/2813">PHM Society – surveillance de compresseurs par apprentissage profond (2026)</a> · <a href="https://www.ikts.fraunhofer.de/en/departments/electronics_microsystems_biomedicine/systems_for_testing_analysis/machine_learning_data_analysis/compwatch_automatic_monitoring_compressors.html">Fraunhofer IKTS – CompWatch</a> · <a href="https://www.idmt.fraunhofer.de/en/institute/projects-products/projects/industrial-acoustic-anomaly-detection.html">Fraunhofer IDMT – détection d’anomalies en milieu bruyant</a> · <a href="https://arxiv.org/html/2503.10435v3">Synthèse sur la détection acoustique d’anomalies (DCASE)</a> · <a href="https://www.pnnl.gov/projects/om-best-practices/maintenance-approaches">PNNL – stratégies de maintenance</a></p>

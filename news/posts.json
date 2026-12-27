@@ -1,5 +1,31 @@
 [
   {
+    "slug": "geraeuschanalyse-vorausschauende-wartung",
+    "date": "2026-12-27",
+    "status": "online",
+    "image": "img/news/geraeuschanalyse-karte.webp",
+    "image_full": "img/news/geraeuschanalyse.webp",
+    "image_full_size": [
+      1280,
+      720
+    ],
+    "de": {
+      "title": "Wenn die Maschine anders klingt: vorausschauende Wartung durch Geräuschanalyse",
+      "alt": "Schnitt durch eine Schallhaube mit drei Messpunkten, daneben ein Frequenzspektrum im Vergleich gesund und beschädigt",
+      "teaser": "Viele Schäden an Ventilatoren und Verdichtern sind zu hören, bevor die Anlage ausfällt. Wie Sensoren den Klang auswerten, wo die Grenzen liegen und warum eine Schallhaube ein guter Messraum ist."
+    },
+    "en": {
+      "title": "When the machine sounds different: predictive maintenance through sound analysis",
+      "alt": "Section through an acoustic enclosure with three measuring points, next to a frequency spectrum comparing healthy and damaged",
+      "teaser": "Many faults in fans and compressors can be heard before the unit fails. How sensors analyse the sound, where the limits are, and why an acoustic enclosure is a good measuring room."
+    },
+    "fr": {
+      "title": "Quand la machine sonne autrement : la maintenance prédictive par l’analyse du bruit",
+      "alt": "Coupe d’un caisson acoustique avec trois points de mesure, à côté d’un spectre comparant l’état sain et endommagé",
+      "teaser": "Beaucoup de défauts de ventilateurs et de compresseurs s’entendent avant la panne. Comment les capteurs analysent le bruit, quelles sont les limites et pourquoi un caisson acoustique est un bon espace de mesure."
+    }
+  },
+  {
     "slug": "praesentation-schallhauben-hvac-bess",
     "date": "2026-12-20",
     "status": "online",

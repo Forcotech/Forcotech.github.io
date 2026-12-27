@@ -1,0 +1,56 @@
+<p class="nlead">Ein Lager verschleißt, ein Lüfterrad bekommt Unwucht, ein Verdichter läuft unter falscher Last: Viele mechanische Schäden verändern das Geräusch, lange bevor etwas ausfällt. Wer es dauerhaft auswertet, kann reparieren, bevor die Anlage steht.</p>
+
+<h2>Der Schaden kündigt sich an</h2>
+<p>Erfahrene Techniker betreten einen Maschinenraum und wissen nach wenigen Sekunden, dass etwas nicht stimmt. Sie vergleichen, was sie hören, mit dem Klang, den die Anlage sonst hat. Nur sind sie selten da, und das Ohr bemerkt einen Schaden erst spät. Sensoren hören rund um die Uhr zu und erfassen auch Frequenzen, die wir nicht wahrnehmen.</p>
+<figure><img src="/img/news/geraeuschanalyse-verlauf-de.svg" width="760" height="396" loading="lazy" alt="Verlauf eines Lagerschadens: zuerst Ultraschall, dann Schwingung, hörbares Geräusch, Wärme und Ausfall"><figcaption>Typischer Verlauf eines Lagerschadens, schematisch und ohne Zeitmaßstab</figcaption></figure>
+<p>Zwischen dem ersten Signal und dem Ausfall liegt die Zeit, um ein Ersatzteil zu bestellen und einen Termin zu legen. Wie lang sie ist, hängt von Bauteil, Last und Drehzahl ab.</p>
+
+<h2>Jeder Fehler hat sein eigenes Klangbild</h2>
+<p>Ein Geräusch lässt sich in seine Frequenzen zerlegen, und vieles davon ist berechenbar. Ein Ventilator mit 900 Umdrehungen pro Minute dreht mit 15 Hz. Hat er 7 Flügel, entsteht ein Ton bei 7 × 15 = 105 Hz. Weil die Ursachen an verschiedenen Stellen im Spektrum sitzen, zeigt die Auswertung auch, wo man suchen muss.</p>
+<figure><img src="/img/news/geraeuschanalyse-spektrum-de.svg" width="760" height="368" loading="lazy" alt="Spektrum eines Ventilators, gesund und mit Unwucht und Lagerschaden im Vergleich"><figcaption>Rechenbeispiel: 900 U/min, 7 Flügel. Pegel frei gewählt, keine Messung</figcaption></figure>
+<div class="tbl"><table>
+<tr><th>Ursache</th><th>Typisches Zeichen</th></tr>
+<tr><td>Unwucht am Lüfterrad</td><td>Drehfrequenz wird deutlich stärker</td></tr>
+<tr><td>Wellen schlecht ausgerichtet</td><td>Doppelte Drehfrequenz tritt hervor</td></tr>
+<tr><td>Lagerschaden</td><td>Regelmäßige Stöße, Rauschen bei hohen Frequenzen</td></tr>
+<tr><td>Lockere Teile</td><td>Klappern, viele Vielfache der Drehfrequenz</td></tr>
+<tr><td>Verschmutzter Wärmetauscher</td><td>Ventilator dreht höher, Strömung rauscht stärker</td></tr>
+<tr><td>Leck an Druckluft oder Gas</td><td>Zischen, stark im Ultraschall</td></tr>
+</table></div>
+
+<h2>Das System lernt den Normalzustand</h2>
+<p>Aufnahmen von Schäden sind selten. Die Verfahren lernen deshalb meist <a href="https://arxiv.org/html/2503.10435v3">nur aus normalen Geräuschen</a> und melden, was davon abweicht. Die Meldung lautet zunächst: „Die Anlage klingt anders.“ Die Ursache klärt eine Fachkraft, und mit jedem Befund wird die Zuordnung besser.</p>
+<figure><img src="/img/news/geraeuschanalyse-ablauf-de.svg" width="760" height="286" loading="lazy" alt="Ablauf: aufnehmen, zerlegen, vergleichen, melden, prüfen, nachlernen"><figcaption>Vom Mikrofon zur Wartungsmeldung</figcaption></figure>
+<p>Laborversuche an Verdichtern sind vielversprechend. Eine Studie von 2026 unterschied an einem Kolbenverdichter acht Zustände und ordnete <a href="https://www.papers.phmsociety.org/index.php/ijphm/article/download/4585/2813">rund 98 % der Aufnahmen richtig zu</a>. Im Projekt CompWatch des Fraunhofer IKTS erkannte ein Luftschallsensor vor allem <a href="https://www.ikts.fraunhofer.de/en/departments/electronics_microsystems_biomedicine/systems_for_testing_analysis/machine_learning_data_analysis/compwatch_automatic_monitoring_compressors.html">Druckluftlecks und verschmutzte Luftfilter</a> gut.</p>
+
+<h2>Die Schallhaube wird zum Messraum</h2>
+<p>Der größte Gegner der akustischen Überwachung ist fremder Lärm: Frühe Schäden sind leise und gehen im <a href="https://www.idmt.fraunhofer.de/en/institute/projects-products/projects/industrial-acoustic-anomaly-detection.html">Hintergrundgeräusch leicht unter</a>. Eine Schallhaube dämmt in beide Richtungen. Sie schützt die Nachbarn vor der Maschine und das Mikrofon vor Verkehr und Nachbaranlagen. Dazu bleiben Abstand und Einbauort der Sensoren fest, was Messungen über Jahre vergleichbar macht.</p>
+<figure><img src="/img/news/geraeuschanalyse-haube-de.svg" width="760" height="484" loading="lazy" alt="Schnitt durch eine Schallhaube mit Mikrofon innen, Körperschallsensor am Verdichter und Mikrofon außen"><figcaption>Schnitt durch eine Schallhaube mit drei Messpunkten, Prinzipskizze</figcaption></figure>
+<p>Ganz still ist es unter der Haube nicht. Durch die Luftwege dringt ein Rest Außenlärm ein, und mehrere Ventilatoren überlagern sich. Ein Außenmikrofon und ein Sensor direkt am Verdichter helfen beim Trennen.</p>
+
+<h2>Wo die Grenzen liegen</h2>
+<ul>
+<li><b>Labor ist nicht Betrieb:</b> Werkslärm und mehrere gleichzeitige Fehler wurden in der Verdichterstudie nicht geprüft.</li>
+<li><b>Betriebszustände:</b> Teillast, Volllast und Abtauung klingen verschieden. Ohne Daten aus der Regelung gibt es falschen Alarm.</li>
+<li><b>Nicht jeder Fehler ist hörbar:</b> Schleichender Kältemittelverlust zeigt sich oft zuerst in Druck und Temperatur. Akustik ergänzt diese Messwerte.</li>
+<li><b>Datenschutz:</b> Mikrofone können Gespräche erfassen. Am besten wertet ein Gerät vor Ort aus und speichert nur Kennwerte.</li>
+<li><b>Brennbare Kältemittel:</b> Bei R290-Anlagen muss vorab geklärt sein, welche Elektronik im Schutzbereich zulässig ist.</li>
+</ul>
+
+<h2>Klein anfangen, früh messen</h2>
+<p>Der beste Zeitpunkt für die erste Messung ist die Inbetriebnahme. Dann ist die Anlage gesund, und ihr Klang wird zum Maßstab für alle späteren Jahre.</p>
+<ol>
+<li>Eine Anlage wählen, deren Ausfall wirklich teuer wäre.</li>
+<li>Den Normalzustand in allen Betriebsarten aufnehmen, möglichst über Sommer und Winter.</li>
+<li>Drehzahl, Last und Temperatur aus der Regelung mitschreiben.</li>
+<li>Meldungen zunächst nur beobachten und jeden Befund festhalten.</li>
+<li>Erst danach Wartungstermine an die Meldungen koppeln.</li>
+</ol>
+<p>Das Pacific Northwest National Laboratory nennt für vorausschauende Wartung im Allgemeinen <a href="https://www.pnnl.gov/projects/om-best-practices/maintenance-approaches">8 bis 12 % Ersparnis</a> gegenüber fester vorbeugender Wartung. Dem stehen Ausgaben für Messtechnik und Schulung gegenüber.</p>
+
+<div class="target">
+<h3>Fazit</h3>
+<p>Unser <a href="/iot/">IoT-Monitoring</a> misst heute Schallpegel, Druckverlust, Temperatur und Strom. Die Auswertung des Klangbilds wäre ein möglicher nächster Schritt. Für Anlagen unter einer Schallhaube liegt er nahe, denn der abgeschirmte Messraum ist schon da. Wie Sie die Sensoren und ihre Datenwege absichern, lesen Sie im Beitrag <a href="/news/hvac-iot-cyberrisiken-waermepumpen/">Cyberrisiken vernetzter HVAC-Anlagen</a>.</p>
+</div>
+
+<p class="nsrc"><b>Quellen:</b> <a href="https://www.papers.phmsociety.org/index.php/ijphm/article/download/4585/2813">PHM Society – Verdichterüberwachung mit Deep Learning (2026)</a> · <a href="https://www.ikts.fraunhofer.de/en/departments/electronics_microsystems_biomedicine/systems_for_testing_analysis/machine_learning_data_analysis/compwatch_automatic_monitoring_compressors.html">Fraunhofer IKTS – CompWatch</a> · <a href="https://www.idmt.fraunhofer.de/en/institute/projects-products/projects/industrial-acoustic-anomaly-detection.html">Fraunhofer IDMT – Anomalieerkennung in lauter Umgebung</a> · <a href="https://arxiv.org/html/2503.10435v3">Überblick zur akustischen Anomalieerkennung (DCASE)</a> · <a href="https://www.pnnl.gov/projects/om-best-practices/maintenance-approaches">PNNL – Wartungsstrategien</a></p>

@@ -1,0 +1,56 @@
+<p class="nlead">A bearing wears, a fan wheel loses its balance, a compressor runs under the wrong load: many mechanical faults change the sound long before anything fails. If you analyse that sound continuously, you can repair before the unit stops.</p>
+
+<h2>Damage announces itself</h2>
+<p>Experienced technicians walk into a plant room and know within seconds that something is wrong. They compare what they hear with the way the unit normally sounds. But they are rarely there, and the ear notices damage late. Sensors listen around the clock and also pick up frequencies we cannot hear.</p>
+<figure><img src="/img/news/geraeuschanalyse-verlauf-en.svg" width="760" height="396" loading="lazy" alt="Course of bearing damage: first ultrasound, then vibration, audible noise, heat and failure"><figcaption>Typical course of bearing damage, schematic and without a time scale</figcaption></figure>
+<p>Between the first signal and the failure there is time to order a spare part and schedule a visit. How much time depends on the component, the load and the speed.</p>
+
+<h2>Every fault has its own sound pattern</h2>
+<p>A sound can be broken down into its frequencies, and much of that can be calculated. A fan running at 900 revolutions per minute turns at 15 Hz. With 7 blades it produces a tone at 7 × 15 = 105 Hz. Because the causes sit in different parts of the spectrum, the analysis also shows where to look.</p>
+<figure><img src="/img/news/geraeuschanalyse-spektrum-en.svg" width="760" height="368" loading="lazy" alt="Spectrum of a fan, healthy compared with imbalance and bearing damage"><figcaption>Worked example: 900 rpm, 7 blades. Levels chosen freely, not a measurement</figcaption></figure>
+<div class="tbl"><table>
+<tr><th>Cause</th><th>Typical sign</th></tr>
+<tr><td>Fan wheel imbalance</td><td>Rotational frequency becomes much stronger</td></tr>
+<tr><td>Misaligned shafts</td><td>Twice the rotational frequency stands out</td></tr>
+<tr><td>Bearing damage</td><td>Regular impacts, noise at high frequencies</td></tr>
+<tr><td>Loose parts</td><td>Rattling, many multiples of the rotational frequency</td></tr>
+<tr><td>Fouled heat exchanger</td><td>Fan runs faster, louder airflow noise</td></tr>
+<tr><td>Compressed air or gas leak</td><td>Hissing, strong in the ultrasonic range</td></tr>
+</table></div>
+
+<h2>The system learns the normal condition</h2>
+<p>Recordings of faults are rare. Most methods therefore learn <a href="https://arxiv.org/html/2503.10435v3">from normal sounds only</a> and report anything that deviates. The first message is simply: “The unit sounds different.” A technician finds the cause, and every finding improves the next assessment.</p>
+<figure><img src="/img/news/geraeuschanalyse-ablauf-en.svg" width="760" height="286" loading="lazy" alt="Process: record, break down, compare, report, inspect, learn"><figcaption>From the microphone to the maintenance alert</figcaption></figure>
+<p>Laboratory tests on compressors are promising. A 2026 study distinguished eight conditions on a reciprocating compressor and classified <a href="https://www.papers.phmsociety.org/index.php/ijphm/article/download/4585/2813">around 98% of the recordings correctly</a>. In the CompWatch project at Fraunhofer IKTS, an airborne sound sensor was particularly good at detecting <a href="https://www.ikts.fraunhofer.de/en/departments/electronics_microsystems_biomedicine/systems_for_testing_analysis/machine_learning_data_analysis/compwatch_automatic_monitoring_compressors.html">compressed-air leaks and dirty air filters</a>.</p>
+
+<h2>The enclosure becomes a measuring room</h2>
+<p>The biggest enemy of acoustic monitoring is outside noise: early faults are quiet and are <a href="https://www.idmt.fraunhofer.de/en/institute/projects-products/projects/industrial-acoustic-anomaly-detection.html">easily masked by the background</a>. An acoustic enclosure insulates in both directions. It protects the neighbours from the machine and the microphone from traffic and nearby units. The distance and position of the sensors also stay fixed, which keeps measurements comparable over the years.</p>
+<figure><img src="/img/news/geraeuschanalyse-haube-en.svg" width="760" height="484" loading="lazy" alt="Section through an acoustic enclosure with a microphone inside, a vibration sensor on the compressor and a microphone outside"><figcaption>Section through an acoustic enclosure with three measuring points, schematic</figcaption></figure>
+<p>It is not completely quiet inside the enclosure. Some outside noise enters through the air paths, and several fans overlap. An outdoor microphone and a sensor directly on the compressor help to separate the sources.</p>
+
+<h2>Where the limits are</h2>
+<ul>
+<li><b>The laboratory is not the plant room:</b> the compressor study did not test plant noise or several faults at once.</li>
+<li><b>Operating states:</b> part load, full load and defrosting sound different. Without data from the controls there will be false alarms.</li>
+<li><b>Not every fault is audible:</b> slow refrigerant loss often shows first in pressure and temperature. Acoustics complements these readings.</li>
+<li><b>Data protection:</b> microphones can pick up conversations. It is best to analyse on site and store only key figures.</li>
+<li><b>Flammable refrigerants:</b> for R290 units it must be clear in advance which electronics are permitted in the protected zone.</li>
+</ul>
+
+<h2>Start small, measure early</h2>
+<p>The best time for the first measurement is commissioning. The unit is healthy, and its sound becomes the benchmark for all later years.</p>
+<ol>
+<li>Choose a unit whose failure would be truly expensive.</li>
+<li>Record the normal condition in all operating modes, ideally through summer and winter.</li>
+<li>Log speed, load and temperature from the controls.</li>
+<li>At first, only observe the alerts and document every finding.</li>
+<li>Only then link maintenance dates to the alerts.</li>
+</ol>
+<p>For predictive maintenance in general, the Pacific Northwest National Laboratory cites <a href="https://www.pnnl.gov/projects/om-best-practices/maintenance-approaches">savings of 8 to 12%</a> compared with fixed preventive maintenance. Against this stand the costs of measuring equipment and training.</p>
+
+<div class="target">
+<h3>Conclusion</h3>
+<p>Today, our <a href="/en/iot/">IoT monitoring</a> measures sound level, pressure drop, temperature and power. Analysing the sound pattern would be a possible next step. For units inside an acoustic enclosure it is an obvious one, because the shielded measuring room is already there. How to secure the sensors and their data paths is covered in our article on <a href="/en/news/hvac-iot-cyberrisiken-waermepumpen/">cyber risks of connected HVAC systems</a>.</p>
+</div>
+
+<p class="nsrc"><b>Sources:</b> <a href="https://www.papers.phmsociety.org/index.php/ijphm/article/download/4585/2813">PHM Society – compressor monitoring with deep learning (2026)</a> · <a href="https://www.ikts.fraunhofer.de/en/departments/electronics_microsystems_biomedicine/systems_for_testing_analysis/machine_learning_data_analysis/compwatch_automatic_monitoring_compressors.html">Fraunhofer IKTS – CompWatch</a> · <a href="https://www.idmt.fraunhofer.de/en/institute/projects-products/projects/industrial-acoustic-anomaly-detection.html">Fraunhofer IDMT – anomaly detection in noisy environments</a> · <a href="https://arxiv.org/html/2503.10435v3">Review of acoustic anomaly detection (DCASE)</a> · <a href="https://www.pnnl.gov/projects/om-best-practices/maintenance-approaches">PNNL – maintenance approaches</a></p>

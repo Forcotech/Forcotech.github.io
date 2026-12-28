@@ -776,3 +776,23 @@ section.ptool .facts div{background:var(--accent-l);border-color:#f3c9ce}
 .bessplan>div{flex:1 1 320px}
 .bessplan h3,.nbody .bessplan h3{margin:0 0 4px}
 .bessplan p{margin:0;font-size:15.5px;max-width:68ch;color:var(--ink)}
+
+/* Aufbau H-Serie: Foto mit je drei Hinweisen links und rechts (Technik in 5 Sprachen, H-Serie DE/EN) */
+.hb-h{text-align:center;margin-bottom:28px}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:0 56px;align-items:stretch}
+.hb figure{margin:0;min-height:460px}
+.hb figure img{display:block;width:100%;height:100%;object-fit:cover;border-radius:var(--r)}
+.hb ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.hb li{position:relative;margin:0}
+.hb-l li{text-align:right}
+.hb h3{line-height:1.3}
+.hb p{margin:0;color:var(--muted);font-size:15px}
+.hb li::before,.hb li::after{content:"";position:absolute;background:var(--accent)}
+.hb li::before{top:11px;width:44px;height:1px}
+.hb li::after{top:7px;width:9px;height:9px;border-radius:50%}
+.hb-l li::before{right:-56px}.hb-l li::after{right:-60px}
+.hb-r li::before{left:-56px}.hb-r li::after{left:-60px}
+.hb-n{text-align:center}
+.hb-btn{justify-content:center;margin-top:18px}
+@media (max-width:980px){.hb{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px}.hb figure{grid-column:1/-1;order:-1;min-height:0}.hb figure img{height:auto}.hb-l li{text-align:left}.hb li{padding-left:18px}.hb li::before{display:none}.hb li::after,.hb-l li::after,.hb-r li::after{left:0;right:auto;top:8px}}
+@media (max-width:560px){.hb{grid-template-columns:1fr;gap:20px}}

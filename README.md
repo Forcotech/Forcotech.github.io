@@ -52,6 +52,9 @@ Darunter die Strömungssimulation (#stroemung-video): `img/schallhaube-aufbau/st
 Darunter das drehbare 3D-Modell (#modell-3d): `3d/schallhaube-luftfuehrung.html` (eigenständige Seite, ca. 2 MB, three.js eingebettet, keine externen Dienste, noindex; Sprache DE/EN/FR/IT/ES aus der einbettenden Seite), wird erst auf Klick als iframe geladen, Vorschaubild `img/schallhaube-aufbau/modell-3d-luftfuehrung.webp`. Anonymisiertes Beispiel (Kaltwassersatz mit 12 bzw. 8 Ventilatoren, Zuluft unten seitlich, Abluft nur über das Dach).
 Darunter das zweite 3D-Modell (#modell-3d-dach): `3d/schallhaube-dachansaugung.html` (ca. 0,7 MB, three.js eingebettet, noindex, DE/EN/FR/IT/ES aus der einbettenden Seite), auf Klick als iframe, Vorschaubild `img/schallhaube-aufbau/modell-3d-dachansaugung.webp`. Anonymisiertes Beispiel (luftgekühlter Kaltwassersatz ca. 55 kW, Einzel- und Doppelhaube): Wände geschlossen, Lufteintritt über Zuluftkästen im Dach, Abluft über HSA3-Röhrenkulisse im geschlossenen Kasten.
 
+Vor dem R290-Abschnitt steht der Bildabschnitt „So ist eine Haube der H-Serie aufgebaut“ (Klassen `.hb*`, Foto
+`img/praxis/hsa3-decke-waende.webp`) in allen fünf Sprachen; derselbe Abschnitt steht auf der H-Serie-Seite (DE/EN).
+
 ## Produktseite H-Serie
 
 /h-serie/ und /en/h-series/ (keine französische Fassung): Inhalt in hserie/_src/de.html bzw. en.html bearbeiten,

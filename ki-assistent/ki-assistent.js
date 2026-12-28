@@ -10,7 +10,8 @@
  *           data-voice-beratung="voice_xxx"      (Stimmen-ID der zweiten Stimme)
  *           data-site="forcotech.com"
  *           data-accent="#d6202a"
- *           data-avoid="#leiste, .foot"></script>  (optional: feste Leisten unten, denen der Knopf ausweicht)
+ *           data-avoid="#leiste, .foot"           (optional: feste Leisten unten, denen der Knopf ausweicht)
+ *           data-compact="body.klasse"></script>  (optional: Knopf ohne Text, wenn die Seite den Selektor enthält)
  */
 
 const SCRIPT = document.querySelector('script[data-ki-assistent]');
@@ -21,6 +22,7 @@ const CFG = {
   site: SCRIPT?.dataset.site || location.hostname.replace(/^www\./, ''),
   accent: SCRIPT?.dataset.accent || '#d6202a',
   avoid: SCRIPT?.dataset.avoid || '',
+  compact: SCRIPT?.dataset.compact || '',
   sdkUrl: new URL('./elevenlabs-client.js', import.meta.url).href,
   contact: 'info@forcotech.com',
 };
@@ -202,6 +204,7 @@ root.innerHTML = `
   .consent .ok { background: ${CFG.accent}; color: #fff; }
   .consent .cancel { background: #f3f1ee; color: #1d2026; }
   @media (max-width: 600px) { .launcher { right: 12px; padding: 5px; } .launcher .txt { display: none; } }
+  .launcher.compact { right: 12px; padding: 5px; } .launcher.compact .txt { display: none; }
   @media print { .launcher, .panel { display: none !important; } }
   @media (prefers-reduced-motion: reduce) { .stage .big { transition: none; } }
 </style>
@@ -253,6 +256,12 @@ function addMsg(text, who) {
   log.appendChild(d);
   log.scrollTop = log.scrollHeight;
 }
+// Seiten mit Ergebnisspalte am rechten Rand: nur die Figuren zeigen, damit keine Schaltfläche verdeckt wird
+if (CFG.compact && document.querySelector(CFG.compact)) {
+  $('.launcher').classList.add('compact');
+  $('.launcher').title = $('.launcher').getAttribute('aria-label');
+}
+
 /* Knopf über feste Leisten am unteren Rand schieben, solange sie sichtbar sind */
 if (CFG.avoid) {
   const launcher = $('.launcher');

@@ -13,5 +13,7 @@
   s.setAttribute('data-accent', '#c8202f');
   // feste Leisten am unteren Rand (Konfigurator, Prognose, Aufmaß, Hinweisfenster): Knopf rückt darüber
   s.setAttribute('data-avoid', '#uxbar, .minibar, .foot, .ssx');
+  // Konfigurator mit mitlaufender Ergebnisspalte: Knopf ohne Text, sonst verdeckt er „Angebot anfordern“
+  s.setAttribute('data-compact', 'body.uxdock');
   document.body.appendChild(s);
 })();

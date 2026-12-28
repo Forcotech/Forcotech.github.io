@@ -88,7 +88,7 @@
           <li>Atténuation au point de réception, p. ex. <b>10–15 dB(A)</b>, déterminante pour le fonctionnement de nuit</li>
           <li>Perte de puissance de l’appareil due au caisson limitée, selon le projet, à <b>environ 3–5 % au maximum</b></li>
         </ul>
-        <p>Exemple : 100 000 m³/h à 5 m/s exigent environ 5,6 m² de section libre – côté aspiration comme côté soufflage.</p>
+        <!-- TI:FLAECHE -->
       </div>
     </div>
     <div>
@@ -129,6 +129,7 @@
     <figure class="ab-video" style="max-width:960px;margin:16px auto 0"><video controls preload="none" playsinline width="1280" height="720" poster="/img/schallhaube-aufbau/lufttrennung-fr.webp" aria-label="Animation : séparation d’air dans le caisson acoustique – sans et avec cloisons"><source src="/img/schallhaube-aufbau/lufttrennung-fr.mp4" type="video/mp4"></video><figcaption><b>Animation, 36 s, avec son.</b> Bruit des ventilateurs à titre d’illustration (pas une mesure) : faible caisson fermé, nettement plus fort panneaux déposés. Représentation schématique de la circulation d’air, pas une simulation CFD ; position et hauteur des cloisons sont définies pour chaque projet.</figcaption></figure>
     <h3 class="hsa3-h" style="margin-top:34px" id="stroemung-video">Simulation des flux d’air : sans et avec séparation d’air</h3>
     <p class="sub">Simulation bidimensionnelle des flux d’air dans la coupe du caisson. Les particules sont colorées selon leur origine : bleu air neuf, rouge air rejeté. Sans séparation d’air, l’air rejeté circule sous le toit vers l’aspiration et environ 80 % est réaspiré. Avec séparation d’air, l’air rejeté quitte entièrement le caisson par les grilles de toit.</p>
+    <!-- TI:REGLER -->
     <figure class="ab-video" style="max-width:960px;margin:16px auto 0"><video controls preload="none" playsinline width="1280" height="720" poster="/img/schallhaube-aufbau/stroemung-lufttrennung-fr.webp" aria-label="Animation : simulation des flux d’air dans la coupe du caisson acoustique, sans et avec séparation d’air"><source src="/img/schallhaube-aufbau/stroemung-lufttrennung-fr.mp4" type="video/mp4"></video><figcaption><b>Simulation, 46 s, sans son.</b> Résultat d’une simulation 2D avec des valeurs supposées (débit, résistance des grilles, unité schématique) – estimation, pas une mesure. Pour votre projet, nous calculons avec les données de l’unité.</figcaption></figure>
     <h3 class="hsa3-h" style="margin-top:34px" id="modell-3d">Modèle 3D à faire pivoter : entrée et sortie d'air décalées en hauteur</h3>
     <p class="sub">Exemple de caisson acoustique autour d'un groupe d'eau glacée à condensation par air : l'air aspiré entre en partie basse par les grilles latérales et rejoint les batteries ; l'air rejeté quitte le caisson uniquement par le toit. La séparation entre chambre d'aspiration et chambre de refoulement empêche tout court-circuit d'air. Faites pivoter, zoomez, masquez le caisson – deux tailles d'unité à comparer.</p>
@@ -202,7 +203,7 @@
     </div>
         <h3 id="r290-havarie" style="margin-top:34px">Concept ATEX en deux niveaux : passif et en cas de fuite</h3>
     <p>Les mesures passives – pas de fond, pas de point bas, aucune source d’inflammation, des ouvertures impossibles à fermer – agissent en permanence, même en cas de coupure de courant. Pour le cas de fuite, nous ajoutons une détection gaz qui utilise les ventilateurs déjà présents sur l’appareil : au lieu d’une ventilation Ex séparée avec gaines et ventilateurs supplémentaires, il suffit de détecteurs, d’une centrale de détection gaz et d’un signal d’alarme. <a href="/fr/iot/">Télésurveillance par LoRaWAN →</a></p>
-    <figure class="r290-havarie" style="margin:18px 0 0;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px"><img src="/img/r290/r290-5-havarie-fr.svg" width="900" height="400" loading="lazy" alt="Schéma d’une fuite de R290 : un détecteur au ras du sol signale à la centrale hors zone Ex, les ventilateurs de l’appareil tournent à 100 %, l’air extérieur entre au ras du sol, l’air extrait sort verticalement ; séquence pré-alarme, alarme, fin d’alarme" style="display:block;width:100%;height:auto"></figure>
+    <!-- TI:HAVARIE -->
     <div class="two" style="margin-top:22px">
       <div>
         <h3>Fonctionnement de la ventilation de secours</h3>

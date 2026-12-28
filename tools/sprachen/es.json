@@ -630,7 +630,7 @@
 "as Basic, plus air velocity, air flow, recirculation detection and power load profile": "como Basic, más velocidad del aire, caudal de aire, detección de recirculación y curva de carga eléctrica",
 "as Performance, plus infrared leak sensors (NDIR) for HFC/HFO and CO₂": "como Rendimiento, más sensores de fugas por infrarrojos (NDIR) para HFC/HFO y CO₂",
 "as Refrigerant, with Ex sensors for R290, connection to the gas warning controller and alarm reporting": "como Refrigerante, con sensores Ex para R290, conexión a la central de detección de gas y aviso de alarmas",
-"below 5 % LFL": "por debajo del 5 % LII",
+"below 10 % LFL": "por debajo del 10 % LII",
 "below pre-alarm": "por debajo de la prealarma",
 "chiller enclosures": "cerramientos para enfriadoras",
 "compressors off, fans keep running, beacon and horn": "compresores apagados, ventiladores en marcha, baliza y sirena",

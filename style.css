@@ -796,3 +796,81 @@ section.ptool .facts div{background:var(--accent-l);border-color:#f3c9ce}
 .hb-btn{justify-content:center;margin-top:18px}
 @media (max-width:980px){.hb{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px}.hb figure{grid-column:1/-1;order:-1;min-height:0}.hb figure img{height:auto}.hb-l li{text-align:left}.hb li{padding-left:18px}.hb li::before{display:none}.hb li::after,.hb-l li::after,.hb-r li::after{left:0;right:auto;top:8px}}
 @media (max-width:560px){.hb{grid-template-columns:1fr;gap:20px}}
+
+/* Interaktive Elemente der Technik-Seite (tools/technik_interaktiv.py, technik-interaktiv.js) */
+.ti-box{background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.ti-fl{margin-top:16px;padding:16px 18px;color:var(--ink)}
+.ti-fl h3{margin:0 0 8px}
+.ti-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:14.5px}
+.ti-val{white-space:nowrap}
+.ti-val input{width:112px;font:inherit;font-weight:700;text-align:right;padding:5px 8px;border:1px solid #8a8383;border-radius:7px;background:#fff;color:var(--ink)}
+.ti-fl input[type=range]{display:block;width:100%;height:28px;margin:4px 0 0;accent-color:var(--red);cursor:pointer}
+.target .ti-fl p{color:var(--ink);margin:0}
+.target .ti-fl .ti-res{margin-top:12px;font-size:15px}
+.ti-res b{display:block;font-size:30px;line-height:1.15;color:var(--red);font-variant-numeric:tabular-nums}
+.target .ti-fl .ti-msg{margin-top:12px;padding:10px 12px;border-left:4px solid #2f7d4f;background:#f1f7f3;font-size:14px}
+.target .ti-fl .ti-msg[data-fall=low]{border-color:#1f5fa8;background:#f0f5fb}
+.target .ti-fl .ti-msg[data-fall=high]{border-color:var(--red);background:#fdf0f1}
+.ti-msg>span{display:none}
+.ti-msg[data-fall=low] .ti-low,.ti-msg[data-fall=ok] .ti-ok,.ti-msg[data-fall=high] .ti-high{display:inline}
+.target .ti-fl .ti-note{margin-top:10px;font-size:13px;color:var(--muted)}
+.target .ti-fl .ti-cta{margin-top:10px;font-weight:700}
+.ti-vgl{max-width:760px;margin:16px auto 28px}
+.ti-vgl-b{position:relative;overflow:hidden;border-radius:10px;background:#1b1b24;aspect-ratio:762/568}
+.ti-vgl-b img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ti-vgl-o{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ti-griff{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+.ti-griff::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:var(--red);font:700 20px/42px system-ui,sans-serif;text-align:center;box-shadow:0 1px 6px rgba(0,0,0,.45)}
+.ti-vgl-b input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.ti-vgl-b:has(input:focus-visible){outline:3px solid var(--red);outline-offset:3px}
+.ti-vgl-t{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;margin-top:10px;font-size:14.5px;line-height:1.4}
+.ti-vgl-t p{margin:0}.ti-vgl-t b{display:block}
+.ti-vgl-t .o b{color:var(--red)}.ti-vgl-t .m{text-align:right}.ti-vgl-t .m b{color:#1f5fa8}
+.ti-vgl-t>span{color:var(--muted);font-size:13px}
+.ti-vgl figcaption,.ti-hav figcaption{margin-top:8px;font-size:13.5px;color:var(--muted)}
+.ti-hav{margin:18px 0 0;padding:14px}
+.ti-stufen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.ti-stufen[hidden],.ti-status[hidden]{display:none}
+.ti-stufen button{font:inherit;font-weight:700;font-size:15px;line-height:1.25;min-height:46px;padding:8px 10px;border:1px solid #8a8383;border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
+.ti-stufen button:hover{border-color:var(--red)}
+.ti-stufen button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.ti-stufen button[data-stufe="2"][aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.ti-stufen button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ti-svg{display:block;width:100%;max-width:860px;height:auto;margin:0 auto}
+.ti-status{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;margin:10px 0 0;padding:12px 14px;background:var(--bg);border-radius:8px}
+.ti-status dt{font-size:13px;color:var(--muted)}.ti-status dd{margin:0;font-weight:700}
+.r290-steps tr.ti-an td{background:var(--accent-l)}
+.ti-svg .s{display:none}
+.ti-hav[data-stufe="0"] .s0,.ti-hav[data-stufe="1"] .s1,.ti-hav[data-stufe="2"] .s2,.ti-hav[data-stufe="3"] .s3{display:inline}
+.ti-gas,.ti-gas-t{opacity:0;transition:opacity .6s}
+.ti-hav[data-stufe="1"] .ti-gas{opacity:.55}.ti-hav[data-stufe="2"] .ti-gas{opacity:1}
+.ti-hav[data-stufe="1"] .ti-gas-t,.ti-hav[data-stufe="2"] .ti-gas-t{opacity:1}
+.ti-vd{fill:#2f7d4f;transition:fill .3s}
+.ti-hav[data-stufe="2"] .ti-vd,.ti-hav[data-stufe="3"] .ti-vd{fill:#6b6b6b}
+.ti-led{fill:#2f7d4f}.ti-hav[data-stufe="1"] .ti-led,.ti-hav[data-stufe="3"] .ti-led{fill:#e08a00}.ti-hav[data-stufe="2"] .ti-led{fill:#c8102e}
+.ti-sig{stroke:#c8102e;stroke-width:2.5;stroke-dasharray:6 4}
+.ti-hav[data-stufe="0"] .ti-sig,.ti-hav[data-stufe="3"] .ti-sig{stroke:#a9a3a3}
+.ti-hav:not([data-stufe="2"]) .ti-hupe{stroke:#a9a3a3}
+.ti-gltb rect{fill:#fff;stroke:#a9a3a3;stroke-width:3}.ti-gltb text{fill:#5c5c5c}
+.ti-hav[data-stufe="1"] .ti-gltb rect,.ti-hav[data-stufe="2"] .ti-gltb rect{fill:#c8102e;stroke:#c8102e}
+.ti-hav[data-stufe="1"] .ti-gltb text,.ti-hav[data-stufe="2"] .ti-gltb text{fill:#fff}
+.ti-alarm path{fill:#cfcaca}.ti-alarm .ti-schein{fill:#c8102e;opacity:0}.ti-alarm .ti-ton{fill:none;stroke:#c8102e;stroke-width:3;opacity:0}
+.ti-hav[data-stufe="2"] .ti-alarm path:not(.ti-ton){fill:#c8102e}.ti-hav[data-stufe="2"] .ti-schein{opacity:.25}.ti-hav[data-stufe="2"] .ti-ton{opacity:1}
+.ti-luft{stroke-dasharray:14 8}
+@media (prefers-reduced-motion:no-preference){
+  .ti-rad{animation:ti-dreh 3.2s linear infinite}
+  .ti-luft{animation:ti-zug 1.8s linear infinite}
+  .ti-hav[data-stufe="1"] .ti-rad,.ti-hav[data-stufe="2"] .ti-rad{animation-duration:.7s}
+  .ti-hav[data-stufe="1"] .ti-luft,.ti-hav[data-stufe="2"] .ti-luft{animation-duration:.5s}
+  .ti-hav[data-stufe="2"] .ti-schein{animation:ti-blitz 1.2s ease-in-out infinite}
+}
+@keyframes ti-dreh{to{transform:rotate(360deg)}}
+@keyframes ti-zug{to{stroke-dashoffset:-22}}
+@keyframes ti-blitz{0%,100%{opacity:.05}50%{opacity:.5}}
+@media (max-width:640px){
+  .ti-stufen{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ti-status{grid-template-columns:1fr}
+  .ti-hav{padding:10px}
+  .ti-vgl-t{grid-template-columns:1fr 1fr}.ti-vgl-t>span{display:none}
+}
+@media print{.ti-stufen{display:none}}

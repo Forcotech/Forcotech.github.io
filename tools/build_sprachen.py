@@ -29,6 +29,7 @@ import leitfaden_rz as lrz  # noqa: E402
 import startseite_planungstool as spt  # noqa: E402
 import startseite_schallschutz as ssa  # noqa: E402
 import toolleiste  # noqa: E402
+import technik_interaktiv as ti  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 HERE = ROOT / "tools" / "sprachen"
@@ -204,8 +205,10 @@ def subpage(en_path, lang, d):
     page = en_path
     t_title, t_desc = look(d, title, page) or title, look(d, desc, page) or desc
     main = local_images(strip_en_marks(links(translate(main, d, page), lang)), lang)
-    main = rz_band(main, lang)
+    main = ti.setzen(rz_band(main, lang), lang)
     head = links(translate(head, d, page), lang) if head else ""
+    if ti.JS in src:
+        head += ti.JS
     alts = alts_of(en_path)
     alts.update({k: v for k, v in ((l, PATHS[en_path][l]) for l in LANGS)})
     typ = TYP.get(en_path) or (re.search(r'<body[^>]*data-anfrage-typ="([^"]*)"', src) or [None, None])[1]

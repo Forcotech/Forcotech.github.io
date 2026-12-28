@@ -55,6 +55,11 @@ Darunter das zweite 3D-Modell (#modell-3d-dach): `3d/schallhaube-dachansaugung.h
 Vor dem R290-Abschnitt steht der Bildabschnitt „So ist eine Haube der H-Serie aufgebaut“ (Klassen `.hb*`, Foto
 `img/praxis/hsa3-decke-waende.webp`) in allen fünf Sprachen; derselbe Abschnitt steht auf der H-Serie-Seite (DE/EN).
 
+Interaktive Elemente (28.12.2026): Flächenrechner, Vergleichsregler ohne/mit Lufttrennung und R290-Stufenleiste. In
+`technik/_src/` stehen nur Platzhalter `<!-- TI:… -->`; Markup und Texte aller fünf Sprachen in `tools/technik_interaktiv.py`,
+Verhalten in `technik-interaktiv.js`, Gestaltung in `style.css` (`.ti-*`). Alarmschwellen nur in der Tabelle `.r290-steps`
+ändern – die Stufenleiste liest sie dort aus.
+
 ## Produktseite H-Serie
 
 /h-serie/ und /en/h-series/ (keine französische Fassung): Inhalt in hserie/_src/de.html bzw. en.html bearbeiten,

@@ -8,6 +8,7 @@ Kopf, Navigation und Fuß kommen aus tools/build_news.py.
 """
 from pathlib import Path
 import build_news as bn
+import technik_interaktiv as ti  # Platzhalter <!-- TI:… --> in den Fragmenten
 
 ROOT = Path(__file__).resolve().parent.parent
 URL = {"de": "/technik/", "en": "/en/technology/", "fr": "/fr/technique/"}
@@ -37,9 +38,10 @@ def build():
     <p class="sub">{t["lead"]}</p>
   </div>
 </section>
-{frag}"""
+{ti.setzen(frag, lang)}"""
         faq = ROOT / "technik" / "_src" / f"{lang}.faq.json"  # strukturierte Daten zu den Fragen auf der Seite
         head = f'<script type="application/ld+json">{faq.read_text(encoding="utf-8")}</script>' if faq.exists() else ""
+        head += ti.JS
         bn.write(URL[lang][1:] + "index.html", bn.page(lang, t["title"], t["desc"], dict(URL), main, extra_head=head))
     print("Technik-Seiten gebaut")
 

@@ -1,0 +1,96 @@
+<section class="gw-hero" id="einordnen">
+  <div class="wrap">
+    <h1>Wie laut ist Ihre Großwärmepumpe im Vergleich?</h1>
+    <p class="gw-lead">710 Luft/Wasser-Wärmepumpen ab 20.000 m³/h, ausgewertet aus Herstellerdatenblättern. Tragen Sie Ihr Gerät ein und sehen Sie, wo es steht.</p>
+    <div class="gw-tool">
+      <form class="gw-form" onsubmit="return false">
+        <label for="gw-v">Luftmenge je Gerät <span>m³/h</span></label>
+        <input id="gw-v" type="number" inputmode="numeric" min="20000" max="400000" step="1000" value="130000">
+        <label for="gw-l">Schallleistung L<sub>WA</sub> <span>dB(A)</span></label>
+        <input id="gw-l" type="number" inputmode="decimal" min="60" max="110" step="0.5" value="93">
+        <fieldset><legend>Kältemittel zeigen</legend><div class="gw-chips" id="gw-ref"></div></fieldset>
+      </form>
+      <div class="gw-plot"><svg id="gw-svg" role="img" aria-label="Schallleistung über Luftmenge für 710 Wärmepumpen, Ihr Gerät ist markiert"></svg></div>
+      <div class="gw-ans" aria-live="polite"><p class="gw-big" id="gw-pct"></p><p id="gw-txt"></p><p class="gw-act" id="gw-tip"></p></div>
+    </div>
+    <p class="note">Herstellerangaben aus der Gerätebibliothek von Silent Engineering, Stand Dezember 2026, einschließlich leiser Ausführungen und 4-Leiter-Geräten. Nicht der ganze Markt; Baureihen mit vielen Größen zählen mehrfach. Im Projekt gilt das Datenblatt des gewählten Geräts.</p>
+  </div>
+</section>
+
+<section class="alt" id="winter">
+  <div class="wrap">
+    <h2>Im Winter klingt dasselbe Gerät anders</h2>
+    <p class="sub">Viele Datenblätter nennen die Schallleistung für den Kühlbetrieb. Beurteilt wird die Anlage in der Winternacht. Schalten Sie um.</p>
+    <div class="gw-two">
+      <div>
+        <div class="gw-seg" role="group" aria-label="Betriebsart"><button type="button" id="gw-k" aria-pressed="false">Kühlen, 35 °C</button><button type="button" id="gw-h" aria-pressed="true">Heizen, −10 °C</button></div>
+        <div class="gw-okt" id="gw-okt"></div>
+        <p class="gw-cap">Schallleistung je Oktave in dB, ein Gerät mit rund 245.000 m³/h bei Volllast (Herstellerangabe)</p>
+      </div>
+      <div class="gw-say"><p class="gw-big" id="gw-sum"></p><p id="gw-okttxt"></p>
+        <h3>Und die Außentemperatur?</h3>
+        <label for="gw-t">Bei <b id="gw-tv"></b> erreicht ein anderes Gerät (rund 68.000 m³/h) <b id="gw-tl"></b>.</label>
+        <input id="gw-t" type="range" min="-15" max="20" step="5" value="0">
+        <p id="gw-ttxt"></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pegel">
+  <div class="wrap">
+    <h2>Reicht der Abstand zum Nachbarn?</h2>
+    <p class="sub">Vorbemessung nach der Punktquellenformel, Nachtzeit, freie Ausbreitung. Die Schallleistung kommt aus Ihrer Eingabe oben.</p>
+    <div class="gw-two gw-calc">
+      <form class="gw-form gw-grid" onsubmit="return false">
+        <div><label for="gw-n">Anzahl Geräte</label><select id="gw-n"><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option><option>8</option></select></div>
+        <div><label for="gw-g">Gebiet am Fenster</label><select id="gw-g"><option value="35">Reines Wohngebiet, Klinik – 35</option><option value="40" selected>Allgemeines Wohngebiet – 40</option><option value="45">Misch- oder urbanes Gebiet – 45</option><option value="50">Gewerbegebiet – 50</option></select></div>
+        <div class="w"><label for="gw-d">Abstand zum Fenster: <b id="gw-dv"></b></label><input id="gw-d" type="range" min="10" max="200" step="5" value="40"></div>
+        <div><label for="gw-b">Datenblattwert gilt für</label><select id="gw-b"><option value="h">Heizbetrieb</option><option value="k">Kühlbetrieb</option><option value="u">steht nicht dabei</option></select></div>
+        <div><label for="gw-r">Aufstellung</label><select id="gw-r"><option value="0">frei</option><option value="3">vor einer Wand (+3 dB)</option><option value="6">in einer Ecke (+6 dB)</option></select></div>
+        <div class="w gw-check"><label><input type="checkbox" id="gw-ton"> Verdichterton hörbar (Zuschlag 3 dB)</label><label><input type="checkbox" id="gw-leise"> Leise Ausführung ab Werk (−4,5 dB, Median)</label></div>
+        <fieldset class="w"><legend>Schallhaube</legend><div class="gw-opt" id="gw-m"></div></fieldset>
+      </form>
+      <div class="gw-res" aria-live="polite">
+        <p class="gw-big" id="gw-lp"></p><p class="gw-urteil" id="gw-ur"></p>
+        <div class="gw-bar"><div class="gw-fill" id="gw-fill"></div><div class="gw-lim" id="gw-lim"><span></span></div></div>
+        <ol class="gw-weg" id="gw-weg"></ol>
+        <p class="gw-act" id="gw-rat"></p>
+      </div>
+    </div>
+    <p class="note">Unsicherheit etwa ± 3 dB. Boden, Hindernisse und Vorbelastung sind nicht berücksichtigt. Die Haubenwerte stammen aus einer Musterauslegung mit 130.000 m³/h; die Dämpfung der Röhren ist gerechnet, die Prüfmessung nach DIN EN ISO 7235 steht aus. Kein Ersatz für ein Schallgutachten.</p>
+  </div>
+</section>
+
+<section class="alt" id="luft">
+  <div class="wrap">
+    <h2>So viel Öffnung braucht die Luft</h2>
+    <p class="sub">Bei Großgeräten entscheidet die Fläche. Zu enge Öffnungen kosten Druck, der Ventilator dreht hoch und das Gerät wird wieder lauter.</p>
+    <div class="gw-two">
+      <div class="gw-say"><label for="gw-w">Geschwindigkeit im freien Querschnitt: <b id="gw-wv"></b></label><input id="gw-w" type="range" min="2" max="5" step="0.5" value="4.5">
+        <p class="gw-big" id="gw-a"></p><p id="gw-atxt"></p><p class="gw-act" id="gw-p"></p></div>
+      <div><svg id="gw-fl" class="gw-fl" role="img" aria-label="Größenvergleich von Haubendach und Abluft-Schalldämpfer"></svg></div>
+    </div>
+    <p class="note">Überschlägig für Zu- und Abluft über HSA3-Röhren von 1 m Länge mit Gittern; Druckverlustbeiwerte geschätzt. Dachfläche aus einem typischen Gerät Ihrer Luftmenge plus 800 mm Abstand ringsum.</p>
+  </div>
+</section>
+
+<section id="r290">
+  <div class="wrap">
+    <h2>Welches Kältemittel ist wann noch erlaubt?</h2>
+    <p class="sub">Neue Monoblock-Wärmepumpen nach der F-Gase-Verordnung (EU) 2024/573. Eine Haube lebt länger als das Gerät. Planen Sie den Nachfolger mit.</p>
+    <div class="gw-two">
+      <div class="gw-say"><div class="gw-seg" role="group" aria-label="Leistungsklasse"><button type="button" id="gw-p1" aria-pressed="false">über 12 bis 50 kW</button><button type="button" id="gw-p2" aria-pressed="true">über 50 kW</button></div>
+        <label for="gw-j">Gerät kommt auf den Markt: <b id="gw-jv"></b></label><input id="gw-j" type="range" min="2026" max="2032" step="1" value="2030"></div>
+      <div><ul class="gw-km" id="gw-km"></ul><p id="gw-kmt"></p></div>
+    </div>
+    <p class="note">Vereinfacht. Ausnahmen gelten, wenn Sicherheitsanforderungen am Standort es verlangen. Bestehende Anlagen dürfen weiterlaufen. Wie eine Haube zum R290-Konzept beiträgt, zeigt die Seite <a href="/atex-r290/">ATEX-Konzept R290</a>.</p>
+  </div>
+</section>
+
+<section class="gw-cta">
+  <div class="wrap">
+    <h2>Mit Ihrem Datenblatt wird daraus eine Auslegung</h2>
+    <p>Haubenmaße, Gewicht und BIM-Modell liefert der Konfigurator sofort. Für den Pegel am Fenster rechnen wir je Oktave im Heizbetrieb.</p>
+    <div class="btns"><a class="btn" href="https://www.forcotech.com/konfigurator/grossanlagen/">Katalog Großanlagen öffnen</a><a class="btn ghost" href="/loesungen/chiller-grosswaermepumpen/">Lösungen für Großanlagen</a></div>
+  </div>
+</section>

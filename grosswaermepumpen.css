@@ -1,0 +1,57 @@
+/* © Silent Engineering di Romolo Vicari – ForCoTech. Seite /grosswaermepumpen/ (Quelle: grosswaermepumpen/_src/, Skript grosswaermepumpen.js) */
+.gw-hero{background:#fff;padding:34px 0 30px}
+.gw-hero h1{max-width:22ch;margin-bottom:12px}
+.gw-lead{font-size:18px;color:var(--muted);max-width:64ch;margin:0 0 22px}
+.gw-tool{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) minmax(0,250px);gap:28px;align-items:start}
+.gw-form label,.gw-say label{display:block;font-weight:600;font-size:15px;margin:0 0 5px}
+.gw-form label span{color:var(--muted);font-weight:400}
+.gw-form input[type=number],.gw-form select{width:100%;min-height:46px;font:inherit;font-size:17px;font-weight:600;padding:8px 11px;border:1px solid #8a8383;border-radius:8px;background:#fff;color:var(--ink);margin-bottom:16px}
+.gw-form select{font-size:16px;font-weight:500}
+.gw-form fieldset{border:0;padding:0;margin:0;min-width:0}.gw-form legend{font-weight:600;font-size:15px;padding:0;margin-bottom:7px}
+.gw-page input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--red);cursor:pointer}
+.gw-page :is(input,select,button):focus-visible{outline:3px solid #1f5fa8;outline-offset:2px}
+.gw-chips{display:flex;flex-wrap:wrap;gap:8px}
+.gw-chips button{min-height:44px;font:inherit;font-size:15px;font-weight:600;padding:6px 12px;border:1px solid #8a8383;border-radius:8px;background:#fff;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:7px}
+.gw-chips button i{width:11px;height:11px;border-radius:50%;background:var(--c);opacity:.35}
+.gw-chips button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}.gw-chips button[aria-pressed=true] i{opacity:1}
+.gw-plot svg{display:block;width:100%;height:430px}
+.gw-plot text,.gw-fl text{font-family:inherit;font-size:13px;fill:var(--muted)}
+.gw-big{font-size:44px;line-height:1.05;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;font-variant-numeric:tabular-nums}
+.gw-big small{font-size:18px;font-weight:600;letter-spacing:0}
+.gw-ans p,.gw-say p{margin:0 0 10px}
+.gw-act{font-weight:600;border-top:2px solid var(--ink);padding-top:10px}
+.gw-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:44px;align-items:start}
+.gw-say h3{margin:24px 0 8px}
+.gw-seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--ink);border-radius:9px;overflow:hidden;margin-bottom:18px}
+.gw-seg button{min-height:46px;padding:8px 16px;border:0;background:#fff;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.gw-seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.gw-okt{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;height:280px;align-items:end}
+.gw-okt div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:14px}
+.gw-okt i{display:block;background:#9fb7d3;border-radius:4px 4px 0 0;transition:height .35s,background .35s}
+.gw-okt.h i{background:#e3a2a8}.gw-okt.h .t i{background:var(--red)}.gw-okt .t i{background:#1f5fa8}
+.gw-okt b{font-variant-numeric:tabular-nums}.gw-okt span{color:var(--muted);padding-top:4px}
+.gw-cap{font-size:14px;color:var(--muted);margin:10px 0 0}
+.gw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.gw-grid .w{grid-column:1/-1}
+.gw-check label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;margin:0}.gw-check{margin-bottom:12px}
+.gw-check input{width:22px;height:22px;accent-color:var(--red)}
+.gw-opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gw-opt button{text-align:left;min-height:62px;padding:9px 12px;border:1px solid #8a8383;border-radius:9px;background:#fff;color:var(--ink);font:inherit;font-size:15px;line-height:1.3;cursor:pointer}
+.gw-opt button b{display:block}.gw-opt button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.gw-res{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;position:sticky;top:104px}
+.gw-urteil{font-weight:700;font-size:18px;margin:0 0 14px}.gw-res.ok .gw-urteil{color:#20683d}.gw-res.no .gw-urteil{color:var(--accent-d)}
+.gw-bar{position:relative;height:26px;background:#ece7e7;border-radius:6px;margin:0 0 40px}
+.gw-fill{height:100%;border-radius:6px;background:var(--red);transition:width .25s}.gw-res.ok .gw-fill{background:#2f7d4f}
+.gw-lim{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink)}
+.gw-lim span{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:600;padding-top:3px}
+.gw-weg{list-style:none;margin:0 0 14px;padding:0;font-size:15px}
+.gw-weg li{display:flex;justify-content:space-between;gap:14px;padding:5px 0;border-bottom:1px solid var(--line)}
+.gw-weg b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.gw-fl{display:block;width:100%;height:320px}
+.gw-km{list-style:none;margin:0 0 14px;padding:0}
+.gw-km li{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.gw-km .n b{color:var(--accent-d)}.gw-km .j b{color:#20683d}.gw-km .n>span{color:var(--muted);text-decoration:line-through}
+.gw-km>li>span:first-child{font-weight:700;font-size:18px}
+.gw-cta{background:var(--ink);color:#fff}.gw-cta h2{color:#fff}.gw-cta p{color:#ddd;max-width:62ch}
+@media (max-width:1000px){.gw-tool{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gw-plot{grid-column:1/-1;grid-row:1}.gw-two{grid-template-columns:minmax(0,1fr);gap:26px}.gw-res{position:static}}
+@media (max-width:600px){.gw-tool{grid-template-columns:minmax(0,1fr);gap:18px}.gw-plot{grid-row:auto}.gw-plot svg{height:330px}.gw-big{font-size:36px}.gw-okt{height:220px;gap:4px;font-size:13px}.gw-okt div{font-size:13px}.gw-grid{grid-template-columns:minmax(0,1fr)}.gw-res{padding:18px}.gw-seg{display:flex}.gw-seg button{flex:1}}
+@media (prefers-reduced-motion:reduce){.gw-okt i,.gw-fill{transition:none}}

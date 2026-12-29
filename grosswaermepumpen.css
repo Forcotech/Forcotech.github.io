@@ -52,7 +52,6 @@
 .gw-km .n b{color:var(--accent-d)}.gw-km .j b{color:#20683d}.gw-km .n>span{color:var(--muted);text-decoration:line-through}
 .gw-km>li>span:first-child{font-weight:700;font-size:18px}
 .gw-cta{background:var(--ink);color:#fff}.gw-cta h2{color:#fff}.gw-cta p{color:#ddd;max-width:62ch}
-.gw-page section[id]{scroll-margin-top:84px}
 .gw-page #ansicht,.gw-page #r290{background:#fff}.gw-page #luft{background:var(--bg)}
 .gw-kopf{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px;align-items:center;margin-bottom:30px}
 .gw-page figure{margin:0}.gw-page figure img{display:block;width:100%;height:auto;border-radius:var(--r)}

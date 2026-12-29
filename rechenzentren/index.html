@@ -110,6 +110,19 @@
       <figure><img src="/img/rechenzentren/acoustic-pack-querschnitt.svg" width="800" height="520" alt="Querschnitt mit Luftführung: Zuluft über Röhrenschalldämpfer in den Längswänden, Abluft über drei Reihen Helmholtz-Röhren" loading="lazy"><figcaption><b>Querschnitt</b> mit Luftführung</figcaption></figure>
       <figure><img src="/img/rechenzentren/abluft-schalldaempfer-modul.svg" width="800" height="490" alt="Abluft-Schalldämpfermodul mit drei versetzten Reihen HSA3-Helmholtz-Röhren über den Axialventilatoren, mit Röhrenquerschnitt" loading="lazy"><figcaption><b>Abluft-Schalldämpfermodul</b> über den Ventilatorflächen</figcaption></figure>
     </div>
+    <div class="rez" id="rezirkulation">
+      <span class="kicker">Rezirkulation</span>
+      <h2>Warme Abluft gehört nicht zurück in den Chiller</h2>
+      <p class="sub">Auf dicht belegten Dächern können Kaltwassersätze ihre eigene Abluft wieder ansaugen. Die Ansaugluft wird wärmer: Der Verdichter braucht mehr Strom für dieselbe Kälte, an heißen Tagen kann Leistung fehlen, und drehzahlgeregelte Ventilatoren laufen schneller und lauter.</p>
+      <figure data-rez-anim><img src="/img/rechenzentren/rezirkulation-schnitt.webp" width="1200" height="520" alt="Schnitt durch Kaltwassersätze auf dem Dach mit Acoustic Pack: Zuluft strömt seitlich durch Röhrenschalldämpfer ein, Abluft tritt über den Ventilatoren nach oben aus" loading="lazy"><figcaption><b>Ohne und mit Acoustic Pack.</b> Die Trennebene nimmt der Abluft den kurzen Weg zurück, der Abluft-Schalldämpfer hebt den Austritt an. Wie viel Rezirkulation am Standort bleibt, hängt von Wind, Nachbargebäuden und Reihenabstand ab und wird im Projekt per CFD geprüft.</figcaption></figure>
+      <h3>Aufstellung in Nischen: Die Architektur hält die Warmluft fest</h3>
+      <p class="sub">Rückwand, Decke oder Attika versperren der Abluft den Weg. Sie staut sich, läuft an der Wand zurück und wird wieder angesaugt, auch ohne Wind. Mehr Abstand ist in einer Nische oft nicht möglich, eine gezielte Luftführung schon.</p>
+      <figure data-rez-anim="nische"><img src="/img/rechenzentren/rezirkulation-nische.webp" width="1200" height="520" alt="Schnitt durch ein Gerät in einer Fassadennische mit Schallhaube: Zuluft strömt unten von vorn ein, Abluft wird unter der Decke durch einen Röhrenschalldämpfer vor die Fassade geführt" loading="lazy"><figcaption><b>Gerät in der Fassadennische.</b> Die Haube saugt unten von vorn an und führt die Abluft durch den Schalldämpfer vor die Fassade. Umlenkung und Kanal kosten Druck und müssen in die Reserve der Ventilatoren passen.</figcaption></figure>
+      <h3>Wind: Unterdruck hinter Aufbauten zieht die Abluft herunter</h3>
+      <p class="sub">Überströmt der Wind einen Dachaufbau, eine Attika oder ein höheres Gebäude, entsteht dahinter ein Unterdruckgebiet mit Wirbeln. Sie ziehen die Abluft nach unten zur Ansaugseite. Bei Inversionswetterlagen steigt warme Luft zusätzlich schlechter auf.</p>
+      <figure data-rez-anim="wind"><img src="/img/rechenzentren/rezirkulation-wind.webp" width="1200" height="520" alt="Schnitt durch ein Gerät hinter einem Dachaufbau mit Schallhaube: Die Abluft tritt durch einen erhöhten Schacht mit Röhrenschalldämpfer über der Wirbelzone aus, die Zuluft strömt seitlich ein" loading="lazy"><figcaption><b>Gerät im Windschatten eines Dachaufbaus.</b> Ein erhöhter Ausblas bringt die Abluft in die freie Windströmung. Die nötige Höhe ergibt sich aus Aufbau und Windrichtung, Windlast und Statik werden mit ausgelegt.</figcaption></figure>
+    </div>
+    <script src="/rezirkulation-anim.js" defer></script>
   </div>
 </section>
 

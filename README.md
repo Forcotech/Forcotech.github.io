@@ -78,6 +78,8 @@ Eingebunden über `anfrage.js` auf allen Seiten mit Anfrageformular, direkt auf 
 /rechenzentren/, /en/data-centres/, /fr/centres-de-donnees/: Inhalt in rechenzentren/_src/de.html, en.html bzw. fr.html
 bearbeiten, dann `python3 tools/build_rechenzentren.py`. Die englischen und französischen Zeichnungen
 (img/rechenzentren/*-en.svg, *-fr.svg) erzeugt das Skript aus den deutschen SVGs über die Tabelle SVG_TXT.
+Der Abschnitt „Rezirkulation“ wird von `rezirkulation-anim.js` animiert (`data-rez-anim`, Beschriftung DE/EN/FR/IT/ES dort);
+ohne JavaScript bleiben `img/rechenzentren/rezirkulation-*.webp` stehen; weitere Modelle: `data-rez-anim="nische"` und `"wind"`. Prinzipdarstellung, keine Simulation.
 
 ## IoT-Services (LoRaWAN-Monitoring)
 

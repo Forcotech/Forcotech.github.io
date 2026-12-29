@@ -45,6 +45,19 @@
       <figure><img src="/img/rechenzentren/acoustic-pack-querschnitt-fr.svg" width="800" height="520" alt="Coupe transversale avec flux d’air : air neuf par des silencieux tubulaires dans les grands côtés, air rejeté par trois rangées de tubes de Helmholtz" loading="lazy"><figcaption><b>Coupe transversale</b> avec flux d’air</figcaption></figure>
       <figure><img src="/img/rechenzentren/abluft-schalldaempfer-modul-fr.svg" width="800" height="490" alt="Module silencieux d’air rejeté avec trois rangées en quinconce de tubes de Helmholtz HSA3 au-dessus des ventilateurs axiaux, avec coupe d’un tube" loading="lazy"><figcaption><b>Module silencieux d’air rejeté</b> au-dessus des ventilateurs</figcaption></figure>
     </div>
+    <div class="rez" id="recirculation">
+      <span class="kicker">Recirculation</span>
+      <h2>L’air chaud rejeté n’a pas sa place à l’aspiration du groupe froid</h2>
+      <p class="sub">Sur les toitures très occupées, les groupes froids peuvent réaspirer leur propre air rejeté. L’air aspiré se réchauffe : le compresseur consomme plus pour le même froid, la puissance peut manquer les jours de forte chaleur et les ventilateurs à vitesse variable tournent plus vite et plus fort.</p>
+      <figure data-rez-anim><img src="/img/rechenzentren/rezirkulation-schnitt.webp" width="1200" height="520" alt="Coupe de groupes froids en toiture avec acoustic packs : l’air neuf entre sur les côtés par des silencieux tubulaires, l’air rejeté sort vers le haut au-dessus des ventilateurs" loading="lazy"><figcaption><b>Sans et avec acoustic pack.</b> Le plan de séparation coupe le retour direct de l’air rejeté et le silencieux relève le point de rejet. La recirculation restante dépend du vent, des bâtiments voisins et de l’espacement des rangées ; elle est vérifiée par CFD dans le projet.</figcaption></figure>
+      <h3>Installation en niche : l’architecture retient l’air chaud</h3>
+      <p class="sub">Un mur arrière, un plafond ou un acrotère barre la sortie de l’air rejeté. Il s’accumule, redescend le long du mur et est réaspiré, même sans vent. Dans une niche, il est souvent impossible d’augmenter les distances, mais on peut guider l’air.</p>
+      <figure data-rez-anim="nische"><img src="/img/rechenzentren/rezirkulation-nische.webp" width="1200" height="520" alt="Coupe d’un appareil dans une niche de façade avec caisson acoustique : l’air neuf entre en bas à l’avant, l’air rejeté est guidé sous le plafond par un silencieux tubulaire jusque devant la façade" loading="lazy"><figcaption><b>Appareil dans une niche de façade.</b> Le caisson aspire en bas à l’avant et guide l’air rejeté par le silencieux jusque devant la façade. La déviation et le conduit coûtent de la pression et doivent rester dans la réserve des ventilateurs.</figcaption></figure>
+      <h3>Vent : la dépression derrière les édicules rabat l’air rejeté</h3>
+      <p class="sub">Quand le vent passe au-dessus d’un édicule, d’un acrotère ou d’un bâtiment plus haut, une zone de dépression avec des tourbillons se forme derrière. Ils rabattent l’air rejeté vers l’aspiration. En cas d’inversion de température, l’air chaud monte en plus moins bien.</p>
+      <figure data-rez-anim="wind"><img src="/img/rechenzentren/rezirkulation-wind.webp" width="1200" height="520" alt="Coupe d’un appareil derrière un édicule de toiture avec caisson acoustique : l’air rejeté sort par une gaine surélevée avec silencieux tubulaire au-dessus de la zone de tourbillons, l’air neuf entre sur les côtés" loading="lazy"><figcaption><b>Appareil à l’abri du vent derrière un édicule.</b> Un rejet surélevé amène l’air dans l’écoulement libre du vent. La hauteur nécessaire dépend de l’édicule et de la direction du vent ; la charge de vent et la statique font partie du dimensionnement.</figcaption></figure>
+    </div>
+    <script src="/rezirkulation-anim.js" defer></script>
   </div>
 </section>
 

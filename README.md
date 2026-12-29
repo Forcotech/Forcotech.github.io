@@ -163,6 +163,12 @@ rechenzentren/_src/*.html (danach build_rechenzentren.py), build_sprachen.py ers
 (`forcotech-…-rechenzentren-de.pdf`, `…-data-centres-en.pdf`, `…-centres-de-donnees-fr.pdf`, `…-data-center-it.pdf`,
 `…-centros-de-datos-es.pdf`), Titelbilder img/leitfaden-rz-<sprache>.webp.
 
+## Leitfaden Schallschutz für VRF- und VRV-Anlagen (PDF)
+
+Fünf Sprachen in downloads/ (`forcotech-…-vrf-vrv-<sprache>.pdf`), Titelbilder img/leitfaden-vrf-<sprache>.webp. Texte und PDF-Namen
+in `tools/leitfaden_vrf.py`: Band oben auf den Lösungsseiten VRF/VRV (DE/EN/IT/ES), Textlink in der Linkzeile aller Startseiten.
+Reihenfolge: `leitfaden_vrf.py`, `build_loesungen.py`, `build_sprachen.py`, `build_news.py`.
+
 ## Praxisleitfaden (PDF)
 
 /leitfaden/ (nur Deutsch, handgeschriebene Seite) mit Download `downloads/forcotech-leitfaden-schallschutz-hvac.pdf`.

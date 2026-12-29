@@ -87,10 +87,28 @@
   }
   ["gw-n", "gw-g", "gw-d", "gw-b", "gw-r", "gw-ton", "gw-leise"].forEach(function (i) { $(i).addEventListener("input", pegel); });
 
-  /* 4 Luft */
+  /* 4 Luft und Größe – Median von Länge, Breite, Höhe je Größenklasse (Gerätebibliothek) */
+  function typ(v) { return v < 50000 ? [3.26, 1.1, 1.91] : v < 100000 ? [3.6, 1.55, 2.3] : v < 200000 ? [4.8, 2.25, 2.45] : [8.75, 2.2, 2.45]; }
+  function groesse() {
+    var v = V(), G = typ(v), HL = G[0] + 1.6, HH = G[2] + .95, HB = G[1] + 1.6, s = $("gw-gr"), W = s.clientWidth, H = s.clientHeight; if (!W) return;
+    s.textContent = ""; s.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var k = Math.min((W - 90) / (HL + 1.7), (H - 62) / HH), g = H - 34, x = (W - (HL + 1.7) * k) / 2 + 1.7 * k, n = Math.max(4, Math.round(HL / .95)), b = HL * k / n, i;
+    var R = function (a, y, w, h, f, st) { el(s, "rect", { x: a, y: y, width: w, height: h, fill: f, stroke: st || "none", "stroke-width": 1.5 }); };
+    el(s, "line", { x1: 0, x2: W, y1: g, y2: g, stroke: "#8a8383", "stroke-width": 2 });
+    R(x, g - HH * k, HL * k, HH * k, "#d9dadb", "#1a1a1a");
+    for (i = 0; i < n; i++) { R(x + i * b, g - HH * k, b, HH * k, "none", "#9a9c9e"); R(x + i * b + b * .12, g - HH * k * .97, b * .76, HH * k * .13, "#4a4c4e"); R(x + i * b + b * .12, g - HH * k * .16, b * .76, HH * k * .13, "#4a4c4e"); }
+    el(s, "rect", { x: x + .8 * k, y: g - (G[2] + .1) * k, width: G[0] * k, height: G[2] * k, fill: "none", stroke: "#c8202f", "stroke-width": 2, "stroke-dasharray": "7 5" });
+    var p = x - 1.05 * k, u = 1.8 * k / 100;
+    el(s, "circle", { cx: p, cy: g - 91.5 * u, r: 8.5 * u, fill: "#1a1a1a" });
+    el(s, "path", { d: "M-14 -80H14Q19 -80 19 -74V-44H12V0H2V-40H-2V0H-12V-44H-19V-74Q-19 -80 -14 -80Z", transform: "translate(" + p + " " + g + ") scale(" + u + ")", fill: "#1a1a1a" });
+    el(s, "text", { x: p, y: g + 22, "text-anchor": "middle" }, "1,80 m"); el(s, "text", { x: x + HL * k / 2, y: g + 22, "text-anchor": "middle" }, f1.format(HL) + " m");
+    el(s, "text", { x: x + HL * k, y: g - HH * k - 9, "text-anchor": "end" }, "Höhe " + f1.format(HH) + " m");
+    text("gw-grtxt", "Für ein typisches Gerät mit " + f0.format(v) + " m³/h, rot gestrichelt: rund " + f1.format(HL) + " × " + f1.format(HB) + " × " + f1.format(HH) + " m mit 800 mm Abstand ringsum. Längere Schalldämpfer machen die Haube höher.");
+  }
+
   function luft() {
     var v = V(), w = +$("gw-w").value, frei = v / 3600 / w, rohr = frei / .41, dp = .6 * 1.24 * 2 * w * w;
-    var G = v < 50000 ? [3.26, 1.1] : v < 100000 ? [3.6, 2] : v < 200000 ? [4.8, 2.25] : [8.75, 2.2], HL = G[0] + 1.6, HB = G[1] + 1.6, da = HL * HB, an2 = rohr / da;
+    var G = typ(v), HL = G[0] + 1.6, HB = G[1] + 1.6, da = HL * HB, an2 = rohr / da;
     text("gw-wv", f1.format(w) + " m/s"); $("gw-a").innerHTML = f0.format(rohr) + " m² <small>je Seite</small>";
     text("gw-atxt", "So groß müssen Zuluft- und Abluft-Schalldämpfer für " + f0.format(v) + " m³/h jeweils sein. Frei durchströmt sind davon " + f1.format(frei) + " m². Druckverlust zusammen rund " + f0.format(dp) + " Pa.");
     text("gw-p", an2 > .85 ? "Die Abluft bräuchte " + f0.format(an2 * 100) + " % des Haubendachs, mehr als etwa 85 % lassen sich nicht bauen. Schneller durchströmen oder die Haube vergrößern." : dp >= 30 ? "Passt aufs Dach (" + f0.format(an2 * 100) + " % der Fläche), kostet aber viel Druck. Der Hersteller muss die Pressung freigeben, in der Prognose kommen 2 dB dazu." : dp >= 20 ? "Passt aufs Dach. Ab 20 Pa muss der Hersteller die externe Pressung bestätigen." : "Passt aufs Dach, der Druckverlust ist meist unkritisch.");
@@ -113,10 +131,10 @@
   }
   $("gw-p1").onclick = function () { kl = 1; km(); }; $("gw-p2").onclick = function () { kl = 2; km(); }; $("gw-j").oninput = km;
 
-  function alles() { einordnen(); pegel(); luft(); }
+  function alles() { einordnen(); pegel(); luft(); groesse(); }
   $("gw-v").addEventListener("input", alles); $("gw-l").addEventListener("input", alles);
-  okt(); temp(); km(); pegel(); luft();
-  var ro = new ResizeObserver(function () { plot(); luft(); }); ro.observe($("gw-svg"));
+  okt(); temp(); km(); pegel(); luft(); groesse();
+  var ro = new ResizeObserver(function () { plot(); luft(); groesse(); }); ro.observe($("gw-svg"));
   var start = function (x) { D = x; einordnen(); };
   if (window.GW_DATEN) start(window.GW_DATEN); else fetch("/grosswaermepumpen/daten.json").then(function (r) { return r.json(); }).then(start).catch(function () { text("gw-txt", "Die Vergleichsdaten konnten nicht geladen werden. Bitte laden Sie die Seite neu."); });
 })();

@@ -11,7 +11,7 @@
 
 ## Configurator and catalogues
 - [Schallhauben-Konfigurator](https://www.forcotech.com/konfigurator/): enter unit dimensions, refrigerant (incl. R290), air flow, acoustics (TA Lärm) and wind zone; returns outer dimensions, noise reduction and a budget price
-- [Standard enclosures VRF/VRV](https://www.forcotech.com/konfigurator/vrf/): models from Daikin, Mitsubishi Electric, Panasonic, LG, Samsung, Toshiba, Haier with dimensions and prices (Standard approx. −15 dB(A), Premium approx. −20 dB(A))
+- [Standard enclosures VRF/VRV](https://www.forcotech.com/konfigurator/vrf/): models from Daikin, Mitsubishi Electric, Panasonic, LG, Samsung, Toshiba, Haier with dimensions and prices (Standard approx. −15 dB(A), Premium approx. −18 dB(A))
 - [Enclosures for PV inverters](https://www.forcotech.com/konfigurator/pv/): wall-mounted and free-standing versions for 1–5 inverters (Huawei, Sungrow, SMA, Fronius, SolarEdge and others) with prices
 - [Large equipment catalogue](https://www.forcotech.com/konfigurator/grossanlagen/): enclosures for large heat pumps, chillers and commercial refrigeration by manufacturer and model
 - English versions: [configurator](https://www.forcotech.com/konfigurator/en/), [VRF](https://www.forcotech.com/konfigurator/en/vrf/), [PV](https://www.forcotech.com/konfigurator/en/pv/), [large equipment](https://www.forcotech.com/konfigurator/en/grossanlagen/)

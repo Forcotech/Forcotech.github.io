@@ -15,7 +15,7 @@
 <meta property="og:title" content="Schallschutz für Großwärmepumpen: 710 Geräte im Vergleich, Pegel und Luft berechnen | ForCoTech">
 <meta property="og:description" content="Interaktive Auswertung von 710 Luft/Wasser-Wärmepumpen ab 20.000 m³/h: eigenes Gerät einordnen, Heizen und Kühlen vergleichen, Pegel am Nachbarfenster nach TA Lärm vorbemessen, Öffnungsflächen und Kältemittel nach F-Gase-Verordnung prüfen.">
 <meta property="og:url" content="https://www.forcotech.com/grosswaermepumpen/">
-<meta property="og:image" content="https://www.forcotech.com/img/loesungen/grosswaermepumpe-dach-edelstahl.webp">
+<meta property="og:image" content="https://www.forcotech.com/img/grosswaermepumpen/grosshaube-flachdach-visualisierung.webp">
 <meta property="og:locale" content="de_DE">
 <link rel="icon" href="/img/forcotech-logo.png">
 <link rel="stylesheet" href="/style.css">
@@ -51,8 +51,12 @@
 <main id="main" class="gw-page">
 <section class="gw-hero" id="einordnen">
   <div class="wrap">
+    <div class="gw-kopf"><div>
     <h1>Wie laut ist Ihre Großwärmepumpe im Vergleich?</h1>
     <p class="gw-lead">710 Luft/Wasser-Wärmepumpen ab 20.000 m³/h, ausgewertet aus Herstellerdatenblättern. Tragen Sie Ihr Gerät ein und sehen Sie, wo es steht.</p>
+    <nav class="gw-nav" aria-label="Auf dieser Seite"><a href="#winter">Winterbetrieb</a><a href="#pegel">Pegel am Fenster</a><a href="#ansicht">Größe und Bilder</a><a href="#luft">Luft und Druck</a><a href="#r290">Kältemittel ab 2027</a></nav>
+    </div>
+    <figure class="gw-fig"><img src="/img/grosswaermepumpen/grosshaube-flachdach-visualisierung.webp" width="1200" height="747" alt="Große Schallhaube aus Aluminium-Paneelen mit Lüftungsgittern und Rohrleitungen auf einem begrünten Flachdach"><figcaption>Visualisierung: Großhaube auf einem Flachdach</figcaption></figure></div>
     <div class="gw-tool">
       <form class="gw-form" onsubmit="return false">
         <label for="gw-v">Luftmenge je Gerät <span>m³/h</span></label>
@@ -60,6 +64,7 @@
         <label for="gw-l">Schallleistung L<sub>WA</sub> <span>dB(A)</span></label>
         <input id="gw-l" type="number" inputmode="decimal" min="60" max="110" step="0.5" value="93">
         <fieldset><legend>Kältemittel zeigen</legend><div class="gw-chips" id="gw-ref"></div></fieldset>
+        <a class="gw-frist" href="#r290"><b>Ab 2030 über 50 kW:</b> neue Monoblöcke mit R32, R410A oder R454B nicht mehr zulässig. Von 12 bis 50 kW schon ab 2027. <span>Frist prüfen ↓</span></a>
       </form>
       <div class="gw-plot"><svg id="gw-svg" role="img" aria-label="Schallleistung über Luftmenge für 710 Wärmepumpen, Ihr Gerät ist markiert"></svg></div>
       <div class="gw-ans" aria-live="polite"><p class="gw-big" id="gw-pct"></p><p id="gw-txt"></p><p class="gw-act" id="gw-tip"></p></div>
@@ -109,6 +114,20 @@
       </div>
     </div>
     <p class="note">Unsicherheit etwa ± 3 dB. Boden, Hindernisse und Vorbelastung sind nicht berücksichtigt. Die Haubenwerte stammen aus einer Musterauslegung mit 130.000 m³/h; die Dämpfung der Röhren ist gerechnet, die Prüfmessung nach DIN EN ISO 7235 steht aus. Gerechnet ist mit dem Heizspektrum. Mit dem Kühlspektrum erreicht die doppelschalige Haube rund 20 dB(A), das entspricht der Angabe für Premium im Katalog. Kein Ersatz für ein Schallgutachten.</p>
+  </div>
+</section>
+
+<section class="gw-ansicht" id="ansicht">
+  <div class="wrap">
+    <h2>So groß wird die Haube</h2>
+    <p class="sub">Maßstäblich zu einem Menschen von 1,80 m, passend zu Ihrer Luftmenge.</p>
+    <svg id="gw-gr" class="gw-gr" role="img" aria-label="Seitenansicht der Schallhaube im Größenvergleich mit einer Person"></svg>
+    <p class="gw-cap" id="gw-grtxt" aria-live="polite"></p>
+    <div class="gw-bilder">
+      <figure><img src="/img/grosswaermepumpen/grosshaube-dach-foto.webp" width="800" height="534" loading="lazy" alt="Graue Großhaube mit Lüftungsgittern und gedämmten Rohrleitungen auf einem Dach"><figcaption>Praxisfoto: Großhaube auf dem Dach mit Rohranschlüssen</figcaption></figure>
+      <figure><img src="/img/grosswaermepumpen/kaskade-foto.webp" width="800" height="534" loading="lazy" alt="Lange gemeinsame Schallhaube über einer Kaskade von Wärmepumpen auf einer Grünfläche"><figcaption>Praxisfoto: gemeinsame Haube über vier Wärmepumpen</figcaption></figure>
+      <figure><img src="/img/grosswaermepumpen/roehren-innen-foto.webp" width="800" height="534" loading="lazy" alt="HSA3-Röhren an Wand und Dach einer Haube während der Montage"><figcaption>Praxisfoto: HSA3-Röhren in Wand und Dach beim Aufbau</figcaption></figure>
+    </div>
   </div>
 </section>
 

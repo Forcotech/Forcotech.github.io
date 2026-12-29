@@ -7,6 +7,7 @@ Stil: grosswaermepumpen.css, Verhalten: grosswaermepumpen.js, Daten: grosswaerme
 """
 from pathlib import Path
 import build_news as bn
+import leitfaden_gwp as lg
 
 ROOT = Path(__file__).resolve().parent.parent
 URL = {"de": "/grosswaermepumpen/"}
@@ -16,7 +17,7 @@ DESC = ("Interaktive Auswertung von 710 Luft/Wasser-Wärmepumpen ab 20.000 m³/h
 
 
 def main():
-    frag = (ROOT / "grosswaermepumpen/_src/de.html").read_text(encoding="utf-8")
+    frag = (ROOT / "grosswaermepumpen/_src/de.html").read_text(encoding="utf-8").replace("<!-- LEITFADEN -->\n", lg.band(mit_seite=False))
     out = bn.page("de", TITLE, DESC, URL, frag, og_image="img/loesungen/grosswaermepumpe-dach-edelstahl.webp",
                   extra_head='<link rel="stylesheet" href="/grosswaermepumpen.css">\n<script src="/grosswaermepumpen.js" defer></script>', typ="gross")
     out = out.replace('<main id="main">', '<main id="main" class="gw-page">')

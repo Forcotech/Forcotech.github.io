@@ -169,7 +169,7 @@ Fünf Sprachen in downloads/ (`forcotech-…-vrf-vrv-<sprache>.pdf`), Titelbilde
 in `tools/leitfaden_vrf.py`: Band oben auf den Lösungsseiten VRF/VRV (DE/EN/IT/ES), Textlink in der Linkzeile aller Startseiten.
 Reihenfolge: `leitfaden_vrf.py`, `build_loesungen.py`, `build_sprachen.py`, `build_news.py`.
 
-Interaktive Seite **/grosswaermepumpen/** (Deutsch): Quelle `grosswaermepumpen/_src/de.html`, `grosswaermepumpen.css`,
+Interaktive Seite **/grosswaermepumpen/** (fünf Sprachen): Quelle `grosswaermepumpen/_src/de.html`, Übersetzungen `grosswaermepumpen/_src/texte.txt`, `grosswaermepumpen.css`,
 `grosswaermepumpen.js`, Daten `grosswaermepumpen/daten.json` (ohne Hersteller). Leitfaden-Band und Verweise: `tools/leitfaden_gwp.py`.
 Reihenfolge: `leitfaden_gwp.py`, `build_loesungen.py`, `build_grosswaermepumpen.py`, `build_sprachen.py`, `build_news.py`.
 

@@ -27,6 +27,7 @@ import build_news as bn  # noqa: E402
 import startseite_anfrage as sa  # noqa: E402
 import leitfaden_rz as lrz  # noqa: E402
 import leitfaden_vrf as lvrf
+import leitfaden_gwp as lgwp
 import startseite_planungstool as spt  # noqa: E402
 import startseite_schallschutz as ssa  # noqa: E402
 import toolleiste  # noqa: E402
@@ -206,7 +207,7 @@ def subpage(en_path, lang, d):
     page = en_path
     t_title, t_desc = look(d, title, page) or title, look(d, desc, page) or desc
     main = local_images(strip_en_marks(links(translate(main, d, page), lang)), lang)
-    main = ti.setzen(lvrf.ersetzen(rz_band(main, lang), lang), lang)
+    main = ti.setzen(lgwp.ersetzen(lvrf.ersetzen(rz_band(main, lang), lang), lang), lang)
     head = links(translate(head, d, page), lang) if head else ""
     if ti.JS in src:
         head += ti.JS
@@ -223,6 +224,7 @@ def subpage(en_path, lang, d):
 def home(lang, d):
     src = (ROOT / "en/index.html").read_text(encoding="utf-8")
     # Blöcke, die IT/ES nicht hat oder die anders entstehen
+    src = lgwp.ohne_link(src)  # Link Großwärmepumpen je Sprache weiter unten
     src = lvrf.ohne_link(src)  # Textlink Leitfaden VRF/VRV je Sprache weiter unten
     src = toolleiste.entfernen(src)  # setzt tools/build_news.py je Sprache neu
     src = re.sub(r"<!-- AUFBAU:START.*?<!-- AUFBAU:END -->\n?", "", src, flags=re.S)
@@ -233,7 +235,7 @@ def home(lang, d):
     src = re.sub(re.escape(ssa.START) + r".*?" + re.escape(ssa.END), ssa.START + ssa.END, src, flags=re.S)  # Schallschutz-App
     s = rz_band(strip_en_marks(links(translate(src, d, "/en/"), lang)), lang)
     s = pt_block(s, lang)
-    s = lvrf.mit_link(s, lang)
+    s = lgwp.mit_link(lvrf.mit_link(s, lang), lang)
     s = re.sub(re.escape(ssa.START) + r".*?" + re.escape(ssa.END) + r"\n?", lambda m: ssa.block(lang), s, flags=re.S)
     L = bn.T[lang]
     s = s.replace('<html lang="en">', f'<html lang="{lang}">', 1)

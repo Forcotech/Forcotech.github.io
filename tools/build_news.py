@@ -133,6 +133,7 @@ IT_ES = {
                                                   "es": "/es/soluciones/pantalla-acustica-y-silenciador/"},
     "/en/hsa3/": {"it": "/it/hsa3/", "es": "/es/hsa3/"},
     "/en/data-centres/": {"it": "/it/data-center/", "es": "/es/centros-de-datos/"},
+    "/en/sustainability/": {"it": "/it/sostenibilita/", "es": "/es/sostenibilidad/"},
 }
 LANG_NAME = {"de": "Deutsch", "en": "English", "fr": "Français", "it": "Italiano", "es": "Español"}
 COUNTRY = {"de": ("Italien", "in Allianz mit"), "en": ("Italy", "in alliance with"), "fr": ("Italie", "en alliance avec"),

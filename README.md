@@ -78,6 +78,8 @@ Eingebunden über `anfrage.js` auf allen Seiten mit Anfrageformular, direkt auf 
 /rechenzentren/, /en/data-centres/, /fr/centres-de-donnees/: Inhalt in rechenzentren/_src/de.html, en.html bzw. fr.html
 bearbeiten, dann `python3 tools/build_rechenzentren.py`. Die englischen und französischen Zeichnungen
 (img/rechenzentren/*-en.svg, *-fr.svg) erzeugt das Skript aus den deutschen SVGs über die Tabelle SVG_TXT.
+Der Abschnitt „Rezirkulation“ zeigt gerenderte Bilder aus `img/rechenzentren/rezirkulation/` (Blender); `rezirkulation.js` bewegt die
+Stromlinien (`data-rez`, Daten in `stroemung.json`) und dreht die Rundumansicht (`data-rez-rot`, `r00`–`r35`). Prinzipdarstellung, keine Simulation.
 
 ## IoT-Services (LoRaWAN-Monitoring)
 

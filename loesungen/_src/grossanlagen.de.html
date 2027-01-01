@@ -1,3 +1,18 @@
+<!-- 3D-Modell, Auslegung, Luftführung und Aufbau: Verhalten in /cm-serie.js, Gestaltung in /cm-serie.css -->
+<section id="modell" class="cm">
+  <div class="wrap">
+    <span class="kicker">CM-Serie in 3D</span>
+    <h2>Die Haube wächst Modul für Modul mit der Anlage</h2>
+    <p class="sub">Standard mit seitlicher Zuluft für etwa 15 dB(A) weniger, Premium mit Zuluft von oben für etwa 20 dB(A). Beides sind Planungswerte, die Schallprognose rechnen wir je Projekt.</p>
+<div id="bx"><div id="md" role="group" aria-label="Anzahl Module"></div><div id="st" class="d3" role="group" aria-label="Drehbares 3D-Modell der Schallhaube mit Gerät"><div class="ld">3D-Modell wird geladen …</div><div class="zo"><button type="button" class="zm" aria-label="Verkleinern">−</button><button type="button" class="zp" aria-label="Vergrößern">+</button></div></div>
+<div id="ct"><div class="sg" id="s1" role="group" aria-label="Ausführung"></div><div class="sg" id="mo" role="group" aria-label="Darstellung"></div><div class="ch" id="an" role="group" aria-label="Ansicht"></div><div class="ch" id="gp" role="group" aria-label="Bauteile ein- und ausblenden"></div><label for="op">Deckkraft Paneele <input id="op" type="range" min="0" max="100" step="5" value="100"></label><p class="k">Ziehen zum Drehen. Neutrales Mustergerät, Anordnung der Röhren und Türen schematisch.</p></div></div>
+  </div>
+</section>
+
+<section id="aus" class="cm alt"><div class="wrap"><span class="kicker">Auslegung</span><h2>Haube für Ihre Anlage auslegen</h2><p class="sub">Maße und Luftmenge stehen im Datenblatt des Geräts. Das 3D-Modell oben ändert sich mit.</p><div class="g"><div><div id="fe"></div>
+<fieldset><legend>Ausführung</legend><div class="op" id="o-stufe"></div></fieldset><fieldset><legend>Aufstellung</legend><div class="op" id="o-ort"></div></fieldset><fieldset><legend>Kältemittel</legend><div class="op" id="o-km"></div></fieldset><fieldset style="margin:0"><legend>Farbe</legend><div class="op" id="o-farbe"></div></fieldset></div>
+<div id="er" class="card" style="background:#fff"><h3 id="ti"></h3><p id="mz" aria-live="polite"></p><p class="hi" id="hi"></p><p id="rh" hidden></p><div id="ba"></div><p class="k">Rote Linie: Grenzwert 7 m/s im freien Querschnitt. Druckverlust und Schallprognose rechnen wir mit Ihrem Datenblatt.</p><div id="wt" class="stats"></div><div id="pr"><b id="eu"></b><p class="k" id="ez" style="margin-top:4px"></p></div><div class="btns"><a class="btn" href="#anfrage" id="mit">Mit diesen Daten anfragen</a><button class="btn ghost" id="ko" style="color:var(--accent)">Daten kopieren</button></div><p class="k" id="kr" role="status"></p><p style="margin:14px 0 0;font-size:15px">Schall am Nachbarn, Wind und BIM-Modell rechnen Sie im <a id="pt" href="https://www.forcotech.com/konfigurator/">Planungstool mit diesen Werten</a>. Fertige Größen mit Richtpreis stehen im <a href="https://www.forcotech.com/konfigurator/grossanlagen/">Katalog Großanlagen</a>.</p></div></div></div></section>
+
 <!-- LEITFADEN-GWP:START -->
 <section class="guide-band" id="leitfaden-grosswaermepumpen">
   <div class="wrap gb">
@@ -15,7 +30,7 @@
 </section>
 <!-- LEITFADEN-GWP:END -->
 
-<section class="alt" id="problem">
+<section id="problem">
   <div class="wrap two">
     <div>
       <span class="kicker">Das Problem</span>
@@ -33,17 +48,17 @@
   </div>
 </section>
 
-<section id="loesung">
+<section class="alt" id="loesung">
   <div class="wrap">
     <span class="kicker">Die Lösung</span>
     <h2>Die CM-Serie: Akustik und Strömung aus einem Guss</h2>
     <p class="sub">Wir legen jede Haube gemeinsam für Schall und Luft aus – vom einzelnen Kaltwassersatz bis zur gemeinsamen Haube für eine ganze Kaskade.</p>
     <div class="types">
       <div><h3>Röhrenschalldämpfer</h3><p>HSA3-Röhren Ø 200 mm im Ausblas, mit inneren Resonanzkammern. Sie dämpfen tieffrequent und lassen die Luft fast ungebremst durch.</p></div>
-      <div><h3>Getrennte Luftwege</h3><p>Zuluft über die Längsseiten, Abluft über das Dach. Eine Trennebene verhindert, dass Abluft wieder angesaugt wird.</p></div>
+      <div><h3>Getrennte Luftwege</h3><p>Standard: Zuluft über die Längsseiten, Abluft über das Dach, dazwischen eine Trennebene. Premium: Zuluft und Abluft oben, getrennt durch einen inneren Kamin.</p></div>
       <div><h3>Ohne Boden</h3><p>Die Haube steht berührungsfrei um die Anlage. Körperschall wird nicht übertragen, das Gerät bleibt auf seinem Fundament oder Rahmen.</p></div>
       <div><h3>Fundament oder Stahlrahmen</h3><p>Aufstellung auf Fundament mit Schwingungsdämpfern oder auf einem Stahlrahmen in frei wählbarer Höhe – die Haubenhöhe passen wir an.</p></div>
-      <div><h3>Leichte Bauweise</h3><p>Eloxierte Aluminiumprofile 45 × 45 mm, verschraubt statt geschweißt. Freitragende Rahmen über 12 m, Transport auch ohne Kran.</p></div>
+      <div><h3>Leichte Bauweise</h3><p>Eloxierte Aluminiumprofile 55 × 55 mm, verschraubt statt geschweißt. Freitragende Rahmen über 12 m, Transport auch ohne Kran.</p></div>
       <div><h3>A1 nicht brennbar</h3><p>Innenverkleidung HSA3 ohne Mineralwolle oder Schaum – wichtig auf Dächern, an Rechenzentren und bei R290-Anlagen.</p></div>
     </div>
     <div class="two" style="margin-top:28px">
@@ -69,6 +84,12 @@
     </div>
   </div>
 </section>
+
+<section id="luf" class="cm"><div class="wrap"><span class="kicker">Luftführung</span><h2>Zuerst die Luft, dann das Blech</h2><p class="sub">Ventilatoren großer Anlagen haben oft nur 30 bis 35 Pa Reserve. Deshalb beginnt jede Auslegung bei Luftmenge und Öffnungen.</p><div class="sg" id="s2" role="group" aria-label="Ausführung im Querschnitt"></div><p id="lz" aria-live="polite"></p>
+<div id="lq"><div id="st2" class="d3" role="group" aria-label="Drehbares 3D-Modell mit Luftweg: Zuluft blau, Abluft rot"><div class="ld">3D-Modell wird geladen …</div><div class="zo"><button type="button" class="zm" aria-label="Verkleinern">−</button><button type="button" class="zp" aria-label="Vergrößern">+</button></div></div><div><svg id="sn" viewBox="140 0 760 430" role="img" aria-label="Querschnitt der gewählten Haube mit Zuluft und Abluft"></svg><p class="k">Derselbe Luftweg im Querschnitt. Das 3D-Modell lässt sich durch Ziehen drehen.</p></div></div>
+<div class="cards" id="lk"><div class="card"><h3>Getrennte Luftwege</h3><p>Trennebene oder innerer Kamin halten Zuluft und Abluft in der Haube auseinander.</p></div><div class="card"><h3>Röhrenschalldämpfer</h3><p>Die Luft strömt durch und um die HSA3-Röhren. Der Weg bleibt weit offen.</p></div><div class="card"><h3>A1 nicht brennbar</h3><p>Innenverkleidung aus HSA3, ohne Mineralwolle oder Schaum.</p></div></div></div></section>
+
+<section id="auf" class="cm alt"><div class="wrap"><span class="kicker">Aufbau</span><h2>So entsteht die Haube, Modul für Modul</h2><p class="sub">Gezeigt wird die Haube aus Ihrer Auslegung. Tippen Sie auf einen Schritt oder spielen Sie den ganzen Aufbau ab.</p><div id="aw"><div><ol id="sl"></ol><button class="btn" type="button" id="sp" style="color:#fff">Aufbau abspielen</button><p class="k">Ablauf schematisch. Kranhub und Reihenfolge legen wir je Baustelle fest.</p></div><div id="st3" class="d3" role="group" aria-label="3D-Animation: Die Haube wird in sechs Schritten um das Gerät aufgebaut"><div class="ld">3D-Modell wird geladen …</div><div class="zo"><button type="button" class="zm" aria-label="Verkleinern">−</button><button type="button" class="zp" aria-label="Vergrößern">+</button></div></div></div></div></section>
 
 <section id="ventilator-aufsatz">
   <div class="wrap two">
@@ -127,9 +148,14 @@
       <h2>Häufige Fragen</h2>
       <details><summary>Wie viel Druckverlust erzeugt die Haube?</summary><p>So wenig, dass er in der Pressungsreserve des Geräts bleibt. Die freien Querschnitte werden projektbezogen so dimensioniert, dass Strömungsgeschwindigkeit und Druckverlust innerhalb der für das Gerät zulässigen Grenzen bleiben – typisch sind 5–7 m/s. HSA3 hat bis zu 40 % weniger Druckverlust als konventionelle Kulissenschalldämpfer; im Muster-Rechenzentrum liegen wir bei rund 21 Pa für 380.000 m³/h.</p></details>
       <details><summary>Können mehrere Geräte unter eine gemeinsame Haube?</summary><p>Ja. Im Katalog lassen sich zwei oder drei gleiche Geräte kombinieren; für größere Kaskaden legen wir die Haube projektbezogen aus. Eine HSA3-Trennwand zwischen den Geräten verhindert, dass sich Abluft und Pegel gegenseitig beeinflussen.</p></details>
-      <details><summary>Geht das auch mit R290-Großwärmepumpen?</summary><p>Ja, mit schriftlicher Freigabe des Herstellers. Die Haube bleibt unten offen, damit Propan frei abfließen kann, hat dauerhaft offene Öffnungen auf mindestens zwei Seiten und keine Zündquellen. Den Gasabfluss prüfen wir per CFD; die abschließende Ausführung folgt einer projektspezifischen Risikobeurteilung nach EN 378 und nationalen Vorschriften.</p></details>
+      <details><summary>Geht das auch mit R290-Großwärmepumpen?</summary><p>Ja, mit schriftlicher Freigabe des Herstellers. Die Haube bleibt unten offen, damit Propan frei abfließen kann, hat in der Ausführung Standard dauerhaft offene Öffnungen auf beiden Längsseiten und keine Zündquellen. Löcher im Bodenprofil (25 mm Durchmesser, alle 80 cm, bei großen Füllmengen enger) wirken einer Ansammlung von Propan entgegen. Premium ist seitlich geschlossen und wird für R290 gesondert geprüft. Den Gasabfluss prüfen wir per CFD; die abschließende Ausführung folgt einer projektspezifischen Risikobeurteilung nach EN 378 und nationalen Vorschriften. Gassensoren und Lüftung beschreibt unser <a href="/atex-r290/">ATEX-Konzept für R290</a>.</p></details>
+      <details><summary>Wie kommt man zur Wartung an das Gerät?</summary><p>Jedes Modul hat zwei Servicetüren auf den Längsseiten. Alle übrigen Paneele lassen sich einzeln ausbauen, der Rahmen bleibt stehen.</p></details>
+      <details><summary>Was muss bauseits vorbereitet sein?</summary><p>Am Boden ein Betonfundament, mindestens 20 cm dick und allseitig 50 cm größer als die Haube, auf dem Dach ein tragfähiger Stahlrahmen. Rohre liegen mindestens 15 cm über dem Boden, Elektrotrassen nicht im Bereich der Profile. Tau- und Kondenswasser wird bauseits abgeleitet.</p></details>
+      <details><summary>Was passiert am Ende der Nutzung?</summary><p>Die Haube wird Modul für Modul abgebaut. Rahmen, Paneele und HSA3 aus Aluminium gehen sortenrein ins Recycling.</p></details>
       <details><summary>Was ist mit Rückkühlern und Verflüssigern?</summary><p>Hier reicht oft eine aufgesetzte Schallkulisse über den Ventilatoren statt einer vollständigen Einhausung. Wir legen sie auf Luftmenge und Ventilatorpressung aus.</p></details>
       <details><summary>Wie wird die Wirkung nachgewiesen?</summary><p>Vorab mit einer Schallprognose nach TA Lärm, nach der Montage mit einer Differenzmessung vor Ort.</p></details>
     </div>
   </div>
 </section>
+<link rel="stylesheet" href="/cm-serie.css">
+<script src="/cm-serie.js" defer></script>
